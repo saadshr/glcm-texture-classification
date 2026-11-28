@@ -1,0 +1,343 @@
+{
+  "status": "blocked_cross_split_duplicate_content",
+  "experiment_ready": false,
+  "source_url": "https://www.robots.ox.ac.uk/~vgg/data/dtd/",
+  "archive_url": "https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz",
+  "official_redirect_url": "https://thor.robots.ox.ac.uk/dtd/dtd-r1.0.1.tar.gz",
+  "release": "R1.0.1",
+  "split_id": 1,
+  "validated_at_utc": "2026-11-28T20:54:48.819203+00:00",
+  "python_version": "3.12.1",
+  "pillow_version": "12.1.1",
+  "archive_bytes": 625239812,
+  "archive_sha256": "e42855a52a4950a3b59612834602aa253914755c95b0cff9ead6d07395f8e205",
+  "archive_checksum_note": "Locally computed fingerprint; not an independently published vendor checksum.",
+  "extracted_file_bytes": 633496239,
+  "extracted_file_count": 5673,
+  "full_dataset_image_count": 5640,
+  "full_dataset_class_count": 47,
+  "full_split_counts": {
+    "train": 1880,
+    "validation": 1880,
+    "test": 1880
+  },
+  "selected_classes": [
+    "banded",
+    "chequered",
+    "dotted",
+    "fibrous",
+    "knitted",
+    "woven",
+    "cracked",
+    "striped"
+  ],
+  "selected_image_count": 960,
+  "per_class_split_counts": {
+    "banded": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "chequered": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "dotted": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "fibrous": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "knitted": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "woven": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "cracked": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "striped": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    }
+  },
+  "selected_unique_image_sha256_count": 944,
+  "duplicate_content_groups": [
+    {
+      "sha256": "e1b1f209308ff9a7cfb1f5668050ff518da2341750940a6ff1cee1683d87352e",
+      "images": [
+        {
+          "path": "dotted/dotted_0130.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0140.jpg",
+          "split": "train"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "b7e119a7419bde7f96f93b5fab212ba4b44c88f040248e0e2e3a910c9cbe2710",
+      "images": [
+        {
+          "path": "dotted/dotted_0143.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0133.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "6b3d41ca592101d029de785c82fe821b05a6cb9559be5b2efde3826e2815f74d",
+      "images": [
+        {
+          "path": "dotted/dotted_0146.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0171.jpg",
+          "split": "validation"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "a2be8f29df9e40e469023763f39294525c0e54ddaa56ac88a5e441652636d90d",
+      "images": [
+        {
+          "path": "dotted/dotted_0163.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0196.jpg",
+          "split": "train"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "49bad6c56e485df380b3124379a3e6b1794ded94b1874fe8aae0b6a73622aeb3",
+      "images": [
+        {
+          "path": "dotted/dotted_0175.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0208.jpg",
+          "split": "train"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "2876fc6e0d3e28e28759c4dd1d0a257bedebba0d52ab053e4067ef8b46b0725d",
+      "images": [
+        {
+          "path": "dotted/dotted_0198.jpg",
+          "split": "train"
+        },
+        {
+          "path": "dotted/dotted_0165.jpg",
+          "split": "validation"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "7bee621c7d2066bbc0ac11cd5c7fb14f75b406532532c8139729f90ca3d91dd1",
+      "images": [
+        {
+          "path": "dotted/dotted_0125.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0134.jpg",
+          "split": "validation"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "4ed35a0b0b9aa6ca567733811a3b74b94b7b9f2da0f5ea3fedf711319abfb3a7",
+      "images": [
+        {
+          "path": "dotted/dotted_0149.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0136.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "6ebdfaa6d285977ff2e0151e7b5f1514059b2a97e846f0a616aa676a6d921a4a",
+      "images": [
+        {
+          "path": "dotted/dotted_0151.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0182.jpg",
+          "split": "validation"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "fb62207564abff7404e6c3f32fde4497826cb867fa75c168cbfe9accfb1ff051",
+      "images": [
+        {
+          "path": "dotted/dotted_0155.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0186.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "e3c511f45d4a44d4c99340bdc3c4c2dd47a56d96bd50103f7748cf12d3cd4706",
+      "images": [
+        {
+          "path": "dotted/dotted_0156.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0188.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "d528e191c246929fd0f35d3e81acfd7b1dea99e12acd1bc6a68e6f239eac4217",
+      "images": [
+        {
+          "path": "dotted/dotted_0166.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0199.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "20b481ad81034fabd9f2998999fa973d5bc2da8fc0e89e05278596d919893ab4",
+      "images": [
+        {
+          "path": "dotted/dotted_0173.jpg",
+          "split": "validation"
+        },
+        {
+          "path": "dotted/dotted_0206.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": true
+    },
+    {
+      "sha256": "8c0dea34e79a32202d7ad168b554281eb7c9d1c3e68e35030655e9c60cb82058",
+      "images": [
+        {
+          "path": "dotted/dotted_0001.jpg",
+          "split": "test"
+        },
+        {
+          "path": "dotted/dotted_0203.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "61874be6b8b2fca4f643320d86ef70492b4ab04068e5084f62f3be1fdf3b0c46",
+      "images": [
+        {
+          "path": "dotted/dotted_0154.jpg",
+          "split": "test"
+        },
+        {
+          "path": "dotted/dotted_0185.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": false
+    },
+    {
+      "sha256": "57d710b63aee1bcf99e261316665e1d9f1f970f6b7458d97194fd4f790b1b898",
+      "images": [
+        {
+          "path": "dotted/dotted_0174.jpg",
+          "split": "test"
+        },
+        {
+          "path": "dotted/dotted_0207.jpg",
+          "split": "test"
+        }
+      ],
+      "cross_split": false
+    }
+  ],
+  "cross_split_duplicate_group_count": 8,
+  "metadata_csv": "data/metadata/dtd_split1_official_audit.csv",
+  "errors": [
+    "Official split 1 repeats exact image content across partitions. An experiment-ready manifest was withheld. Keeping all 960 paths and eliminating content leakage requires a change to the requested policy."
+  ],
+  "selected_split_counts": {
+    "train": 320,
+    "validation": 320,
+    "test": 320
+  },
+  "split_annotation_sha256": {
+    "train1.txt": "0a720c85ea6b52b7135a1b1dce63b58b2812a26be225e655b4903692c9380c81",
+    "val1.txt": "d56398f98866f45708ae10a648bc0d88f2b4e7090b6ee4dec788d2b9a249d962",
+    "test1.txt": "47e3ed1b45fbefab549bde8f817be9edbc745519c4fd2174de53181fadf8d43d"
+  },
+  "selected_width_range": [
+    300,
+    900
+  ],
+  "selected_height_range": [
+    300,
+    778
+  ],
+  "integrity_checks": {
+    "gzip_crc_and_length": "passed",
+    "safe_archive_paths": "passed",
+    "all_extracted_files_byte_identical_to_archive": "passed",
+    "all_5640_images_verified_and_decoded": "passed",
+    "all_30_official_split_files_preserved": "passed",
+    "full_split1_paths_disjoint_and_complete": "passed",
+    "selected_paths_disjoint_and_complete": "passed",
+    "selected_image_sha256_unique": "failed",
+    "selected_cross_split_content_disjoint": "failed"
+  },
+  "limitations": [
+    "SHA-256 uniqueness detects exact file duplicates, not near-duplicates.",
+    "DTD labels describe perceptual attributes, not physical material identities."
+  ],
+  "metadata_csv_sha256": "bfe0e67ac067ab790e61ae528b1009af6a198cb08ba57352ed89e815330402f4"
+}

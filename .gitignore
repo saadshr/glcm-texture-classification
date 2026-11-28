@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local datasets and generated experiment data (metadata remains versioned).
+/data/*
+!/data/README.md
+!/data/metadata/
+/data/metadata/*
+!/data/metadata/*.csv
+!/data/metadata/*.json
+*.tar.gz
