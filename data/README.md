@@ -1,10 +1,10 @@
-# Local DTD Data
+# Données DTD locales
 
-This directory holds the official Oxford DTD R1.0.1 release locally and versionable metadata for an eight-category experiment using official split 1. See [the dataset plan](../docs/dataset_plan.md) for sources, scientific scope, limitations, and validation requirements.
+Ce répertoire conserve localement la version officielle Oxford DTD R1.0.1 et les métadonnées pouvant être versionnées pour une expérience sur huit catégories utilisant le partitionnement officiel 1 (Split). Consulter [le plan du jeu de données](../docs/dataset_plan.md) pour les sources, le périmètre scientifique, les limites et les exigences de validation.
 
-**Current status: blocked for experimentation.** All images are readable and official counts match, but the selected 960 paths contain only 944 unique file hashes. Eight duplicate pairs cross official partitions. The CSV produced is an **audit of official membership**, not a clean training manifest. Original files and splits are unchanged; see the integrity JSON for every duplicate pair. No experiment-ready manifest is produced until the conflicting count/split/content requirements are resolved explicitly.
+**État actuel : expérimentation bloquée.** Toutes les images sont lisibles et les effectifs officiels sont respectés, mais les 960 chemins sélectionnés ne correspondent qu’à 944 empreintes de fichiers distinctes. Huit paires dupliquées se trouvent dans des partitions officielles différentes. Le CSV produit constitue un **audit de l’appartenance aux partitions officielles**, et non un manifeste d’entraînement exempt de fuite de données (Data Leakage). Les fichiers et les partitions d’origine restent inchangés ; chaque paire dupliquée est détaillée dans le rapport d’intégrité JSON. Aucun manifeste exploitable pour l’expérimentation n’est produit tant que les exigences contradictoires portant sur les effectifs, les partitions et le contenu ne sont pas explicitement arbitrées.
 
-## Organization
+## Organisation
 
 ```text
 data/
@@ -17,24 +17,24 @@ data/
     labels/test1.txt ... test10.txt
     labels/labels_joint_anno.txt
     imdb/imdb.mat
-    ... other original archive files
+    ... autres fichiers de l’archive d’origine
   metadata/
     dtd_split1_official_audit.csv
     dtd_split1_integrity.json
 ```
 
-The selected dataset consists of references to original images, not additional image copies. All 47 categories stay intact in the raw release; only `banded`, `chequered`, `dotted`, `fibrous`, `knitted`, `woven`, `cracked`, and `striped` appear in the selected manifest.
+Le jeu de données sélectionné repose sur des références aux images d’origine, sans copies supplémentaires. Les 47 catégories restent intactes dans la version brute ; seules `banded`, `chequered`, `dotted`, `fibrous`, `knitted`, `woven`, `cracked` et `striped` figurent dans le manifeste de sélection.
 
-## Clean Preparation on Windows
+## Préparation dans un environnement vierge sous Windows
 
-Run PowerShell from the repository root. Python and Pillow must already be available; no dependency installation is part of this procedure. Check disk space before downloading (allow at least 3 GiB for the archive, extraction, and headroom).
+Exécuter PowerShell depuis la racine du dépôt. Python et Pillow doivent être déjà disponibles ; cette procédure n’installe aucune dépendance. Vérifier l’espace disque avant le téléchargement : prévoir au moins 3 GiB pour l’archive, l’extraction et une marge de sécurité.
 
 ```powershell
 Get-PSDrive -Name C
 python -c "import PIL; print(PIL.__version__)"
 ```
 
-For a fresh download, refuse to replace either a completed archive or a partial file:
+Pour un nouveau téléchargement, refuser de remplacer une archive complète ou un fichier partiel existant :
 
 ```powershell
 New-Item -ItemType Directory -Path data/downloads -Force | Out-Null
@@ -49,18 +49,18 @@ python scripts/prepare_dtd.py --extract
 if ($LASTEXITCODE -ne 0) { throw 'Preparation failed; inspect the error and partial outputs.' }
 ```
 
-The official URL redirects to another Oxford server. Follow that redirect; do not substitute a mirror. After inspecting an interrupted `.part` file, explicitly resume it using `curl.exe --continue-at -` with the same official URL and output path. Rename it only after curl completes successfully.
+L’URL officielle redirige vers un autre serveur d’Oxford. Suivre cette redirection sans lui substituer un miroir. Après inspection d’un fichier `.part` interrompu, reprendre explicitement le téléchargement avec `curl.exe --continue-at -`, en conservant la même URL officielle et le même chemin de sortie. Ne renommer le fichier qu’après la réussite de curl.
 
-The preparation script validates gzip integrity before extraction, verifies every extracted file against the archive, and fully decodes all images. It never overwrites an existing extraction or metadata outputs. It performs no image transformations. For an extraction already present, omit `--extract`; metadata output paths must still be unused. To repeat preparation without deleting anything, use a separate checkout and compare CSV hashes. Exit code 2 specifically means cross-partition content duplicates were found: inspect the audit/report rather than treating preparation as successful.
+Le script de préparation valide l’intégrité gzip avant l’extraction, compare chaque fichier extrait à l’archive et décode intégralement toutes les images. Il n’écrase jamais une extraction existante ni des fichiers de métadonnées déjà présents. Il n’effectue aucune transformation d’image. Si l’extraction existe déjà, omettre `--extract` ; les chemins de sortie des métadonnées doivent néanmoins être libres. Pour reproduire la préparation sans supprimer de fichiers, utiliser une copie de travail Git distincte (Checkout) et comparer les empreintes des CSV. Le code de sortie 2 signale précisément la présence de contenus dupliqués entre partitions : examiner l’audit et le rapport plutôt que de considérer la préparation comme réussie.
 
-## Metadata
+## Métadonnées
 
-The CSV fields are `relative_image_path,class_label,split,width,height`. Image paths use forward slashes and are relative to the repository root, not this directory. Resolve them against the root regardless of the caller's current working directory.
+Les champs du CSV sont `relative_image_path,class_label,split,width,height`. Les chemins d’images utilisent des barres obliques et sont relatifs à la racine du dépôt, et non à ce répertoire. Les résoudre depuis la racine, quel que soit le répertoire de travail de l’appelant.
 
-Split membership comes exclusively from `train1.txt`, `val1.txt`, and `test1.txt`; `val1` becomes the CSV label `validation`. Verified counts are 40 paths per class per split, or 320 per split and 960 overall. The script rejects count mismatches, overlapping paths, and missing images. Cross-partition byte-identical images block `dtd_split1_manifest.csv`; the script instead writes `dtd_split1_official_audit.csv` and a blocked report. The JSON records measured counts, all duplicate groups, source URLs, SHA-256 fingerprints, byte sizes, dimension ranges, software versions, and integrity checks.
+L’appartenance aux partitions provient exclusivement de `train1.txt`, `val1.txt` et `test1.txt` ; `val1` devient l’étiquette CSV `validation`. Les effectifs vérifiés sont de 40 chemins par classe et par partition, soit 320 par partition et 960 au total. Le script rejette les incohérences d’effectifs, les chevauchements de chemins et les images manquantes. Les images identiques octet par octet présentes dans des partitions différentes bloquent la création de `dtd_split1_manifest.csv` ; le script écrit à la place `dtd_split1_official_audit.csv` et un rapport signalant le blocage. Le JSON consigne les effectifs mesurés, tous les groupes de doublons, les URL sources, les empreintes SHA-256, les tailles en octets, les plages de dimensions, les versions logicielles et les contrôles d’intégrité.
 
-## Git Protection and Rights
+## Protection Git et droits
 
-The root `.gitignore` ignores data subdirectories by default, allowing this README and CSV/JSON metadata under `data/metadata/`. Downloaded archives, raw images, temporary downloads, and future generated data remain local. Do not force-add ignored files or upload the image dataset to GitHub. Keep software, documentation, and metadata versionable for a future authorized commit.
+Le `.gitignore` racine ignore par défaut les sous-répertoires de données, tout en autorisant ce README et les métadonnées CSV/JSON sous `data/metadata/`. Les archives téléchargées, les images brutes, les téléchargements temporaires et les futures données générées restent locaux. Ne pas forcer l’ajout de fichiers ignorés ni téléverser les images du jeu de données sur GitHub. Conserver le code, la documentation et les métadonnées sous une forme pouvant être versionnée lors d’un futur commit autorisé.
 
-Oxford provides DTD for research purposes. The project's software license does not license the source images. Preserve upstream annotations and documentation and cite *Describing Textures in the Wild* (Cimpoi et al., CVPR 2014). No GLCM computation or model training is part of preparation.
+Oxford met DTD à disposition à des fins de recherche. La licence logicielle du projet ne couvre pas les images sources. Préserver les annotations et la documentation d’origine et citer *Describing Textures in the Wild* (Cimpoi et al., CVPR 2014). La préparation ne comprend ni calcul de GLCM ni entraînement de modèle.

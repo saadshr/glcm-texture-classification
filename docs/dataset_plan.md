@@ -1,103 +1,103 @@
-# DTD Dataset Preparation Plan
+# Plan de préparation du jeu de données DTD
 
-## Current Result: Preparation Blocked by Official Content Duplicates
+## Résultat actuel : préparation bloquée par des contenus dupliqués dans les données officielles
 
-The official archive was downloaded and extracted without modifying images or annotations. All 5,640 images decoded successfully, and every extracted file matched its archive bytes. The selected official split has exactly 960 distinct paths: 120 per selected category, with 40 training, 40 validation, and 40 test paths per category (320 per partition).
+L’archive officielle a été téléchargée et extraite sans modifier les images ni les annotations. Les 5,640 images ont été décodées avec succès et chaque fichier extrait correspondait octet par octet à son entrée dans l’archive. Le partitionnement officiel sélectionné contient exactement 960 chemins distincts : 120 par catégorie retenue, avec 40 chemins d’entraînement, 40 de validation et 40 de test par catégorie, soit 320 par partition.
 
-However, these 960 paths contain only **944 unique SHA-256 file hashes**. There are **16 byte-identical pairs**, all in `dotted`: eight pairs occur within one partition and **eight pairs cross partition boundaries**. For example, `dotted/dotted_0143.jpg` is in training and has the same bytes as test image `dotted/dotted_0133.jpg`.
+Cependant, ces 960 chemins ne correspondent qu’à **944 empreintes SHA-256 de fichiers distinctes**. Il existe **16 paires identiques octet par octet**, toutes dans `dotted` : huit paires se trouvent au sein d’une même partition et **huit paires sont réparties entre des partitions différentes**. Par exemple, `dotted/dotted_0143.jpg` appartient à l’entraînement et possède les mêmes octets que l’image de test `dotted/dotted_0133.jpg`.
 
-Thus path-disjoint partitions are not content-disjoint. Preserving every official split-1 member and simultaneously forbidding repeated image content across splits is impossible for this selection. No files were deleted or reassigned. An experiment-ready `dtd_split1_manifest.csv` is deliberately **not created**.
+Des partitions disjointes par leurs chemins ne sont donc pas disjointes par leur contenu. Pour cette sélection, il est impossible de conserver tous les membres du partitionnement officiel 1 (Split) tout en interdisant la répétition d’un même contenu d’image entre partitions. Aucun fichier n’a été supprimé ni réaffecté. Un `dtd_split1_manifest.csv` exploitable pour l’expérimentation n’est délibérément **pas créé**.
 
-Instead, `data/metadata/dtd_split1_official_audit.csv` records all 960 official entries, original dimensions, labels, and memberships for inspection only. **Do not use this audit CSV as a training manifest.** `data/metadata/dtd_split1_integrity.json` records all duplicate pairs, measured counts, hashes, and the blocked status. A change to the data policy requires an explicit decision: excluding duplicate observations reduces the requested counts, while retaining the complete official split retains content leakage. Neither change is silently applied.
+À la place, `data/metadata/dtd_split1_official_audit.csv` consigne les 960 entrées officielles, leurs dimensions d’origine, leurs étiquettes et leur appartenance aux partitions, uniquement à des fins d’inspection. **Ne pas utiliser ce CSV d’audit comme manifeste d’entraînement.** `data/metadata/dtd_split1_integrity.json` consigne toutes les paires dupliquées, les effectifs mesurés, les empreintes et l’état bloqué. Toute modification de la politique de données exige une décision explicite : exclure les observations dupliquées réduit les effectifs demandés, tandis que conserver le partitionnement officiel complet maintient une fuite de données (Data Leakage) par contenu. Aucune de ces modifications n’est appliquée implicitement.
 
-Measured local results on November 28, 2026:
+Résultats locaux mesurés le 28 novembre 2026 :
 
-- Downloaded archive: 625,239,812 bytes (596.28 MiB).
-- Extracted regular-file contents: 633,496,239 bytes (604.15 MiB), across 5,673 files. This is logical content size, not filesystem allocation.
-- Archive SHA-256: `e42855a52a4950a3b59612834602aa253914755c95b0cff9ead6d07395f8e205` (locally computed).
-- Selected image widths: 300 to 900 pixels; heights: 300 to 778 pixels. Some measured dimensions exceed the website's stated 640-pixel upper bound. Dimensions are measured from the unchanged originals, not clamped to the description.
-- All 30 official partition annotation files are preserved. All 5,640 JPEGs passed full decoding; no unreadable images were found.
+- Archive téléchargée : 625,239,812 octets (596.28 MiB).
+- Contenu des fichiers ordinaires extraits : 633,496,239 octets (604.15 MiB), répartis dans 5,673 fichiers. Il s’agit de la taille logique du contenu, et non de l’espace alloué par le système de fichiers.
+- SHA-256 de l’archive : `e42855a52a4950a3b59612834602aa253914755c95b0cff9ead6d07395f8e205` (calculé localement).
+- Largeurs des images sélectionnées : de 300 à 900 pixels ; hauteurs : de 300 à 778 pixels. Certaines dimensions mesurées dépassent la limite supérieure de 640 pixels annoncée sur le site. Les dimensions sont mesurées sur les originaux inchangés et ne sont pas ramenées aux valeurs de la description.
+- Les 30 fichiers officiels d’annotation des partitions sont préservés. Les 5,640 JPEG ont été intégralement décodés avec succès ; aucune image illisible n’a été détectée.
 
-The transfer encountered a connection reset and was resumed from the partial file. The completed file matched the server's Content-Length and passed gzip integrity checks. An initial validation pass stopped at the first duplicate; the final validator records the complete duplicate audit and rejects experiment readiness.
+Le transfert a subi une réinitialisation de connexion, puis a repris à partir du fichier partiel. Le fichier complet correspondait à la valeur Content-Length du serveur et a passé les contrôles d’intégrité gzip. Une première validation s’est arrêtée au premier doublon ; le validateur final consigne l’audit complet des doublons et refuse de déclarer le jeu prêt pour l’expérimentation.
 
-## Scope and Scientific Interpretation
+## Périmètre et interprétation scientifique
 
-This experiment uses the Describable Textures Dataset (DTD), release R1.0.1, from [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/data/dtd/). DTD describes perceptual texture attributes in natural images. It is not a dataset of physical material identities: a prediction of `woven` or `striped` must not be reported as identifying a material such as fabric or metal.
+Cette expérience utilise le Describable Textures Dataset (DTD), version R1.0.1, fourni par [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/data/dtd/). DTD décrit des attributs perceptifs de texture dans des images naturelles. Ce n’est pas un jeu de données d’identification des matériaux physiques : une prédiction `woven` ou `striped` ne doit pas être présentée comme l’identification d’un matériau tel que le tissu ou le métal.
 
-The source describes 5,640 images across 47 categories, with 120 images per category, and ten predefined train/validation/test partitions. Images vary in size; the source describes dimensions between 300 and 640 pixels. Actual selected dimensions are measured during validation and recorded in the integrity report.
+La source décrit 5,640 images réparties en 47 catégories, à raison de 120 images par catégorie, ainsi que dix partitionnements prédéfinis en ensembles d’entraînement, de validation et de test. La taille des images varie ; la source annonce des dimensions comprises entre 300 et 640 pixels. Les dimensions réelles de la sélection sont mesurées pendant la validation et consignées dans le rapport d’intégrité.
 
-The related publication is M. Cimpoi, S. Maji, I. Kokkinos, S. Mohamed, and A. Vedaldi, *Describing Textures in the Wild*, CVPR 2014. Cite this work when reporting experiments using DTD.
+La publication associée est M. Cimpoi, S. Maji, I. Kokkinos, S. Mohamed et A. Vedaldi, *Describing Textures in the Wild*, CVPR 2014. Citer ce travail lors de la présentation d’expériences utilisant DTD.
 
-## Official Source and Acquisition
+## Source officielle et acquisition
 
-- Dataset website: <https://www.robots.ox.ac.uk/~vgg/data/dtd/>
-- Archive: <https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz>
-- Official README: <https://www.robots.ox.ac.uk/~vgg/data/dtd/download/README.txt>
-- The archive URL redirects to `https://thor.robots.ox.ac.uk/dtd/dtd-r1.0.1.tar.gz`, another Oxford host. No unofficial mirror is used.
+- Site du jeu de données : <https://www.robots.ox.ac.uk/~vgg/data/dtd/>
+- Archive : <https://www.robots.ox.ac.uk/~vgg/data/dtd/download/dtd-r1.0.1.tar.gz>
+- README officiel : <https://www.robots.ox.ac.uk/~vgg/data/dtd/download/README.txt>
+- L’URL de l’archive redirige vers `https://thor.robots.ox.ac.uk/dtd/dtd-r1.0.1.tar.gz`, un autre serveur d’Oxford. Aucun miroir non officiel n’est utilisé.
 
-The website provides the dataset for research purposes. The repository's software license does not grant rights to the source images. Preserve the upstream documentation and consult the dataset maintainers before uses beyond the stated research scope; this project does not assert an additional image license.
+Le site met le jeu de données à disposition à des fins de recherche. La licence logicielle du dépôt n’accorde aucun droit sur les images sources. Préserver la documentation d’origine et consulter les responsables du jeu de données avant tout usage dépassant le périmètre de recherche indiqué ; ce projet ne revendique aucune licence supplémentaire sur les images.
 
-The archive is retained locally under `data/downloads/`. Its measured byte length and locally computed SHA-256 are recorded in `data/metadata/dtd_split1_integrity.json`. That fingerprint supports future byte-for-byte comparison; it is not a checksum independently published by Oxford.
+L’archive est conservée localement sous `data/downloads/`. Sa taille mesurée en octets et son empreinte SHA-256 calculée localement sont consignées dans `data/metadata/dtd_split1_integrity.json`. Cette empreinte permettra une comparaison ultérieure octet par octet ; il ne s’agit pas d’une somme de contrôle publiée indépendamment par Oxford.
 
-## Selected Categories and Partition Policy
+## Catégories sélectionnées et politique de partitionnement
 
-The requested categories are `banded`, `chequered`, `dotted`, `fibrous`, `knitted`, `woven`, `cracked`, and `striped`. The class label is the primary attribute encoded in the image's parent directory. Joint attributes are retained in the raw annotations but are not used as multilabel targets in this experiment.
+Les catégories demandées sont `banded`, `chequered`, `dotted`, `fibrous`, `knitted`, `woven`, `cracked` et `striped`. L’étiquette de classe correspond à l’attribut principal encodé dans le répertoire parent de l’image. Les attributs conjoints sont conservés dans les annotations brutes, mais ne servent pas de cibles multi-étiquettes (Multilabel Targets) dans cette expérience.
 
-Only the official partition files `labels/train1.txt`, `labels/val1.txt`, and `labels/test1.txt` determine membership. Filter these files by the eight category names. Do not shuffle, randomly split, move observations between partitions, or combine lists from different split IDs. Other official split files remain in the raw extraction for provenance.
+Seuls les fichiers de partition officiels `labels/train1.txt`, `labels/val1.txt` et `labels/test1.txt` déterminent l’appartenance aux ensembles. Filtrer ces fichiers selon les huit noms de catégories. Ne pas mélanger les observations, effectuer de partitionnement aléatoire, déplacer des observations entre partitions ni combiner des listes issues d’identifiants de partitionnement différents. Les autres fichiers officiels restent dans l’extraction brute pour assurer la traçabilité de la provenance.
 
-Expected counts, enforced by validation rather than assumed, are:
+Les effectifs attendus, imposés par validation plutôt que supposés, sont les suivants :
 
-- Eight categories, 120 images per category, 960 selected images in total.
-- For each category: 40 training, 40 validation, and 40 test images.
-- Across categories: 320 training, 320 validation, and 320 test images.
+- Huit catégories, 120 images par catégorie, 960 images sélectionnées au total.
+- Pour chaque catégorie : 40 images d’entraînement, 40 de validation et 40 de test.
+- Toutes catégories confondues : 320 images d’entraînement, 320 de validation et 320 de test.
 
-The manifest uses split labels `train`, `validation`, and `test`. These map exactly to `train1.txt`, `val1.txt`, and `test1.txt`, respectively.
+Le manifeste utilise les étiquettes de partition `train`, `validation` et `test`. Elles correspondent exactement à `train1.txt`, `val1.txt` et `test1.txt`, respectivement.
 
-## Storage and Manifest Contract
+## Stockage et spécification du manifeste
 
-Keep the complete original archive structure under `data/raw/dtd/`, including `images/`, `labels/`, `imdb/`, and any upstream files. Do not create separate train/validation/test image directories. The manifest is the subset: its rows reference the original files without duplicating them.
+Conserver la structure complète de l’archive d’origine sous `data/raw/dtd/`, notamment `images/`, `labels/`, `imdb/` et tous les fichiers fournis avec la distribution. Ne pas créer de répertoires d’images distincts pour l’entraînement, la validation et le test. Le manifeste définit le sous-ensemble : ses lignes référencent les fichiers d’origine sans les dupliquer.
 
-The intended `data/metadata/dtd_split1_manifest.csv` is UTF-8 CSV with these columns. In the current blocked run, only `dtd_split1_official_audit.csv` is written with this schema:
+Le fichier prévu `data/metadata/dtd_split1_manifest.csv` est un CSV UTF-8 comportant les colonnes suivantes. Lors de l’exécution actuellement bloquée, seul `dtd_split1_official_audit.csv` est écrit selon ce schéma :
 
-- `relative_image_path`: Forward-slash path relative to the repository root, for example `data/raw/dtd/images/banded/banded_0001.jpg` (illustrative filename).
-- `class_label`: One of the eight selected category names.
-- `split`: `train`, `validation`, or `test`.
-- `width`: Original decoded image width in pixels.
-- `height`: Original decoded image height in pixels.
+- `relative_image_path` : chemin utilisant des barres obliques, relatif à la racine du dépôt ; par exemple `data/raw/dtd/images/banded/banded_0001.jpg` (nom de fichier illustratif).
+- `class_label` : l’un des huit noms de catégories sélectionnées.
+- `split` : `train`, `validation` ou `test`.
+- `width` : largeur de l’image d’origine décodée, en pixels.
+- `height` : hauteur de l’image d’origine décodée, en pixels.
 
-Rows follow training, validation, then test order; within each split, paths are sorted lexicographically. No image resizing, recompression, color conversion, feature extraction, or augmentation occurs during preparation.
+Les lignes suivent l’ordre entraînement, validation, puis test ; dans chaque partition, les chemins sont triés lexicographiquement. La préparation ne réalise aucun redimensionnement, aucune recompression, aucune conversion de couleur, aucune extraction de caractéristiques (Feature Extraction) ni aucune augmentation de données (Data Augmentation).
 
-## Integrity and Reproducibility Protocol
+## Protocole d’intégrité et de reproductibilité
 
-The implementation is `scripts/prepare_dtd.py`. It uses Python's standard library and an already available Pillow installation; it does not install packages.
+L’implémentation se trouve dans `scripts/prepare_dtd.py`. Elle utilise la bibliothèque standard de Python et une installation de Pillow déjà disponible ; elle n’installe aucun paquet.
 
-Before a usable manifest is written, the script must:
+Avant d’écrire un manifeste exploitable, le script doit :
 
-1. Read the gzip stream through EOF to verify its CRC and length trailer.
-2. Reject unsafe paths, archive links, unsupported entry types, and duplicate archive paths.
-3. Check extraction space and refuse to overwrite an existing `data/raw/dtd/` when extraction is requested.
-4. Compare the size and SHA-256 of every extracted file with its corresponding archive member.
-5. Verify and fully decode all 5,640 JPEG images, collecting original dimensions.
-6. Check the full dataset has 47 categories with 120 images each.
-7. Check full split 1 contains 1,880 entries per partition and 40 images per category in each partition.
-8. Reject duplicate annotation paths and all pairwise partition overlaps; require the partition union to equal the full image set.
-9. Require the selected union to equal all original images in the eight category directories, with the expected per-category and per-split counts.
-10. Audit exact duplicate file contents using SHA-256. Block a usable manifest if any identical content crosses partitions, and record all duplicate groups, including within-partition pairs.
-11. Confirm that all 30 official train/validation/test annotation files are preserved.
-12. Write metadata using exclusive creation. On cross-partition content duplication, write only an official-membership audit CSV and a blocked integrity report, then exit with code 2. Otherwise write the manifest and integrity JSON. Never replace existing metadata.
+1. Lire le flux gzip jusqu’à sa fin (End of File, EOF) pour vérifier son CRC et le champ de longueur final.
+2. Rejeter les chemins dangereux, les liens contenus dans l’archive, les types d’entrées non pris en charge et les chemins d’archive dupliqués.
+3. Vérifier l’espace nécessaire à l’extraction et refuser d’écraser un `data/raw/dtd/` existant lorsqu’une extraction est demandée.
+4. Comparer la taille et le SHA-256 de chaque fichier extrait à ceux de l’entrée correspondante dans l’archive.
+5. Vérifier et décoder intégralement les 5,640 images JPEG en relevant leurs dimensions d’origine.
+6. Vérifier que le jeu complet comporte 47 catégories de 120 images chacune.
+7. Vérifier que le partitionnement complet 1 contient 1,880 entrées par partition et 40 images par catégorie dans chaque partition.
+8. Rejeter les chemins d’annotation dupliqués et tout chevauchement entre paires de partitions ; exiger que l’union des partitions corresponde à l’ensemble complet des images.
+9. Exiger que l’union sélectionnée corresponde à toutes les images d’origine des huit répertoires de catégories, avec les effectifs attendus par catégorie et par partition.
+10. Auditer les contenus de fichiers exactement dupliqués à l’aide de SHA-256. Bloquer la création d’un manifeste exploitable si un contenu identique apparaît dans plusieurs partitions et consigner tous les groupes de doublons, y compris les paires internes à une partition.
+11. Confirmer que les 30 fichiers officiels d’annotation d’entraînement, de validation et de test sont préservés.
+12. Écrire les métadonnées en création exclusive. En cas de contenu dupliqué entre partitions, écrire uniquement un CSV d’audit de l’appartenance officielle et un rapport d’intégrité signalant le blocage, puis terminer avec le code 2. Sinon, écrire le manifeste et le JSON d’intégrité. Ne jamais remplacer de métadonnées existantes.
 
-The integrity JSON records archive and metadata CSV hashes, split annotation hashes, byte sizes, category counts, split counts, measured dimension ranges, duplicate groups, software versions, and a validation timestamp. CSV ordering is deterministic; the validation timestamp is intentionally run-specific.
+Le JSON d’intégrité consigne les empreintes de l’archive et du CSV de métadonnées, celles des annotations de partitionnement, les tailles en octets, les effectifs par catégorie et par partition, les plages de dimensions mesurées, les groupes de doublons, les versions logicielles et l’horodatage de validation. L’ordre du CSV est déterministe ; l’horodatage de validation est volontairement propre à chaque exécution.
 
-For a clean reproduction, follow [data/README.md](../data/README.md). Existing raw data can be revalidated without `--extract` if the output metadata paths do not already exist. To compare a second preparation with existing metadata, use a separate checkout and compare CSV SHA-256 values. Do not delete existing files merely to rerun preparation. If a run fails, inspect its exception and any partial outputs before proceeding; never treat a partial extraction or a blocked audit as experiment-ready.
+Pour une reproduction dans un environnement vierge, suivre [data/README.md](../data/README.md). Les données brutes existantes peuvent être revalidées sans `--extract` si les chemins de sortie des métadonnées n’existent pas encore. Pour comparer une seconde préparation aux métadonnées existantes, utiliser une copie de travail Git distincte (Checkout) et comparer les SHA-256 des CSV. Ne pas supprimer de fichiers existants uniquement pour relancer la préparation. Si une exécution échoue, examiner son exception et ses éventuelles sorties partielles avant de poursuivre ; ne jamais considérer une extraction partielle ou un audit bloqué comme exploitable pour l’expérimentation.
 
-## Future Experiment Boundaries and Limitations
+## Cadre des expériences futures et limites
 
-- Use training data to fit learned preprocessing and models. Use validation data for configuration selection, keeping the test set untouched until final evaluation.
-- This eight-category, split-1 subset is not the full 47-category, ten-split DTD benchmark. Results must be labeled accordingly and should not be directly presented as the published benchmark protocol.
-- Balanced categories do not remove variations in illumination, viewpoint, resolution, color, scale, or background. Native dimensions are retained for a later explicit preprocessing policy.
-- Attributes may coexist in one image. A single primary-label classifier simplifies this richer annotation structure.
-- Exact file hashes detect byte-identical duplicates, not visually similar or re-encoded images. Official split preservation does not prove independence of physical sources or remove near-duplicate leakage.
-- No claim is made that category labels identify the underlying physical material.
-- Dataset preparation produces no GLCMs, Haralick descriptors, trained models, performance scores, or interface.
+- Utiliser les données d’entraînement pour ajuster les prétraitements appris et les modèles. Utiliser les données de validation pour sélectionner les configurations, en conservant le jeu de test intact jusqu’à l’évaluation finale.
+- Ce sous-ensemble de huit catégories utilisant le partitionnement 1 ne constitue pas le protocole de référence DTD complet (Benchmark), qui porte sur 47 catégories et dix partitionnements. Les résultats doivent être présentés comme tels et ne doivent pas être assimilés directement au protocole de référence publié.
+- L’équilibrage des catégories ne supprime pas les variations d’éclairage, de point de vue, de résolution, de couleur, d’échelle ou d’arrière-plan. Les dimensions natives sont conservées en vue d’une politique de prétraitement explicite ultérieure.
+- Plusieurs attributs peuvent coexister dans une image. Un classifieur à étiquette principale unique simplifie cette structure d’annotation plus riche.
+- Les empreintes exactes de fichiers détectent les doublons identiques octet par octet, mais pas les images visuellement proches ou réencodées. La conservation des partitions officielles ne prouve pas l’indépendance des sources physiques et n’élimine pas la fuite liée aux quasi-doublons (Near-Duplicates).
+- Aucune affirmation n’est faite selon laquelle les étiquettes de catégories identifieraient le matériau physique sous-jacent.
+- La préparation du jeu de données ne produit aucune matrice de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM), aucun descripteur de Haralick, aucun modèle entraîné, aucun score de performance et aucune interface.
 
-The root project README is the earlier design document. This dataset plan and the measured integrity report specify the current DTD selection and preparation protocol.
+Le README racine du projet est le document de conception antérieur. Ce plan et le rapport d’intégrité mesuré précisent la sélection DTD actuelle et le protocole de préparation.
