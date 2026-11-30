@@ -1,6 +1,6 @@
 # Classification de textures par GLCM
 
-GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement et le calcul des GLCM sont implémentés et testés.** Les descripteurs de Haralick, l’apprentissage automatique supervisé (Supervised Machine Learning), la classification et Streamlit restent des phases futures.
+GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM et les six descripteurs de texture sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. L’apprentissage automatique supervisé (Supervised Machine Learning), la classification et Streamlit restent des phases futures.
 
 Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Aucun modèle n’a été entraîné et aucun score de classification n’est disponible.
 
@@ -22,7 +22,7 @@ Les objectifs prévus sont les suivants :
 - Étudier l’influence de la quantification et de la configuration GLCM sur les performances.
 - Proposer une interface Streamlit pour examiner les images, les caractéristiques et les prédictions après validation de la chaîne de traitement principale.
 
-Le prétraitement, la quantification et le calcul des GLCM sont réalisés dans cette phase. L’extraction des caractéristiques (Feature Extraction), les modèles, les métriques de classification et l’interface restent prévus ; les objectifs ne constituent pas des résultats expérimentaux.
+Le prétraitement, la quantification, les GLCM et l’extraction des caractéristiques (Feature Extraction) sont réalisés. Les modèles, les métriques de classification et l’interface restent prévus ; aucune performance prédictive n’est revendiquée.
 
 ## Fondements scientifiques : matrice de cooccurrence des niveaux de gris
 
@@ -59,14 +59,21 @@ glcm_texture/
   __init__.py
   preprocessing.py      # lecture, conversion et quantification
   glcm.py               # appel validé à graycomatrix
+  features.py           # six descripteurs NumPy et ordre fixe des 72 colonnes
   visualization.py      # figure Matplotlib à quatre panneaux
 examples/
   glcm_demo.py          # exemple synthétique 4x4 exécutable
 tests/
   test_image_processing.py
   test_create_leakage_free_splits.py
-scripts/               # préparation et nettoyage du dataset, inchangés
+  test_features.py
+  test_feature_extraction.py
+scripts/
+  prepare_dtd.py
+  create_leakage_free_splits.py
+  extract_features.py   # export local, sans modification du manifeste
 data/metadata/         # manifestes et audits, inchangés
+data/processed/        # CSV de caractéristiques local, ignoré par Git
 ```
 
 - `load_image(path)` décode une image en BGR `uint8` avec OpenCV. Python lit les octets et `cv2.imdecode` réalise le décodage, afin de prendre en charge les chemins accentués sous Windows. Le fichier source n’est jamais réécrit. `IMREAD_COLOR` demande trois canaux sur 8 bits ; les éventuels canaux alpha sont ignorés et les fichiers en niveaux de gris sont décodés sur trois canaux. `IMREAD_IGNORE_ORIENTATION` évite une rotation EXIF automatique et préserve les dimensions natives utilisées dans le manifeste.
@@ -74,6 +81,8 @@ data/metadata/         # manifestes et audits, inchangés
 - `quantize_grayscale(gray)` calcule `gray // 16` : 0–15 donnent 0, 16–31 donnent 1, et 240–255 donnent 15. Les intervalles sont fixes ; il n’y a ni ajustement à l’image ni apprentissage d’une échelle.
 - `compute_glcm(quantized, symmetric=True, normed=True)` renvoie les 12 matrices sous la forme `(16, 16, 3, 4)`.
 - `plot_preprocessing(image_bgr)` renvoie une figure affichant l’original en RGB, les niveaux de gris, la quantification et une GLCM. `distance_index` et `angle_index` permettent de sélectionner la matrice représentée. L’appelant choisit de montrer ou de sauvegarder la figure.
+- `asm(P)`, `contrast(P)`, `correlation(P)`, `variance(P)`, `idm(P)` et `entropy(P)` calculent les six descripteurs d’une matrice de probabilité ; `texture_features(P)` les renvoie ensemble dans cet ordre.
+- `extract_glcm_features(matrices)` transforme les 12 GLCM en un tableau `(3, 4, 6)`. `flatten_glcm_features(matrices)` fournit le vecteur `(72,)` associé à `FEATURE_COLUMNS`.
 
 Les tableaux doivent être non vides et de type `uint8`. Les conversions en niveaux de gris acceptent deux dimensions ou trois canaux couleur ; les tableaux flottants, valeurs hors du domaine représentable, canaux ambigus et formes invalides sont rejetés sans remise à l’échelle implicite. Les GLCM exigent une entrée 2D dont les valeurs sont comprises entre 0 et 15 et une taille minimale de 4×4, afin que les 12 configurations disposent toutes de paires valides. Un fichier absent provoque `FileNotFoundError` ; un fichier vide ou indécodable provoque `ValueError`. Aucun redimensionnement, déplacement ou écrasement d’image n’est effectué.
 
@@ -181,13 +190,13 @@ La heatmap utilise `viridis`, une origine en haut à gauche et une interpolation
 & .\.venv\Scripts\python.exe scripts/create_leakage_free_splits.py --verify --seed 42
 ```
 
-pytest découvre aussi les 16 tests unitaires existants de nettoyage. Les nouveaux tests couvrent les couleurs BGR/RGB connues, les 256 intensités possibles, les chemins accentués, les dimensions EXIF, les fichiers absents ou indécodables, les tableaux invalides, les matrices constantes, la symétrie, la normalisation, la reproductibilité, le comptage manuel des 12 décalages avec les quatre combinaisons de paramètres, et le rendu PNG sans interface graphique. Aucun test n’entraîne de modèle ni ne modifie le dataset.
+La suite locale comprend 158 tests, dont les 16 tests initiaux de nettoyage et les tests de traitement d’image. Les tests couvrent les couleurs BGR/RGB connues, les 256 intensités possibles, les chemins accentués, les dimensions EXIF, les fichiers absents ou indécodables, les tableaux invalides, les matrices constantes, la symétrie, la normalisation, la reproductibilité, le comptage manuel des 12 décalages avec les quatre combinaisons de paramètres, et le rendu PNG sans interface graphique. Les tests des descripteurs utilisent des résultats analytiques indépendants ; ceux de l’export vérifient la traçabilité, les erreurs, le refus d’écrasement et la reproductibilité du CSV. Deux images réelles de chaque partition sont également vérifiées : ces trois tests d’intégration sont ignorés si le dataset local est absent. Lors de la validation locale, les 158 tests réussissent sans test ignoré. Aucun test n’entraîne de modèle ni ne modifie les données officielles.
 
 Sources techniques : [graycomatrix — scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.feature.html#skimage.feature.graycomatrix), [conversions de couleur — OpenCV](https://github.com/opencv/opencv/blob/5.x/modules/imgproc/doc/colors.markdown), [imshow — Matplotlib](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.imshow.html).
 
 ## Caractéristiques de texture de Haralick
 
-L’ensemble de caractéristiques prévu comprend les six descripteurs suivants. Dans les définitions ci-dessous, `P(i, j)` est une GLCM normalisée, les indices vont de `0` à `L - 1` et chaque double somme porte sur toutes les entrées `(i, j)`.
+L’ensemble de caractéristiques implémenté dans `glcm_texture/features.py` comprend les six descripteurs suivants, calculés uniquement avec NumPy. Dans les définitions ci-dessous, `P(i, j)` est une GLCM normalisée, les indices vont de `0` à `L - 1` et chaque double somme porte sur toutes les entrées `(i, j)`.
 
 ```text
 px(i) = sum_j P(i, j)              py(j) = sum_i P(i, j)
@@ -202,7 +211,7 @@ sigma_y^2 = sum_j (j - mu_y)^2 * py(j)
 ASM = sum_i sum_j P(i, j)^2
 ```
 
-L’ASM mesure la concentration des probabilités de cooccurrence. Des valeurs plus élevées indiquent une distribution concentrée sur un nombre plus restreint d’entrées. L’ASM sera distingué de l’énergie, couramment définie comme la racine carrée de l’ASM.
+L’ASM mesure la concentration des probabilités de cooccurrence. Des valeurs plus élevées indiquent une distribution concentrée sur un nombre plus restreint d’entrées. L’énergie vaut la racine carrée de l’ASM : elle ne fait pas partie des six descripteurs exportés et ne remplace pas l’ASM.
 
 ### Contraste (Contrast)
 
@@ -219,7 +228,7 @@ Correlation = sum_i sum_j (i - mu_x) * (j - mu_y) * P(i, j)
               / (sigma_x * sigma_y)
 ```
 
-La corrélation mesure la dépendance linéaire entre les niveaux de gris appariés. La formule n’est pas définie si l’un des écarts-types marginaux est nul. Une règle cohérente de traitement de ces cas sera spécifiée et testée avant l’entraînement.
+La corrélation mesure la dépendance linéaire entre les niveaux de gris appariés. La formule n’est pas définie si l’un des écarts-types marginaux est nul. **Convention retenue : retourner `0.0` si une marge est constante ou si une variance marginale vaut exactement zéro.** Aucun seuil arbitraire ne ramène les petites variances positives à zéro. Les divisions sont effectuées successivement par `sigma_x` et `sigma_y` pour éviter le sous-dépassement numérique qui pourrait résulter du produit de deux variances très petites. Cette convention est documentée et testée ; elle ne constitue pas une mesure de dépendance pour une marge constante.
 
 ### Variance
 
@@ -227,7 +236,7 @@ La corrélation mesure la dépendance linéaire entre les niveaux de gris appari
 Variance = sum_i sum_j (i - mu_x)^2 * P(i, j)
 ```
 
-Le projet prévoit d’utiliser la convention de variance marginale selon les lignes, qui mesure la dispersion des niveaux de gris autour de `mu_x`. Les conventions de variance de Haralick pouvant différer, la définition retenue restera explicite dans l’implémentation et la configuration des expériences.
+Le projet utilise la variance marginale selon les lignes, qui mesure la dispersion des niveaux de gris autour de `mu_x`. Ce n’est ni la variance des coefficients de la matrice, ni une moyenne des variances des deux marges. Un test sur une matrice non symétrique distingue explicitement la marge des lignes de celle des colonnes.
 
 ### Moment inverse des différences (Inverse Difference Moment, IDM)
 
@@ -235,7 +244,7 @@ Le projet prévoit d’utiliser la convention de variance marginale selon les li
 IDM = sum_i sum_j P(i, j) / (1 + (i - j)^2)
 ```
 
-L’IDM privilégie les cooccurrences proches de la diagonale principale et décrit la similarité locale des niveaux de gris. Des mesures d’homogénéité apparentées peuvent employer d’autres dénominateurs ; l’implémentation prévue suivra la définition fondée sur le carré de la différence ci-dessus.
+L’IDM privilégie les cooccurrences proches de la diagonale principale et décrit la similarité locale des niveaux de gris. Des mesures d’homogénéité apparentées peuvent employer d’autres dénominateurs ; l’implémentation utilise exactement le carré de la différence défini ci-dessus.
 
 ### Entropie (Entropy)
 
@@ -245,26 +254,74 @@ Entropy = -sum_i sum_j P(i, j) * log2(P(i, j))
 
 L’entropie mesure l’incertitude de la distribution des cooccurrences. Les entrées de probabilité nulle contribuent pour zéro et les logarithmes en base 2 expriment l’entropie en bits.
 
+## Extraction des 72 caractéristiques
+
+Les fonctions rejettent les matrices vides, non carrées, complexes, booléennes, non numériques, négatives ou non finies. Les coefficients doivent appartenir à `[0, 1]` et chaque matrice doit sommer à 1, avec une tolérance absolue de `1e-8` et une tolérance relative nulle. Cette tolérance couvre les arrondis flottants ; aucune renormalisation silencieuse n’est appliquée. L’entropie sélectionne les probabilités strictement positives avant `log2`, ce qui évite `log2(0)`. Les résultats sont en `float64` et doivent tous être finis.
+
+Exemple d’extraction pour une image déjà présente dans le manifeste :
+
+```python
+from glcm_texture import (
+    FEATURE_COLUMNS, load_image, to_grayscale, quantize_grayscale,
+    compute_glcm, extract_glcm_features, flatten_glcm_features,
+)
+
+bgr = load_image("data/raw/dtd/images/banded/banded_0005.jpg")
+matrices = compute_glcm(quantize_grayscale(to_grayscale(bgr)))
+tensor = extract_glcm_features(matrices)
+vector = flatten_glcm_features(matrices)
+assert tensor.shape == (3, 4, 6)
+assert vector.shape == (72,)
+assert len(FEATURE_COLUMNS) == 72
+print(FEATURE_COLUMNS[:6])
+# ('asm_d1_a0', 'contrast_d1_a0', 'correlation_d1_a0',
+#  'variance_d1_a0', 'idm_d1_a0', 'entropy_d1_a0')
+```
+
+L’ordre est fixe : distances `1, 2, 3`, puis angles `0, 45, 90, 135` degrés, puis descripteurs `asm, contrast, correlation, variance, idm, entropy`. L’aplatissement utilise l’ordre C : l’indice vaut `((distance_index * 4) + angle_index) * 6 + feature_index`. La première colonne est `asm_d1_a0` et la dernière `entropy_d3_a135`. Il n’y a ni moyenne entre orientations, ni sélection de caractéristiques, ni mise à l’échelle apprise.
+
+Vérification analytique indépendante : pour une matrice 2×2 uniforme dont les quatre coefficients valent `0.25`, les six résultats sont respectivement `[0.25, 0.5, 0.0, 0.25, 0.75, 2.0]`. Pour une matrice diagonale 2×2 de coefficients `0.5`, ils valent `[0.5, 0.0, 1.0, 0.25, 1.0, 1.0]`. Ce sont des exemples mathématiques, pas des performances expérimentales sur DTD.
+
+## Génération du dataset numérique local
+
+Depuis la racine du dépôt :
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.extract_features
+# Pour une nouvelle sortie, sans remplacer le CSV déjà présent :
+& .\.venv\Scripts\python.exe -m scripts.extract_features --output data/processed/dtd_split1_features_v2.csv
+```
+
+Le script lit par défaut `data/metadata/dtd_split1_clean_manifest.csv` et vérifie son empreinte par rapport au rapport d’intégrité existant. Il parcourt les lignes dans leur ordre initial et produit `data/processed/dtd_split1_features.csv`. Le résultat local vérifié contient **944 lignes de données et 76 colonnes : 72 valeurs numériques, plus `image_path`, `sha256`, `label` et `partition`**. Les chemins sont relatifs à la racine du dépôt. La partition exportée est exclusivement `experimental_split` du manifeste.
+
+Les effectifs restent de 315/315/314 pour entraînement/validation/test. `dotted` contient 35/35/34 images ; chacune des sept autres classes conserve 40/40/40 images. Les 944 lignes contiennent chacune 72 valeurs numériques finies. Les images ne sont ni rééquilibrées ni redistribuées. Les étiquettes et noms de partitions sont copiés pour la traçabilité et n’entrent jamais dans le calcul des caractéristiques. `extract_image_features(path)` reçoit uniquement un chemin d’image ; `extract_dataset(manifest, output)` effectue les contrôles et l’export.
+
+Avant l’écriture, le script vérifie les classes, partitions, chemins, SHA-256, dimensions et doublons du manifeste, puis la lisibilité de chaque image et son empreinte avant et après calcul. Il accumule les lignes en mémoire avant de créer exclusivement le nouveau CSV : une image manquante ou invalide n’entraîne pas la publication d’un CSV partiel. Tout fichier de sortie existant est refusé ; il faut choisir un nouveau nom plutôt que l’écraser. Les CSV sont UTF-8, à fins de ligne LF, et les flottants utilisent 17 chiffres significatifs pour permettre une relecture fidèle.
+
+`data/processed/` est déjà ignoré par `.gitignore`. Aucun CSV de caractéristiques ni aucune image ne doivent être ajoutés à Git. Aucun paquet supplémentaire n’est installé pour cette phase. Les formules et l’ordre des colonnes sont vérifiés sur des cas analytiques, la reproductibilité est contrôlée sur des exports de test et deux images réelles de chaque partition sont testées. Les partitions et formules restent fixes ; aucune exploitation des étiquettes, optimisation sur la validation ou évaluation de modèle n’a lieu.
+
+Les descripteurs dépendent de la quantification et des décalages retenus ; les offsets diagonaux identiques aux distances 1 et 2 peuvent produire des colonnes redondantes. Le vecteur concaténé n’est pas invariant par rotation. L’absence de fuite est limitée aux doublons exacts détectés par SHA-256, et les classes DTD décrivent des attributs perceptifs plutôt que des matériaux physiques. Ces limites restent applicables au CSV numérique.
+
 ## Chaîne de traitement : étapes réalisées et prévues
 
 1. **Chargement des images — implémenté :** lire une image avec OpenCV, vérifier sa lisibilité et conserver ses dimensions natives. Le manifeste expérimental fournit les chemins et les étiquettes ; aucun entraînement par lot n’est lancé.
 2. **Conversion en niveaux de gris — implémentée :** utiliser explicitement BGR ou RGB avec `cv2.cvtColor`.
 3. **Quantification — implémentée :** appliquer une division entière par 16 pour produire les niveaux 0 à 15, sans redimensionnement.
 4. **Extraction des GLCM — implémentée :** calculer les 12 matrices symétriques normalisées avec scikit-image.
-5. **Extraction des caractéristiques :** calculer l’ASM, le contraste, la corrélation, la variance, l’IDM et l’entropie pour chaque matrice.
+5. **Extraction des caractéristiques — implémentée :** calculer l’ASM, le contraste, la corrélation, la variance, l’IDM et l’entropie pour chaque matrice, puis exporter les 72 valeurs par image.
 6. **Classification :** entraîner et comparer des modèles supervisés de référence, par exemple une machine à vecteurs de support (Support Vector Machine) et une forêt aléatoire (Random Forest). Le choix final des estimateurs et des hyperparamètres reste à établir.
 7. **Évaluation :** mesurer les performances sur les données réservées et examiner les erreurs par classe à l’aide d’une matrice de confusion (Confusion Matrix).
 
-Lorsque l’estimateur l’exige, la mise à l’échelle des caractéristiques (Feature Scaling) sera ajustée uniquement sur les données d’entraînement. La représentation finale des caractéristiques sera définie avant la comparaison des modèles ; la concaténation des caractéristiques de chaque configuration constitue la référence initialement proposée.
+Lorsque l’estimateur l’exigera, la mise à l’échelle des caractéristiques (Feature Scaling) sera ajustée uniquement sur les données d’entraînement. La représentation actuelle concatène les six caractéristiques de chaque configuration ; aucune transformation apprise n’est appliquée dans cette phase.
 
 ## Configurations GLCM implémentées
 
 - **Distances :** `1`, `2` et `3` pixels.
 - **Orientations :** `0`, `45`, `90` et `135` degrés, correspondant à `0`, `pi/4`, `pi/2` et `3*pi/4` radians.
 - **Nombre de configurations :** trois distances multipliées par quatre orientations donnent 12 matrices par image.
-- **Vecteur de caractéristiques proposé :** six descripteurs par matrice produiraient 72 valeurs par image en cas de concaténation sans agrégation.
+- **Vecteur de caractéristiques implémenté :** six descripteurs par matrice produisent 72 valeurs par image, concaténées sans agrégation.
 
-Les distances et les angles suivent les décalages entiers documentés et testés plus haut. Une agrégation des orientations ou d’autres stratégies pourront être comparées ultérieurement ; l’invariance par rotation n’est pas présumée. Le vecteur proposé de 72 caractéristiques reste théorique : aucun descripteur n’est encore extrait.
+Les distances et les angles suivent les décalages entiers documentés et testés plus haut. Une agrégation des orientations ou d’autres stratégies pourront être comparées ultérieurement ; l’invariance par rotation n’est pas présumée. Le vecteur actuel contient les 72 caractéristiques mesurées pour chaque image du manifeste expérimental.
 
 ## Application envisagée : classification de textures de matériaux
 
@@ -307,20 +364,20 @@ Les rapports présenteront la précision, le rappel, le score F1 et l’effectif
 - [x] Établir la structure minimale du projet Python et les spécifications des dépendances.
 - [x] Implémenter le chargement des images, la conversion en niveaux de gris et la quantification.
 - [x] Implémenter les 12 GLCM à 16 niveaux et vérifier les conventions de décalage.
-- [ ] Implémenter et valider les six descripteurs sur de petits exemples vérifiables analytiquement.
+- [x] Implémenter et valider les six descripteurs sur de petits exemples vérifiables analytiquement.
 - [x] Définir des partitions expérimentales reproductibles sans doublons exacts.
-- [ ] Définir les représentations des caractéristiques.
+- [x] Définir l’ordre des 72 caractéristiques et exporter les 944 lignes sans modifier les partitions.
 - [ ] Entraîner et comparer les classifieurs de référence en sélectionnant les modèles uniquement à partir des données d’entraînement.
 - [ ] Évaluer la chaîne retenue sur les données réservées et documenter ses limites.
 - [ ] Construire la démonstration Streamlit après validation de la chaîne principale.
 
 ## État du projet
 
-**Étape actuelle : prétraitement et calcul des matrices GLCM.**
+**Étape actuelle : extraction des six descripteurs et construction du dataset numérique.**
 
-Le dataset DTD est préparé et audité ; son manifeste expérimental contient 944 références uniques selon SHA-256. Le prétraitement, les 12 GLCM, un exemple synthétique, les visualisations et les tests sont implémentés. Les descripteurs de texture, les modèles de classification, les scripts d’évaluation prédictive et l’interface Streamlit restent prévus. Aucun résultat de classification n’est revendiqué.
+Le dataset DTD est préparé et audité ; son manifeste expérimental contient 944 références uniques selon SHA-256. Le prétraitement, les 12 GLCM, les six descripteurs, l’export local de 72 valeurs par image, les exemples, les visualisations et les tests sont implémentés. Les modèles de classification, les scripts d’évaluation prédictive et l’interface Streamlit restent prévus. Aucun résultat de classification n’est revendiqué.
 
-L’extraction et la validation des descripteurs de Haralick pourront constituer une phase ultérieure distincte. Cette phase s’arrête au prétraitement et aux matrices GLCM ; aucune fonctionnalité de classification ou d’interface n’est commencée.
+Cette phase s’arrête au dataset numérique vérifié. Aucune fonctionnalité de classification, d’entraînement ou d’interface n’est commencée.
 
 ## Licence
 
