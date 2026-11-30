@@ -1,0 +1,132 @@
+{
+  "dpi_requested": 300,
+  "figures": [
+    {
+      "path": "03_preparation_dataset/audit_doublons_reconstitue.png",
+      "retrospective": true,
+      "width": 3300,
+      "height": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "0b0e6f20c15a169a585ead1e6bf0491fbf5ca4a1f2d67914794488019afaf412"
+    },
+    {
+      "path": "04_pretraitement_glcm/pretraitement_synthetique_regenere.png",
+      "retrospective": true,
+      "width": 3000,
+      "height": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "520c1ecdf99470997cbf60ded18d8f7a98e6e1489298dc16fbb249eb1ab9c9e8"
+    },
+    {
+      "path": "04_pretraitement_glcm/comparaison_symetrie_glcm.png",
+      "retrospective": true,
+      "width": 3600,
+      "height": 1440,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "a081c1e73a1c83176ea20e5848f89a1a48941a2264a150ab4f41589ad39e7a16"
+    },
+    {
+      "path": "05_caracteristiques/descripteurs_exemples_synthetiques.png",
+      "retrospective": true,
+      "width": 3600,
+      "height": 1800,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "7b98fb574957c301fb08eb43556bcfeacb9b8ffe2fe165b8111c4d431282aedb"
+    },
+    {
+      "path": "06_classification/distribution_des_classes.png",
+      "retrospective": false,
+      "width": 3600,
+      "height": 1740,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "da5873a1eb75b576ef92a1ab0fac7d2aa3bf0ae6b6233e27fce1105d21a08cd1"
+    },
+    {
+      "path": "06_classification/comparaison_modeles_validation.png",
+      "retrospective": false,
+      "width": 3450,
+      "height": 1800,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "8aa5c7919908b8adc0028018d81ad6b3aa8bee2a54ec88c3a7bbebcc224392ba"
+    },
+    {
+      "path": "06_classification/matrice_confusion_validation_svm.png",
+      "retrospective": false,
+      "width": 3000,
+      "height": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "6330543ccc1c5ea6135f330ae20cffaceff08985733e18176424d659b77ec003"
+    },
+    {
+      "path": "06_classification/matrice_confusion_validation_foret_aleatoire.png",
+      "retrospective": false,
+      "width": 3000,
+      "height": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "09a65252f30de81ee6ebad069b53acd00f990b0b3f9dad6aaa32d5309dc1fade"
+    },
+    {
+      "path": "06_classification/matrice_confusion_test_final.png",
+      "retrospective": false,
+      "width": 3000,
+      "height": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "4540c2d76683c616e5bc7af4f03e7ea2a18aed9c1fc62f2861436787f50e437b"
+    },
+    {
+      "path": "06_classification/tableau_des_metriques.png",
+      "retrospective": false,
+      "width": 3600,
+      "height": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "dac1672a61b00bd4a400a9e2f09d422714614536361e96361b42ba625c3a0e5b"
+    },
+    {
+      "path": "06_classification/rapport_par_classe_test_final.png",
+      "retrospective": false,
+      "width": 3300,
+      "height": 2100,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "0097742aa357979d5050a3d642a3561d3321c16604f2c315947ae6c9ab52e2a9"
+    }
+  ],
+  "source_sha256": {
+    "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9",
+    "docs/results/06_classification/test_final.json": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc",
+    "data/metadata/dtd_split1_integrity.json": "73e361028a89ca032b32ee40e6c87a404e92ede2e28cb8801b684b0f047865cf"
+  },
+  "note": "Phases 03–05 : régénérations rétrospectives, pas captures historiques. Phase 06 : résultats mesurés figés."
+}
