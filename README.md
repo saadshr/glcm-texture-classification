@@ -1,18 +1,25 @@
 # Classification de textures par GLCM
 
-GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM et les six descripteurs de texture sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. L’apprentissage automatique supervisé (Supervised Machine Learning), la classification et Streamlit restent des phases futures.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-2.4-013243?logo=numpy)
+![OpenCV](https://img.shields.io/badge/OpenCV-5.0-5C3EE8?logo=opencv)
+![scikit-image](https://img.shields.io/badge/scikit--image-0.26-65A5A6)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10-11557C)
 
-Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Aucun modèle n’a été entraîné et aucun score de classification n’est disponible.
+GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée ; l’interface Streamlit reste prévue.
+
+Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Le modèle sélectionné uniquement sur Validation est un SVM RBF : son évaluation finale unique sur Test donne **53,50 % d’exactitude** et **52,91 % de F1 macro**. Le [rapport de phase 06](docs/phase06_results.md) précise le protocole et ses limites.
 
 ## Problématique et motivation
 
 Les matériaux peuvent différer par la rugosité, la régularité, la granularité et la structure directionnelle de leur surface. Ces propriétés visuelles peuvent être difficiles à représenter à partir des seules intensités des pixels ou de statistiques globales d’intensité.
 
-Les descripteurs GLCM résument les relations spatiales entre niveaux de gris voisins. L’approche envisagée étudiera si ces statistiques de texture interprétables permettent de distinguer des catégories de matériaux selon un protocole expérimental reproductible. Les difficultés possibles comprennent les variations d’éclairage, l’échelle des images, l’orientation des surfaces et la variabilité au sein de chaque catégorie de matériaux.
+Les descripteurs GLCM résument les relations spatiales entre niveaux de gris voisins. L’expérience étudie si ces statistiques de texture interprétables permettent de distinguer des catégories de matériaux selon un protocole expérimental reproductible. Les difficultés possibles comprennent les variations d’éclairage, l’échelle des images, l’orientation des surfaces et la variabilité au sein de chaque catégorie de matériaux.
 
 ## Objectifs du projet
 
-Les objectifs prévus sont les suivants :
+Les objectifs du projet sont les suivants ; leur état réel est précisé dans la feuille de route :
 
 - Définir une chaîne reproductible de prétraitement et d’extraction de caractéristiques de texture.
 - Calculer les GLCM pour plusieurs distances et orientations.
@@ -22,7 +29,7 @@ Les objectifs prévus sont les suivants :
 - Étudier l’influence de la quantification et de la configuration GLCM sur les performances.
 - Proposer une interface Streamlit pour examiner les images, les caractéristiques et les prédictions après validation de la chaîne de traitement principale.
 
-Le prétraitement, la quantification, les GLCM et l’extraction des caractéristiques (Feature Extraction) sont réalisés. Les modèles, les métriques de classification et l’interface restent prévus ; aucune performance prédictive n’est revendiquée.
+Le prétraitement, la quantification, les GLCM et l’extraction des caractéristiques (Feature Extraction) sont réalisés. Les deux modèles de référence et leurs métriques sont également réalisés. L’interface reste prévue ; les résultats mesurés sont limités au protocole DTD documenté.
 
 ## Fondements scientifiques : matrice de cooccurrence des niveaux de gris
 
@@ -40,7 +47,7 @@ L’implémentation actuelle utilise 16 niveaux, une symétrisation et une norma
 
 ## Installation et environnement
 
-Environnement vérifié sous Windows : Python 3.12.1, NumPy 2.4.3, OpenCV 5.0.0.93, scikit-image 0.26.0, Matplotlib 3.10.8, Pillow 12.1.1 et pytest 9.2.0. Les dépendances directes sont spécifiées dans [requirements.txt](requirements.txt) et [requirements-dev.txt](requirements-dev.txt). Pillow sert aux audits de données et aux tests ; scikit-learn et Streamlit ne sont pas nécessaires à cette phase.
+Environnement vérifié sous Windows : Python 3.12.1, NumPy 2.4.3, OpenCV 5.0.0.93, scikit-image 0.26.0, Matplotlib 3.10.8, scikit-learn 1.8.0, Pillow 12.1.1 et pytest 9.2.0. Les dépendances directes sont spécifiées dans [requirements.txt](requirements.txt) et [requirements-dev.txt](requirements-dev.txt). Pillow sert aux audits de données et aux tests ; scikit-learn réalise la classification. Streamlit n’est pas intégré.
 
 Depuis la racine du dépôt, pour un nouvel environnement :
 
@@ -50,7 +57,7 @@ python -m venv .venv
 & .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Dans l’environnement local utilisé pour cette phase, les bibliothèques déjà présentes sont réutilisées par un environnement créé avec `--system-site-packages`. Seuls scikit-image, pytest et leurs dépendances transitives manquantes ont été ajoutés localement. Les versions ci-dessus décrivent l’environnement testé ; les dépendances transitives ne constituent pas un verrouillage complet de l’environnement.
+Dans l’environnement local utilisé pour cette phase, les bibliothèques déjà présentes sont réutilisées par un environnement créé avec `--system-site-packages`. Les installations des phases précédentes sont réutilisées. Aucun paquet n’a été installé pendant la phase 06 ; scikit-learn était déjà disponible et sa version est désormais déclarée. Les versions ci-dessus décrivent l’environnement testé ; les dépendances transitives ne constituent pas un verrouillage complet de l’environnement.
 
 ## Architecture minimale et fonctions implémentées
 
@@ -60,6 +67,8 @@ glcm_texture/
   preprocessing.py      # lecture, conversion et quantification
   glcm.py               # appel validé à graycomatrix
   features.py           # six descripteurs NumPy et ordre fixe des 72 colonnes
+  classification.py     # audit, pipelines Train, sélection Validation, Test unique
+  reporting.py          # figures depuis les rapports figés, sans entraînement
   visualization.py      # figure Matplotlib à quatre panneaux
 examples/
   glcm_demo.py          # exemple synthétique 4x4 exécutable
@@ -68,12 +77,19 @@ tests/
   test_create_leakage_free_splits.py
   test_features.py
   test_feature_extraction.py
+  test_classification.py
+  test_reporting.py
 scripts/
   prepare_dtd.py
   create_leakage_free_splits.py
   extract_features.py   # export local, sans modification du manifeste
+  classify_textures.py  # étapes validation puis test, sorties exclusives
+  generate_figures.py   # export reproductible à 300 dpi
 data/metadata/         # manifestes et audits, inchangés
 data/processed/        # CSV de caractéristiques local, ignoré par Git
+data/models/           # modèle et marqueur Test locaux, ignorés par Git
+docs/results/06_classification/  # métriques JSON versionnées
+docs/screenshots/      # figures PNG et inventaire de provenance
 ```
 
 - `load_image(path)` décode une image en BGR `uint8` avec OpenCV. Python lit les octets et `cv2.imdecode` réalise le décodage, afin de prendre en charge les chemins accentués sous Windows. Le fichier source n’est jamais réécrit. `IMREAD_COLOR` demande trois canaux sur 8 bits ; les éventuels canaux alpha sont ignorés et les fichiers en niveaux de gris sont décodés sur trois canaux. `IMREAD_IGNORE_ORIENTATION` évite une rotation EXIF automatique et préserve les dimensions natives utilisées dans le manifeste.
@@ -190,7 +206,7 @@ La heatmap utilise `viridis`, une origine en haut à gauche et une interpolation
 & .\.venv\Scripts\python.exe scripts/create_leakage_free_splits.py --verify --seed 42
 ```
 
-La suite locale comprend 158 tests, dont les 16 tests initiaux de nettoyage et les tests de traitement d’image. Les tests couvrent les couleurs BGR/RGB connues, les 256 intensités possibles, les chemins accentués, les dimensions EXIF, les fichiers absents ou indécodables, les tableaux invalides, les matrices constantes, la symétrie, la normalisation, la reproductibilité, le comptage manuel des 12 décalages avec les quatre combinaisons de paramètres, et le rendu PNG sans interface graphique. Les tests des descripteurs utilisent des résultats analytiques indépendants ; ceux de l’export vérifient la traçabilité, les erreurs, le refus d’écrasement et la reproductibilité du CSV. Deux images réelles de chaque partition sont également vérifiées : ces trois tests d’intégration sont ignorés si le dataset local est absent. Lors de la validation locale, les 158 tests réussissent sans test ignoré. Aucun test n’entraîne de modèle ni ne modifie les données officielles.
+La suite locale comprend **180 tests**, tous réussis sans test ignoré lors de cette phase. Elle couvre les 16 tests initiaux de nettoyage, le prétraitement BGR/RGB, la quantification, les 12 GLCM, les six formules analytiques et l’export reproductible. Les nouveaux tests vérifient les rôles Train/Validation/Test, les pipelines, le scaler ajusté sur Train, l’exclusion des métadonnées, les métriques connues, la reproductibilité et le verrou d’évaluation Test unique. Les tests de classification utilisent des données synthétiques et ne relancent pas l’expérience Test réelle. Les rendus PNG vérifient les dimensions, les empreintes et l’absence d’appel à `fit` ou `predict`. Les tests d’intégration d’extraction sur images réelles sont ignorés lorsque le dataset local est absent. Aucun test ne modifie les données officielles.
 
 Sources techniques : [graycomatrix — scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.feature.html#skimage.feature.graycomatrix), [conversions de couleur — OpenCV](https://github.com/opencv/opencv/blob/5.x/modules/imgproc/doc/colors.markdown), [imshow — Matplotlib](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.imshow.html).
 
@@ -298,21 +314,21 @@ Les effectifs restent de 315/315/314 pour entraînement/validation/test. `dotted
 
 Avant l’écriture, le script vérifie les classes, partitions, chemins, SHA-256, dimensions et doublons du manifeste, puis la lisibilité de chaque image et son empreinte avant et après calcul. Il accumule les lignes en mémoire avant de créer exclusivement le nouveau CSV : une image manquante ou invalide n’entraîne pas la publication d’un CSV partiel. Tout fichier de sortie existant est refusé ; il faut choisir un nouveau nom plutôt que l’écraser. Les CSV sont UTF-8, à fins de ligne LF, et les flottants utilisent 17 chiffres significatifs pour permettre une relecture fidèle.
 
-`data/processed/` est déjà ignoré par `.gitignore`. Aucun CSV de caractéristiques ni aucune image ne doivent être ajoutés à Git. Aucun paquet supplémentaire n’est installé pour cette phase. Les formules et l’ordre des colonnes sont vérifiés sur des cas analytiques, la reproductibilité est contrôlée sur des exports de test et deux images réelles de chaque partition sont testées. Les partitions et formules restent fixes ; aucune exploitation des étiquettes, optimisation sur la validation ou évaluation de modèle n’a lieu.
+`data/processed/` est déjà ignoré par `.gitignore`. Aucun CSV de caractéristiques ni aucune image ne doivent être ajoutés à Git. Aucun paquet supplémentaire n’est installé pour cette phase. Les formules et l’ordre des colonnes sont vérifiés sur des cas analytiques, la reproductibilité est contrôlée sur des exports de test et deux images réelles de chaque partition sont testées. Les partitions et formules restent fixes pendant l’extraction. Les étiquettes sont utilisées ensuite uniquement comme cibles de classification ; la phase 06 exploite le CSV sans le modifier.
 
 Les descripteurs dépendent de la quantification et des décalages retenus ; les offsets diagonaux identiques aux distances 1 et 2 peuvent produire des colonnes redondantes. Le vecteur concaténé n’est pas invariant par rotation. L’absence de fuite est limitée aux doublons exacts détectés par SHA-256, et les classes DTD décrivent des attributs perceptifs plutôt que des matériaux physiques. Ces limites restent applicables au CSV numérique.
 
 ## Chaîne de traitement : étapes réalisées et prévues
 
-1. **Chargement des images — implémenté :** lire une image avec OpenCV, vérifier sa lisibilité et conserver ses dimensions natives. Le manifeste expérimental fournit les chemins et les étiquettes ; aucun entraînement par lot n’est lancé.
+1. **Chargement des images — implémenté :** lire une image avec OpenCV, vérifier sa lisibilité et conserver ses dimensions natives. Le manifeste expérimental fournit les chemins et les étiquettes sans modification des originaux.
 2. **Conversion en niveaux de gris — implémentée :** utiliser explicitement BGR ou RGB avec `cv2.cvtColor`.
 3. **Quantification — implémentée :** appliquer une division entière par 16 pour produire les niveaux 0 à 15, sans redimensionnement.
 4. **Extraction des GLCM — implémentée :** calculer les 12 matrices symétriques normalisées avec scikit-image.
 5. **Extraction des caractéristiques — implémentée :** calculer l’ASM, le contraste, la corrélation, la variance, l’IDM et l’entropie pour chaque matrice, puis exporter les 72 valeurs par image.
-6. **Classification :** entraîner et comparer des modèles supervisés de référence, par exemple une machine à vecteurs de support (Support Vector Machine) et une forêt aléatoire (Random Forest). Le choix final des estimateurs et des hyperparamètres reste à établir.
-7. **Évaluation :** mesurer les performances sur les données réservées et examiner les erreurs par classe à l’aide d’une matrice de confusion (Confusion Matrix).
+6. **Classification — implémentée :** comparer une machine à vecteurs de support (Support Vector Machine, SVM) RBF et une forêt aléatoire (Random Forest), ajustées exclusivement sur Train et sélectionnées sur Validation.
+7. **Évaluation — réalisée :** mesurer une seule fois le modèle retenu sur Test et commenter les erreurs par classe à l’aide d’une matrice de confusion (Confusion Matrix).
 
-Lorsque l’estimateur l’exigera, la mise à l’échelle des caractéristiques (Feature Scaling) sera ajustée uniquement sur les données d’entraînement. La représentation actuelle concatène les six caractéristiques de chaque configuration ; aucune transformation apprise n’est appliquée dans cette phase.
+La mise à l’échelle des caractéristiques (Feature Scaling) du SVM est ajustée uniquement sur les 315 images Train, dans un `Pipeline` avec `StandardScaler`. La forêt ne comporte pas de scaler. Les deux familles utilisent les 72 colonnes numériques ; `image_path`, `sha256`, `label` et `partition` sont exclus des entrées.
 
 ## Configurations GLCM implémentées
 
@@ -327,7 +343,7 @@ Les distances et les angles suivent les décalages entiers documentés et testé
 
 L’application visée consiste à attribuer une catégorie de matériau à une image de surface à partir de sa texture. Le bois, le tissu, la pierre et le métal sont des exemples illustratifs de catégories d’application possibles ; ils ne constituent ni un jeu de données sélectionné ni un ensemble d’étiquettes établi.
 
-Le plan initial prévoit de définir un jeu de données approprié, sa licence, ses classes, ses conditions d’acquisition et ses effectifs avant le début des expériences. Toute affirmation future sur les performances sera limitée aux données évaluées et aux conditions expérimentales retenues.
+L’expérience actuelle utilise les huit attributs perceptifs DTD sélectionnés. Ces étiquettes ne sont pas des identités de matériaux physiques ; les performances mesurées ne démontrent donc pas une identification du bois, du métal ou de la pierre.
 
 ## Technologies utilisées et prévues
 
@@ -339,23 +355,59 @@ Le plan initial prévoit de définir un jeu de données approprié, sa licence, 
 - **Matplotlib :** visualisation des images, des caractéristiques de texture et des résultats d’évaluation.
 - **Streamlit :** future interface de démonstration interactive.
 
-Les versions actuellement utilisées et les instructions d’installation figurent plus haut. NumPy, OpenCV, scikit-image et Matplotlib sont utilisés pour cette phase ; scikit-learn et Streamlit restent prévus et ne sont pas requis. Aucune interface applicative n’est implémentée.
+Les versions actuellement utilisées et les instructions d’installation figurent plus haut. NumPy, OpenCV, scikit-image, scikit-learn et Matplotlib sont effectivement utilisés. Streamlit reste prévu. Aucune interface applicative n’est implémentée.
 
-## Méthodologie d’évaluation prévue
+## Phase 06 — protocole et résultats de classification
 
-L’évaluation future utilisera les partitions expérimentales déjà figées, sans redistribution aléatoire. Elles séparent les contenus identiques selon SHA-256 afin de réduire la fuite de données (Data Leakage). Les quasi-doublons et sources physiques communes restent une limite de l’audit ; leur indépendance n’est pas démontrée.
+Le [protocole figé](docs/phase06_protocol.md) sépare strictement **Train : 315**, **Validation : 315** et **Test : 314**. L’audit confirme 944 lignes, 72 colonnes numériques finies dans l’ordre exact de `FEATURE_COLUMNS`, quatre métadonnées, huit classes, zéro chemin ou SHA-256 répété et zéro vecteur numérique exactement dupliqué. Les partitions ne sont jamais redistribuées. L’absence de fuite de données (Data Leakage) concerne les doublons exacts ; les quasi-doublons et sources physiques communes restent une limite.
 
-La sélection des modèles et le réglage des hyperparamètres utiliseront les données d’entraînement avec une stratégie appropriée de validation croisée (Cross-Validation). Les opérations de prétraitement apprises seront ajustées dans chaque pli d’entraînement. Le jeu de test restera séparé du réglage et servira à l’évaluation finale.
+![Distribution inchangée des classes](docs/screenshots/06_classification/distribution_des_classes.png)
 
-Les métriques prévues sont les suivantes :
+Dix-huit configurations prédéfinies sont ajustées uniquement sur Train : 12 SVM (`C` parmi `0.1, 1, 10, 100`, `gamma` parmi `scale, 0.01, 0.1`) et six forêts (200 arbres, profondeur `None` ou `12`, feuille minimale `1, 2, 4`). La graine vaut 42 et la forêt utilise `n_jobs=1`. Validation suffit à cette comparaison ; aucune validation croisée ni aucun réajustement sur Train + Validation n’est effectué.
 
-- **Exactitude (Accuracy) :** proportion globale de prédictions correctes.
-- **Précision (Precision) :** pour chaque classe, proportion de prédictions positives qui sont correctes.
-- **Rappel (Recall) :** pour chaque classe, proportion de positifs réels correctement identifiés.
-- **Score F1 (F1-score) :** moyenne harmonique de la précision et du rappel.
-- **Matrice de confusion :** effectifs des classes prédites en fonction des classes réelles, afin de mettre en évidence les erreurs récurrentes.
+La sélection maximise le **F1 macro sur Validation**, puis l’exactitude équilibrée en cas d’égalité, puis l’identifiant de configuration par ordre lexical. Le meilleur SVM utilise **`C=100`, `gamma=0.01`** ; la meilleure forêt utilise **`max_depth=12`, `min_samples_leaf=2`**. Le SVM est retenu avant tout calcul prédictif sur Test.
 
-Les rapports présenteront la précision, le rappel, le score F1 et l’effectif (Support) de chaque classe, ainsi que les moyennes macro et pondérées. La règle appliquée en cas de division par zéro sera précisée. Les comptes rendus expérimentaux incluront la logique de partitionnement, les graines aléatoires, les paramètres de prétraitement, les configurations GLCM, les définitions des caractéristiques et les paramètres des modèles. Aucun score n’est actuellement disponible.
+![Comparaison des modèles sur Validation](docs/screenshots/06_classification/comparaison_modeles_validation.png)
+
+Les métriques sont l’exactitude (Accuracy), la précision macro (Macro Precision), le rappel macro (Macro Recall), le F1 macro et l’exactitude équilibrée (Balanced Accuracy). Dans ce problème multiclasse, l’exactitude équilibrée coïncide avec le rappel macro. Les rapports par classe comprennent également les moyennes pondérées ; les divisions indéfinies contribuent pour zéro (`zero_division=0`).
+
+![Mesures de validation et évaluation finale séparées](docs/screenshots/06_classification/tableau_des_metriques.png)
+
+Sur Validation, le F1 macro est **51,05 % pour le SVM** et **47,76 % pour la forêt**. Le seul SVM sélectionné est évalué une fois sur Test : **168/314 prédictions correctes**, soit **53,50 % d’exactitude** et **52,91 % de F1 macro**. Aucun score Test de la forêt n’est calculé. Ces mesures sur un unique découpage ne constituent pas une preuve de supériorité statistique générale.
+
+![Matrice de confusion du Test final](docs/screenshots/06_classification/matrice_confusion_test_final.png)
+
+Le rappel varie de **32,5 % pour `woven`** à **80 % pour `knitted`**. Les résultats complets, limites et commentaires figurent dans le [rapport de phase 06](docs/phase06_results.md). Les [résultats Validation](docs/results/06_classification/validation.json) et le [rapport Test final](docs/results/06_classification/test_final.json) conservent les valeurs complètes et la provenance, sans publier les images ni le CSV local.
+
+### Fonctions et commandes
+
+`audit_feature_csv` vérifie le CSV contre le manifeste ; `make_pipeline` construit les estimateurs ; `fit_on_train` refuse les autres rôles ; `compare_on_validation` ne reçoit pas Test ; `evaluate_test_once` réserve une tentative exclusive avant la prédiction. Le modèle local et son marqueur sont ignorés par Git ; le pickle est réservé au modèle produit localement et vérifié par empreinte.
+
+Commandes de l’expérience **déjà exécutée**, montrées pour expliquer le protocole :
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.classify_textures --stage validation
+& .\.venv\Scripts\python.exe -m scripts.classify_textures --stage test
+```
+
+Ces commandes refusent les sorties existantes ; une seconde tentative sur Test est interdite. Ne pas supprimer le marqueur pour régénérer des figures. Le [rapport](docs/phase06_results.md) explique comment reproduire uniquement la sélection dans une copie isolée du protocole.
+
+## Figures pour le rapport universitaire
+
+Les **11 PNG à 300 dpi** possèdent un [inventaire et des sources](docs/screenshots/README.md). Sept présentent les résultats de classification. Quatre sont des régénérations rétrospectives des audits et exemples synthétiques des phases précédentes, clairement identifiées ; aucune capture historique n’est inventée.
+
+![Niveaux de gris, quantification et GLCM — exemple régénéré](docs/screenshots/04_pretraitement_glcm/pretraitement_synthetique_regenere.png)
+
+![Six descripteurs — exemples analytiques régénérés](docs/screenshots/05_caracteristiques/descripteurs_exemples_synthetiques.png)
+
+Pour reproduire les figures depuis les JSON figés, sans entraînement ni nouvelle prédiction Test, choisir un répertoire neuf :
+
+```powershell
+$env:MPLBACKEND = "Agg"
+& .\.venv\Scripts\python.exe -m scripts.generate_figures --output-root data/generated/figures_reproduites
+```
+
+Les originaux restent intacts ; aucun fichier existant n’est écrasé. Les figures scientifiques remplacent les captures inutiles de terminal ou de code. Aucune figure Streamlit n’est attendue à ce stade.
 
 ## Feuille de route du projet
 
@@ -367,17 +419,18 @@ Les rapports présenteront la précision, le rappel, le score F1 et l’effectif
 - [x] Implémenter et valider les six descripteurs sur de petits exemples vérifiables analytiquement.
 - [x] Définir des partitions expérimentales reproductibles sans doublons exacts.
 - [x] Définir l’ordre des 72 caractéristiques et exporter les 944 lignes sans modifier les partitions.
-- [ ] Entraîner et comparer les classifieurs de référence en sélectionnant les modèles uniquement à partir des données d’entraînement.
-- [ ] Évaluer la chaîne retenue sur les données réservées et documenter ses limites.
+- [x] Ajuster les classifieurs uniquement sur Train et choisir leurs hyperparamètres sur Validation.
+- [x] Évaluer une fois la chaîne retenue sur Test et documenter ses limites.
+- [x] Produire des rapports JSON et des figures scientifiques reproductibles.
 - [ ] Construire la démonstration Streamlit après validation de la chaîne principale.
 
 ## État du projet
 
-**Étape actuelle : extraction des six descripteurs et construction du dataset numérique.**
+**Étape actuelle : phase 06 de classification terminée, en attente de revue.**
 
-Le dataset DTD est préparé et audité ; son manifeste expérimental contient 944 références uniques selon SHA-256. Le prétraitement, les 12 GLCM, les six descripteurs, l’export local de 72 valeurs par image, les exemples, les visualisations et les tests sont implémentés. Les modèles de classification, les scripts d’évaluation prédictive et l’interface Streamlit restent prévus. Aucun résultat de classification n’est revendiqué.
+La chaîne comprend la préparation auditée de DTD, le prétraitement, les 12 GLCM, les six descripteurs, le CSV local de 944 × 72 valeurs, les pipelines SVM / forêt, la sélection sur Validation et l’évaluation finale unique du SVM sur Test. Les 180 tests locaux réussissent. Les données officielles et les manifestes sont préservés ; données brutes, CSV de caractéristiques et modèles restent ignorés par Git.
 
-Cette phase s’arrête au dataset numérique vérifié. Aucune fonctionnalité de classification, d’entraînement ou d’interface n’est commencée.
+Les limites concernent notamment les petits effectifs, l’unique séparation expérimentale, les quasi-doublons non audités et la sensibilité des descripteurs à l’échelle et à l’orientation. Streamlit reste prévu après validation ; aucun développement d’interface n’est inclus dans cette phase.
 
 ## Licence
 

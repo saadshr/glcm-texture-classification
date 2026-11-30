@@ -1,4 +1,4 @@
-"""Preprocessing, GLCMs and six descriptors; no classification or training."""
+"""Texture processing and descriptors; classical ML is in classification.py."""
 
 from .glcm import ANGLES, DISTANCES, LEVELS, compute_glcm
 from .preprocessing import load_image, quantize_grayscale, to_grayscale
