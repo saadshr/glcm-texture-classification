@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "status": "passed_exact_byte_deduplication",
+  "seed": 42,
+  "scope": "Eight-class derived experiment; exact file-content leakage only, not near-duplicate detection.",
+  "strategy": {
+    "target": "Equal thirds per class; largest remainder ties: train, validation, test.",
+    "optimization": "Minimize groups assigned outside all original partitions, then SHA-256 seeded tie sum.",
+    "representative": "Prefer a member from the assigned partition; seeded path rank breaks ties.",
+    "seed_rank": "First 8 SHA-256 bytes of UTF-8 null-delimited seed and purpose identifiers, big endian."
+  },
+  "classes": [
+    "banded",
+    "chequered",
+    "dotted",
+    "fibrous",
+    "knitted",
+    "woven",
+    "cracked",
+    "striped"
+  ],
+  "official_path_count": 960,
+  "official_class_split_counts": {
+    "banded": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "chequered": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "dotted": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "fibrous": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "knitted": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "woven": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "cracked": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "striped": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    }
+  },
+  "clean_image_count": 944,
+  "excluded_reference_count": 16,
+  "duplicate_group_count": 16,
+  "cross_official_split_duplicate_group_count": 8,
+  "clean_class_split_counts": {
+    "banded": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "chequered": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "dotted": {
+      "train": 35,
+      "validation": 35,
+      "test": 34
+    },
+    "fibrous": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "knitted": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "woven": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "cracked": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    },
+    "striped": {
+      "train": 40,
+      "validation": 40,
+      "test": 40
+    }
+  },
+  "clean_split_counts": {
+    "train": 315,
+    "validation": 315,
+    "test": 314
+  },
+  "duplicate_groups": [
+    {
+      "sha256": "20b481ad81034fabd9f2998999fa973d5bc2da8fc0e89e05278596d919893ab4",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0173.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0206.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0173.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0206.jpg"
+      ]
+    },
+    {
+      "sha256": "2876fc6e0d3e28e28759c4dd1d0a257bedebba0d52ab053e4067ef8b46b0725d",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0165.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0198.jpg",
+          "official_split": "train"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0165.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0198.jpg"
+      ]
+    },
+    {
+      "sha256": "49bad6c56e485df380b3124379a3e6b1794ded94b1874fe8aae0b6a73622aeb3",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0175.jpg",
+          "official_split": "train"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0208.jpg",
+          "official_split": "train"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0208.jpg",
+      "experimental_split": "train",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0175.jpg"
+      ]
+    },
+    {
+      "sha256": "4ed35a0b0b9aa6ca567733811a3b74b94b7b9f2da0f5ea3fedf711319abfb3a7",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0136.jpg",
+          "official_split": "test"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0149.jpg",
+          "official_split": "validation"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0136.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0149.jpg"
+      ]
+    },
+    {
+      "sha256": "57d710b63aee1bcf99e261316665e1d9f1f970f6b7458d97194fd4f790b1b898",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0174.jpg",
+          "official_split": "test"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0207.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0207.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0174.jpg"
+      ]
+    },
+    {
+      "sha256": "61874be6b8b2fca4f643320d86ef70492b4ab04068e5084f62f3be1fdf3b0c46",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0154.jpg",
+          "official_split": "test"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0185.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0185.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0154.jpg"
+      ]
+    },
+    {
+      "sha256": "6b3d41ca592101d029de785c82fe821b05a6cb9559be5b2efde3826e2815f74d",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0146.jpg",
+          "official_split": "train"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0171.jpg",
+          "official_split": "validation"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0146.jpg",
+      "experimental_split": "train",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0171.jpg"
+      ]
+    },
+    {
+      "sha256": "6ebdfaa6d285977ff2e0151e7b5f1514059b2a97e846f0a616aa676a6d921a4a",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0151.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0182.jpg",
+          "official_split": "validation"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0151.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0182.jpg"
+      ]
+    },
+    {
+      "sha256": "7bee621c7d2066bbc0ac11cd5c7fb14f75b406532532c8139729f90ca3d91dd1",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0125.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0134.jpg",
+          "official_split": "validation"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0125.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0134.jpg"
+      ]
+    },
+    {
+      "sha256": "8c0dea34e79a32202d7ad168b554281eb7c9d1c3e68e35030655e9c60cb82058",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0001.jpg",
+          "official_split": "test"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0203.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0203.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0001.jpg"
+      ]
+    },
+    {
+      "sha256": "a2be8f29df9e40e469023763f39294525c0e54ddaa56ac88a5e441652636d90d",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0163.jpg",
+          "official_split": "train"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0196.jpg",
+          "official_split": "train"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0163.jpg",
+      "experimental_split": "train",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0196.jpg"
+      ]
+    },
+    {
+      "sha256": "b7e119a7419bde7f96f93b5fab212ba4b44c88f040248e0e2e3a910c9cbe2710",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0133.jpg",
+          "official_split": "test"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0143.jpg",
+          "official_split": "train"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0133.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0143.jpg"
+      ]
+    },
+    {
+      "sha256": "d528e191c246929fd0f35d3e81acfd7b1dea99e12acd1bc6a68e6f239eac4217",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0166.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0199.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0166.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0199.jpg"
+      ]
+    },
+    {
+      "sha256": "e1b1f209308ff9a7cfb1f5668050ff518da2341750940a6ff1cee1683d87352e",
+      "class_label": "dotted",
+      "cross_official_splits": false,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0130.jpg",
+          "official_split": "train"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0140.jpg",
+          "official_split": "train"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0140.jpg",
+      "experimental_split": "train",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0130.jpg"
+      ]
+    },
+    {
+      "sha256": "e3c511f45d4a44d4c99340bdc3c4c2dd47a56d96bd50103f7748cf12d3cd4706",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0156.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0188.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0188.jpg",
+      "experimental_split": "test",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0156.jpg"
+      ]
+    },
+    {
+      "sha256": "fb62207564abff7404e6c3f32fde4497826cb867fa75c168cbfe9accfb1ff051",
+      "class_label": "dotted",
+      "cross_official_splits": true,
+      "members": [
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0155.jpg",
+          "official_split": "validation"
+        },
+        {
+          "relative_image_path": "data/raw/dtd/images/dotted/dotted_0186.jpg",
+          "official_split": "test"
+        }
+      ],
+      "retained_path": "data/raw/dtd/images/dotted/dotted_0155.jpg",
+      "experimental_split": "validation",
+      "excluded_manifest_paths": [
+        "data/raw/dtd/images/dotted/dotted_0186.jpg"
+      ]
+    }
+  ],
+  "retained_reassignment_count": 0,
+  "retained_reassignments": [],
+  "protected_source_sha256": {
+    "data/metadata/dtd_split1_integrity.json": "73e361028a89ca032b32ee40e6c87a404e92ede2e28cb8801b684b0f047865cf",
+    "data/metadata/dtd_split1_official_audit.csv": "bfe0e67ac067ab790e61ae528b1009af6a198cb08ba57352ed89e815330402f4",
+    "data/raw/dtd/labels/test1.txt": "47e3ed1b45fbefab549bde8f817be9edbc745519c4fd2174de53181fadf8d43d",
+    "data/raw/dtd/labels/test10.txt": "7e7ca379001ccb6ece70a4d6771f479d8744f056bc161a1de0a1c7c8d31cb6ad",
+    "data/raw/dtd/labels/test2.txt": "697a5e3d30a0d05fd6d9f490a3d798dac8197405085b555c2ff4c709ca588abe",
+    "data/raw/dtd/labels/test3.txt": "ccd8278b810b177b4ce54b6bce57a74feffaee3951beba2005e2086b286c26a1",
+    "data/raw/dtd/labels/test4.txt": "d5df8ad72ad55fec230609dfca49ab83439fc07be0a42007b99e635d9e5231c9",
+    "data/raw/dtd/labels/test5.txt": "70942580c09d690aed07e5f72528fc3d1850d32c6f4544b3c18db0e7a2e9d305",
+    "data/raw/dtd/labels/test6.txt": "7d29a4bcb4e4f843d021a1f361b6a657fd814a60cdc4015810d368f6fa528ebc",
+    "data/raw/dtd/labels/test7.txt": "e1be88d5f2976c2c85769c6977244f07a203c501fcbbb4a32069d30410726665",
+    "data/raw/dtd/labels/test8.txt": "5f8f07a060ef31c4f274e2dfb4ea6fab96b15f3638602c309ffc07e17f74fc26",
+    "data/raw/dtd/labels/test9.txt": "eff22626fa83a8f44b4b964fa8a904b1f9b7ec213a87851ac06956b5c91779b6",
+    "data/raw/dtd/labels/train1.txt": "0a720c85ea6b52b7135a1b1dce63b58b2812a26be225e655b4903692c9380c81",
+    "data/raw/dtd/labels/train10.txt": "00c41ca0f400d6a9e5520512dba82e1d0113683c9caee789f1b46451a112a5cc",
+    "data/raw/dtd/labels/train2.txt": "3180ebb9518aea221c1d3180da4c99dff61a5a5203108a1056963f65e285793f",
+    "data/raw/dtd/labels/train3.txt": "ac4648b55cf630809272dc32ca66a4e52ff2b0a12bd1960de90fcdd815b0055d",
+    "data/raw/dtd/labels/train4.txt": "181428ccc2d72d7077d8b537355f733164f31fbbec22ce2130e183ee4ea65f73",
+    "data/raw/dtd/labels/train5.txt": "0e67db1473acb62abf6de19cbeea7568c78e7bd9f9f55951e3835de1156b5743",
+    "data/raw/dtd/labels/train6.txt": "fc2045ed1bf8b6e93b5e2ca5afee5576ecf6c785cec46a9fb34878e23604b648",
+    "data/raw/dtd/labels/train7.txt": "138cd1165be45f1e3db723797fdf7897d328e8dacb32bddcdc57d2001a541e89",
+    "data/raw/dtd/labels/train8.txt": "acfa1a4f50f7bb1631b4a3e662845a80256cef742cabd0ff3ec6d113d02ea709",
+    "data/raw/dtd/labels/train9.txt": "e2fdb25cf9d05f9a549dbb64c57adf2fd2f2f6f5997af740436bc1be307d1c14",
+    "data/raw/dtd/labels/val1.txt": "d56398f98866f45708ae10a648bc0d88f2b4e7090b6ee4dec788d2b9a249d962",
+    "data/raw/dtd/labels/val10.txt": "b21046677e968402f5f29bffff64491f835eceee584ee478c0a7b768126b8af5",
+    "data/raw/dtd/labels/val2.txt": "594182fe8b98f4687c0fd85a294c18c019e5e5a3298946628279f2296aa23aff",
+    "data/raw/dtd/labels/val3.txt": "2f889121a04e678019cb0ed7c3d2f53d3993f7f33580e1b2e6cc7b4526e96ed0",
+    "data/raw/dtd/labels/val4.txt": "c4a30444f256fe85421d20024e1528802088fb012ccb576169b3fd9606cae0e7",
+    "data/raw/dtd/labels/val5.txt": "62cd76a4a01656864db6806a60e9f5295bcaf06dd9ef0d137988e06f7b21dedc",
+    "data/raw/dtd/labels/val6.txt": "2540d93b93340e227b95e7b6bbc603e40735f9519b87dc8187752821d638b4d3",
+    "data/raw/dtd/labels/val7.txt": "ba4ced2180b5987fe96b3f906f32d4378705c2eccdec1c6be4cdde60959127da",
+    "data/raw/dtd/labels/val8.txt": "a0658322d2e1a5ec6fb28b3435eefce4700b1baa02885014d34280059f3f6267",
+    "data/raw/dtd/labels/val9.txt": "344ef25d71c56cda15900e52bf3d0e2f095bcfcb33a6d59b01f7aefe0df873f9",
+    "scripts/prepare_dtd.py": "9d0f922171a92c0fc3c33f8c39ae49c77186244a0cd79c9e924f25f270b7db66"
+  },
+  "source_image_hash_inventory_sha256": "8928112a9253d4d83c82a69c7c1861667a3e307cc69e029f83bc9133badc7b20",
+  "manifest": "data/metadata/dtd_split1_clean_manifest.csv",
+  "manifest_sha256": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5",
+  "checks": {
+    "all_960_sources_readable_dimensions_verified": true,
+    "fresh_hashes_match_original_audit": true,
+    "no_unknown_classes": true,
+    "no_missing_images": true,
+    "no_repeated_clean_paths_or_hashes": true,
+    "zero_cross_experimental_split_hash_overlap": true,
+    "one_representative_per_unique_source_hash": true,
+    "balanced_class_targets": true,
+    "manifest_byte_reproducible_with_reversed_source_order": true,
+    "all_30_official_split_files_and_source_metadata_unchanged": true
+  },
+  "limitations": [
+    "Exact byte hashing does not detect re-encoded copies, near-duplicates, or shared physical sources.",
+    "Dotted has 104 unique images; seven other classes have 120. No duplication, synthesis, or undersampling balances classes.",
+    "This derived single split is not the complete official DTD benchmark or a physical-material label dataset.",
+    "Partitions and seed must be fixed before future feature/model selection; test data remain reserved."
+  ]
+}
