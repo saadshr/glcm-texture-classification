@@ -1,0 +1,8 @@
+# Sources et pratiques mobilisées
+
+- [Scientific Writing, K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-writing/SKILL.md) : fidélité aux preuves, distinction hypothèses/résultats, responsabilité des auteurs. Le skill local consulté est la version 2.3 ; les recommandations propres aux essais cliniques ou aux revues ne s'imposent pas à un mini-projet.
+- [Scientific Visualization, K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-visualization/SKILL.md) : provenance des données, encodages honnêtes, lisibilité et contrôle des exports. Le skill local consulté est la version 1.4. Réutiliser les figures vérifiées plutôt que créer des décorations.
+- [Citation Management, K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/citation-management/SKILL.md) : vérification des métadonnées et cohérence BibTeX. Son usage ne nécessite pas d'installer ses outils de recherche si les références primaires sont déjà disponibles.
+- `skill-creator` et `pdf`, fournis avec Codex : structure/validation du skill et vérification visuelle du PDF. La validation du YAML ne remplace pas un essai réel, ni le rendu une validation scientifique humaine.
+
+Pour LaTeX, le modèle fourni reste la référence de mise en forme. Éviter de lui substituer un modèle générique issu d'un autre skill. Les tableaux doivent conserver les unités, populations et partitions ; les valeurs absentes restent absentes. La compilation BibTeX et les contrôles des citations servent la reproductibilité, sans remplacer l'ouverture de la source primaire.

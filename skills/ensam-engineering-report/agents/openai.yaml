@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rapport ing\u00e9nieur ENSAM"
+  short_description: "Rapports ENSAM selon un mod\u00e8le fourni"
+  default_prompt: "Utilise $ensam-engineering-report pour construire un rapport scientifique selon le template ENSAM fourni et v\u00e9rifier le PDF."
