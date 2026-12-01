@@ -1,0 +1,4 @@
+# Preserve fingerprints of the new scientific reports across Windows checkouts.
+docs/results/**/*.json text eol=lf
+docs/screenshots/**/*.json text eol=lf
+docs/screenshots/**/*.png binary

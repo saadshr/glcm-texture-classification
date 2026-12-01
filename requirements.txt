@@ -4,3 +4,4 @@ opencv-python==5.0.0.93
 scikit-image==0.26.0
 matplotlib==3.10.8
 Pillow==12.1.1
+scikit-learn==1.8.0
