@@ -242,3 +242,7 @@ def test_figures_use_frozen_outputs_without_fitting(tmp_path, monkeypatch):
             assert all(abs(d-300)<1 for d in image.info["dpi"])
     with pytest.raises(FileExistsError):
         generate_figures(reports, output)
+    before = (reports / "feature_analysis.csv").read_bytes()
+    regenerated = generate_figures(reports, tmp_path / "regenerated")
+    assert (reports / "feature_analysis.csv").read_bytes() == before
+    assert [f["sha256"] for f in regenerated["figures"]] == [f["sha256"] for f in manifest["figures"]]

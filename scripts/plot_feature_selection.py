@@ -2,6 +2,7 @@
 
 import io
 import json
+import csv
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -35,8 +36,12 @@ def generate_figures(reports, output):
             for i, n in enumerate(names)]
     # Metadata/aggregate scores, never the local image feature CSV.
     ranking_path = reports / "feature_analysis.csv"
-    if ranking_path.exists():
-        raise FileExistsError("Feature analysis CSV already exists")
+    analysis = io.StringIO(newline="")
+    writer = csv.DictWriter(analysis, fieldnames=tuple(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    if ranking_path.exists() and ranking_path.read_text(encoding="utf-8") != analysis.getvalue():
+        raise ValueError("Existing feature analysis differs from frozen CV report")
     manifest = {"source_sha256": hash_file(report_path), "dpi_requested": 300, "figures": [],
                 "uncertainty": "Sample SD across 15 overlapping outer folds; not confidence intervals."}
     output.mkdir(parents=True)
@@ -110,7 +115,18 @@ def generate_figures(reports, output):
         ax.legend(title="Stratégie")
         fig.supxlabel("Chaque point décrit un pli ; les plis répétés ne sont pas indépendants", fontsize=10)
         save(fig, FILENAMES[4])
-    write_csv_exclusive(ranking_path, tuple(rows[0]), rows)
+    if not ranking_path.exists():
+        write_csv_exclusive(ranking_path, tuple(rows[0]), rows)
     write_json_exclusive(output / "manifest_figures.json", manifest)
     print(f"Generated {len(manifest['figures'])} figures at 300 dpi; no training or prediction")
     return manifest
+
+
+if __name__ == "__main__":
+    import argparse
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reports", type=Path, default=root / "docs/results/07_feature_selection")
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    generate_figures(args.reports, args.output)
