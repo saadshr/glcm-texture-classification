@@ -7,7 +7,7 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10-11557C)
 
-GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée ; l’interface Streamlit reste prévue.
+GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée. La phase 07 compare quatre stratégies de sélection ; sa réduction à 60 caractéristiques améliore la CV Train, mais ne confirme pas de gain sur Validation. L’interface Streamlit reste prévue.
 
 Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Le modèle sélectionné uniquement sur Validation est un SVM RBF : son évaluation finale unique sur Test donne **53,50 % d’exactitude** et **52,91 % de F1 macro**. Le [rapport de phase 06](docs/phase06_results.md) précise le protocole et ses limites.
 
@@ -54,7 +54,7 @@ Depuis la racine du dépôt, pour un nouvel environnement :
 ```powershell
 python -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-& .\.venv\Scripts\python.exe -m pytest -q
+& .\.venv\Scripts\python.exe -m pytest -q --deselect 'tests/test_feature_extraction.py::test_two_real_images_per_partition_are_finite_reproducible_and_unchanged[test]'
 ```
 
 Dans l’environnement local utilisé pour cette phase, les bibliothèques déjà présentes sont réutilisées par un environnement créé avec `--system-site-packages`. Les installations des phases précédentes sont réutilisées. Aucun paquet n’a été installé pendant la phase 06 ; scikit-learn était déjà disponible et sa version est désormais déclarée. Les versions ci-dessus décrivent l’environnement testé ; les dépendances transitives ne constituent pas un verrouillage complet de l’environnement.
@@ -68,6 +68,7 @@ glcm_texture/
   glcm.py               # appel validé à graycomatrix
   features.py           # six descripteurs NumPy et ordre fixe des 72 colonnes
   classification.py     # audit, pipelines Train, sélection Validation, Test unique
+  feature_selection.py  # variantes dérivées ; extraction originale préservée
   reporting.py          # figures depuis les rapports figés, sans entraînement
   visualization.py      # figure Matplotlib à quatre panneaux
 examples/
@@ -79,12 +80,15 @@ tests/
   test_feature_extraction.py
   test_classification.py
   test_reporting.py
+  test_feature_selection.py
 scripts/
   prepare_dtd.py
   create_leakage_free_splits.py
   extract_features.py   # export local, sans modification du manifeste
   classify_textures.py  # étapes validation puis test, sorties exclusives
   generate_figures.py   # export reproductible à 300 dpi
+  experiment_feature_selection.py  # CV Train, puis contrôle Validation
+  plot_feature_selection.py        # cinq figures depuis les rapports figés
 data/metadata/         # manifestes et audits, inchangés
 data/processed/        # CSV de caractéristiques local, ignoré par Git
 data/models/           # modèle et marqueur Test locaux, ignorés par Git
@@ -201,12 +205,12 @@ La heatmap utilise `viridis`, une origine en haut à gauche et une interpolation
 ## Tests et vérifications
 
 ```powershell
-& .\.venv\Scripts\python.exe -m pytest -q
+& .\.venv\Scripts\python.exe -m pytest -q --deselect 'tests/test_feature_extraction.py::test_two_real_images_per_partition_are_finite_reproducible_and_unchanged[test]'
 # Vérification du dataset existant sans régénération ni écrasement.
 & .\.venv\Scripts\python.exe scripts/create_leakage_free_splits.py --verify --seed 42
 ```
 
-La suite locale comprend **180 tests**, tous réussis sans test ignoré lors de cette phase. Elle couvre les 16 tests initiaux de nettoyage, le prétraitement BGR/RGB, la quantification, les 12 GLCM, les six formules analytiques et l’export reproductible. Les nouveaux tests vérifient les rôles Train/Validation/Test, les pipelines, le scaler ajusté sur Train, l’exclusion des métadonnées, les métriques connues, la reproductibilité et le verrou d’évaluation Test unique. Les tests de classification utilisent des données synthétiques et ne relancent pas l’expérience Test réelle. Les rendus PNG vérifient les dimensions, les empreintes et l’absence d’appel à `fit` ou `predict`. Les tests d’intégration d’extraction sur images réelles sont ignorés lorsque le dataset local est absent. Aucun test ne modifie les données officielles.
+La phase 06 avait validé **180 tests**. La suite courante comprend **199 tests exécutés avec succès et un cas désélectionné** : sur instruction explicite de l’utilisateur, le cas d’intégration lisant deux images Test est exclu pendant la phase 07, sans modifier les tests existants. Les vingt nouveaux cas couvrent aussi les sélecteurs, les groupes de corrélations, la CV imbriquée et l’absence de conversion numérique des lignes Test. Elle couvre les 16 tests initiaux de nettoyage, le prétraitement BGR/RGB, la quantification, les 12 GLCM, les six formules analytiques et l’export reproductible. Les nouveaux tests vérifient les rôles Train/Validation/Test, les pipelines, le scaler ajusté sur Train, l’exclusion des métadonnées, les métriques connues, la reproductibilité et le verrou d’évaluation Test unique. Les tests de classification utilisent des données synthétiques et ne relancent pas l’expérience Test réelle. Les rendus PNG vérifient les dimensions, les empreintes et l’absence d’appel à `fit` ou `predict`. Les tests d’intégration d’extraction sur images réelles sont ignorés lorsque le dataset local est absent. Aucun test ne modifie les données officielles.
 
 Sources techniques : [graycomatrix — scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.feature.html#skimage.feature.graycomatrix), [conversions de couleur — OpenCV](https://github.com/opencv/opencv/blob/5.x/modules/imgproc/doc/colors.markdown), [imshow — Matplotlib](https://matplotlib.org/3.10.8/api/_as_gen/matplotlib.axes.Axes.imshow.html).
 
@@ -392,9 +396,45 @@ Commandes de l’expérience **déjà exécutée**, montrées pour expliquer le 
 
 Ces commandes refusent les sorties existantes ; une seconde tentative sur Test est interdite. Ne pas supprimer le marqueur pour régénérer des figures. Le [rapport](docs/phase06_results.md) explique comment reproduire uniquement la sélection dans une copie isolée du protocole.
 
+## Phase 07 — sélection de caractéristiques et redondance
+
+Le [protocole figé](docs/phase07_protocol.md) compare quatre stratégies sur les **315 Train uniquement**, avec les mêmes quinze plis externes stratifiés (5 plis × 3 répétitions, graine 42) et le même SVM RBF (`C=100`, `gamma=0.01`). Chaque sélection et chaque StandardScaler sont ajustés dans l’apprentissage concerné ; D recherche K par CV interne à trois plis.
+
+- **A — 72 originales :** F1 macro CV **51,22 ± 5,65 %**.
+- **B — 60 après retrait des doublons exacts :** **53,02 ± 3,72 %** ; stratégie retenue sur Train.
+- **C — 13 à 18 par composantes de corrélations :** **49,78 ± 5,16 %**.
+- **D — 20 à 60 par information mutuelle et CV imbriquée :** **52,20 ± 6,81 %**.
+
+Les dispersions sont des écarts-types de plis qui se chevauchent, pas des intervalles de confiance. Le [tableau CSV](docs/results/07_feature_selection/comparison.csv) donne aussi l’exactitude et l’exactitude équilibrée ; le [rapport détaillé](docs/phase07_results.md) distingue redondance exacte, corrélation et utilité prédictive.
+
+![Comparaison des quatre stratégies sur Train](docs/screenshots/07_feature_selection/comparaison_quatre_experiences.png)
+
+**Le gain CV de B ne se confirme pas sur Validation.** Après choix figé sur Train et ajustement sur Train complet, B obtient **49,92 % de F1 macro et 50,48 % d’exactitude**, contre 51,05 % et 51,43 % pour la référence historique de phase 06. Validation est réutilisée comme contrôle de développement, pas comme test indépendant. La référence de phase 06 n’est pas remplacée.
+
+Les douze colonnes supprimées par B proviennent des distances 1 et 2 aux diagonales 45° et 135°, dont les décalages entiers sont identiques. À la demande explicite de l’utilisateur, leur égalité est vérifiée sur **Train + Validation (630 lignes)** ; aucune vérification empirique sur les valeurs Test n’est revendiquée. Les 72 caractéristiques d’origine, le CSV, les images et les partitions restent intacts. Aucune nouvelle évaluation Test n’a lieu.
+
+![Classement par information mutuelle sur les apprentissages Train](docs/screenshots/07_feature_selection/classement_information_mutuelle.png)
+
+Les étapes ci-dessous ont déjà été exécutées et refusent les sorties existantes :
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.experiment_feature_selection --stage cv
+& .\.venv\Scripts\python.exe -m scripts.experiment_feature_selection --stage validation
+& .\.venv\Scripts\python.exe -m scripts.experiment_feature_selection --stage figures
+```
+
+Pour régénérer seulement les cinq PNG à 300 dpi dans un dossier neuf, sans entraînement ni prédiction :
+
+```powershell
+$env:MPLBACKEND = "Agg"
+& .\.venv\Scripts\python.exe -m scripts.plot_feature_selection --output data/generated/07_feature_selection/figures_reproduites
+```
+
+Le [rapport Train](docs/results/07_feature_selection/train_cv.json) conserve les groupes, noms et scores par pli ; le [rapport Validation](docs/results/07_feature_selection/validation.json) reste séparé. Le modèle expérimental est local sous `data/models/07_feature_selection/`, ignoré par Git.
+
 ## Figures pour le rapport universitaire
 
-Les **11 PNG à 300 dpi** possèdent un [inventaire et des sources](docs/screenshots/README.md). Sept présentent les résultats de classification. Quatre sont des régénérations rétrospectives des audits et exemples synthétiques des phases précédentes, clairement identifiées ; aucune capture historique n’est inventée.
+Les **11 PNG des phases 03–06**, auxquels s’ajoutent **cinq PNG de phase 07 à 300 dpi**, possèdent un [inventaire et des sources](docs/screenshots/README.md). Sept présentent les résultats de classification. Quatre sont des régénérations rétrospectives des audits et exemples synthétiques des phases précédentes, clairement identifiées ; aucune capture historique n’est inventée.
 
 ![Niveaux de gris, quantification et GLCM — exemple régénéré](docs/screenshots/04_pretraitement_glcm/pretraitement_synthetique_regenere.png)
 
@@ -422,13 +462,14 @@ Les originaux restent intacts ; aucun fichier existant n’est écrasé. Les fig
 - [x] Ajuster les classifieurs uniquement sur Train et choisir leurs hyperparamètres sur Validation.
 - [x] Évaluer une fois la chaîne retenue sur Test et documenter ses limites.
 - [x] Produire des rapports JSON et des figures scientifiques reproductibles.
+- [x] Comparer quatre stratégies de sélection sur Train, documenter les redondances et le contrôle Validation de phase 07.
 - [ ] Construire la démonstration Streamlit après validation de la chaîne principale.
 
 ## État du projet
 
-**Étape actuelle : phase 06 de classification terminée, en attente de revue.**
+**Étape actuelle : phase 07 de sélection et d’analyse terminée, en attente de revue.**
 
-La chaîne comprend la préparation auditée de DTD, le prétraitement, les 12 GLCM, les six descripteurs, le CSV local de 944 × 72 valeurs, les pipelines SVM / forêt, la sélection sur Validation et l’évaluation finale unique du SVM sur Test. Les 180 tests locaux réussissent. Les données officielles et les manifestes sont préservés ; données brutes, CSV de caractéristiques et modèles restent ignorés par Git.
+La chaîne comprend la préparation auditée de DTD, le prétraitement, les 12 GLCM, les six descripteurs, le CSV local de 944 × 72 valeurs, les pipelines SVM / forêt, la sélection sur Validation et l’évaluation finale unique du SVM sur Test. Les 199 tests exécutés réussissent ; le seul cas sur images Test est désélectionné conformément à la consigne de phase 07. Les données officielles et les manifestes sont préservés ; données brutes, CSV de caractéristiques et modèles restent ignorés par Git.
 
 Les limites concernent notamment les petits effectifs, l’unique séparation expérimentale, les quasi-doublons non audités et la sensibilité des descripteurs à l’échelle et à l’orientation. Streamlit reste prévu après validation ; aucun développement d’interface n’est inclus dans cette phase.
 

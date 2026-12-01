@@ -22,3 +22,15 @@ $env:MPLBACKEND = "Agg"
 Le répertoire de sortie doit être neuf : aucun PNG existant n'est écrasé. Le script lit les rapports figés et recalcule seulement les petits exemples synthétiques. Il n'ajuste aucun modèle et ne prédit pas de nouveau sur Test. Les trois matrices de confusion utilisent une échelle commune d'effectifs, les barres de scores partent de zéro et les nombres publiés proviennent des JSON. Les tableaux affichent des pourcentages arrondis ; les JSON gardent les valeurs mesurées complètes.
 
 Le script source est [scripts/generate_figures.py](../../scripts/generate_figures.py) et les fonctions de rendu sont dans [glcm_texture/reporting.py](../../glcm_texture/reporting.py). Les images DTD, le CSV de caractéristiques et les modèles restent locaux et ignorés par Git. Aucune figure d'interface Streamlit n'existe : cette interface n'est pas développée pendant cette phase.
+
+## Phase 07 — sélection de caractéristiques
+
+Cinq PNG supplémentaires à 300 dpi : [comparaison des stratégies](07_feature_selection/comparaison_quatre_experiences.png), [corrélations Train](07_feature_selection/correlations_train.png), [classement MI](07_feature_selection/classement_information_mutuelle.png), [fréquences de sélection](07_feature_selection/frequences_selection.png) et [dimension contre F1 macro](07_feature_selection/dimension_et_f1_macro.png). Leur [manifeste distinct](07_feature_selection/manifest_figures.json) conserve la source JSON et les empreintes. Les figures des phases précédentes restent inchangées.
+
+Les cinq figures utilisent seulement les rapports Train figés ; elles ne refont aucune prédiction. Les barres d’erreur sont des écarts-types sur des plis répétés qui se chevauchent. La corrélation Train complète est descriptive ; chaque sélection C est ajustée séparément dans son pli.
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.plot_feature_selection --output data/generated/07_feature_selection/figures_reproduites
+```
+
+Choisir un dossier neuf. Le CSV d’analyse existant est vérifié puis réutilisé, sans écrasement. Les résultats et limites sont détaillés dans le [rapport de phase 07](../phase07_results.md). Aucun accès prédictif à Test, aucune figure Streamlit et aucune phase 08 ne sont ajoutés.
