@@ -1,0 +1,35 @@
+{
+  "origine": "Template ENSAM fourni par les étudiants",
+  "chemin_source_local": "C:\\Users\\hp\\Desktop\\github_repos\\stage_initiation_eurostyle_main_de_prehession\\saad_stage Eurostyle ! Important\\REFERENCES_STAGE\\template_ENSAM_complet",
+  "fichiers_copies": [
+    {
+      "source": "logos/EnsamLogoSVGSansBg.png",
+      "copie": "logos/EnsamLogoSVGSansBg.png",
+      "sha256": "9a2607c1b7c41a7d9ef486d1ace27d20f9544767db2dcc049214f422cd27349c"
+    },
+    {
+      "source": "logos/um5logo.png",
+      "copie": "logos/um5logo.png",
+      "sha256": "27532435b3a4b467e0b293d08e02126b1e538b7fbed5438fbafd4ff85958780a"
+    },
+    {
+      "source": "rapport.cls",
+      "copie": "template/rapport_original.cls",
+      "sha256": "dee6e86b441def332edf413e060c01513425e35ddca718114888524f91293517"
+    }
+  ],
+  "sources_mise_en_forme": {
+    "README.md": "efdc124daeb2ddc7559a5f9c20c41d3c198b6b96a1edb09af5e28bca019c4884",
+    "rapport.cls": "dee6e86b441def332edf413e060c01513425e35ddca718114888524f91293517",
+    "main.tex": "8f252a7b8831c1c2e2d171a23a686be43c55570fd02f21b53b76c95578d178f1",
+    "Chapters/front_cover.tex": "132efbbce97417872f0c51b3456f982465a35279c06c684fb2ebc90bf27fc459"
+  },
+  "licence_annoncee_par_readme": "MIT",
+  "adaptation": "Mini-projet commun en français ; classe dérivée ; aucune modification du template source",
+  "guide_officiel_cite_dans_readme": "Absent du dossier fourni ; non consulté",
+  "elements_manquants": [
+    "Date de présentation",
+    "Composition du jury",
+    "Contributions individuelles à confirmer par les auteurs"
+  ]
+}

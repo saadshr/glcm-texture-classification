@@ -1,0 +1,27 @@
+\documentclass{rapport}
+\input{metadonnees}
+\hypersetup{pdftitle={\TitreProjet},pdfauthor={Saad Sahraoui et Hassna Aitiaz},pdfsubject={Mini-projet universitaire GLCM}}
+\begin{document}
+\input{chapitres/couverture}
+\pagenumbering{roman}
+\pagestyle{plain}
+\input{chapitres/remerciements}
+\input{chapitres/resume}
+\input{chapitres/abstract}
+\begingroup\singlespacing\tableofcontents\endgroup
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des figures}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}\listoftables
+\input{chapitres/abreviations}
+\clearpage\pagenumbering{arabic}\pagestyle{fancy}
+\input{chapitres/introduction}
+\input{chapitres/01_cadre_donnees}
+\input{chapitres/02_fondements_glcm}
+\input{chapitres/03_conception_protocoles}
+\input{chapitres/04_realisation_resultats}
+\input{chapitres/conclusion}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Bibliographie}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\appendix
+\input{chapitres/annexes}
+\end{document}

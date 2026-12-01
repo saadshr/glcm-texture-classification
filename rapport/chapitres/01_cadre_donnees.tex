@@ -1,0 +1,44 @@
+\chapter{Cadre du projet et préparation des données}
+\label{ch:donnees}
+\section{Contexte, objectifs et livrables}
+L'analyse de texture décrit notamment la répétition, l'orientation, la rugosité apparente et l'hétérogénéité d'une surface. Une inspection humaine peut reconnaître ces propriétés sans les formaliser. Le programme doit au contraire les traduire en variables calculables. Les GLCM constituent une solution interprétable à ce problème : elles décrivent des statistiques de second ordre entre deux positions de l'image \cite{haralick1973}.
+
+Le projet ne cherche pas à détecter des objets, segmenter des défauts ou identifier une composition chimique. Son application proposée est la classification de textures de matériaux à partir d'images. Les catégories DTD sont des attributs visuels ; elles ne correspondent pas à huit matériaux physiquement exclusifs. Cette distinction limite les conclusions possibles sur une application réelle.
+
+Les livrables comprennent les scripts de préparation et d'audit, le package Python \code{glcm_texture}, les rapports d'expériences, les tests, les figures reproductibles et une interface pédagogique. La figure~\ref{fig:architecture} situe les étapes et les protections des données. La chaîne historique à 72 caractéristiques reste conservée, même lorsque certaines expériences utilisent moins de variables.
+\figureaudit{01_architecture_generale.png}{Architecture générale du projet et séparation des étapes. Source : collection d'audit du dépôt.}{fig:architecture}
+
+\section{Origine et caractéristiques de DTD}
+Le \textit{Describable Textures Dataset} (DTD) est publié par le Visual Geometry Group de l'université d'Oxford \cite{cimpoi2014,dtd}. La base complète contient 5\,640 images réparties en 47 catégories de 120 images. Le projet utilise l'archive officielle R1.0.1 et les annotations fournies par l'éditeur, sans miroir non officiel.
+
+Huit catégories sont retenues : \code{banded}, \code{chequered}, \code{dotted}, \code{fibrous}, \code{knitted}, \code{woven}, \code{cracked} et \code{striped}. Leurs identifiants anglais sont conservés dans les données et les programmes pour éviter toute ambiguïté. Ils évoquent respectivement des bandes, des damiers, des points, des fibres, des mailles, des tissages, des fissures et des rayures. Les proximités sémantiques entre bandes et rayures, ou entre fibres, mailles et tissages, ne suffisent pas à expliquer quantitativement les erreurs ; elles motivent une analyse des confusions.
+
+Les images ont des dimensions variables. Les rapports de préparation consignent leurs dimensions et leur lisibilité. Le projet ne redimensionne pas les fichiers originaux. Les distances GLCM sont donc exprimées en pixels et non dans une unité physique commune. Une même structure peut occuper un nombre de pixels différent selon le cadrage et l'échelle.
+
+\section{Partitions officielles et doublons exacts}
+Les annotations \code{train1}, \code{val1} et \code{test1} donnent initialement 40 images par classe et par partition : 960 chemins, soit 320 références dans chaque ensemble. L'audit par SHA-256 détecte 16 paires de fichiers strictement identiques dans \code{dotted}, dont huit paires traversent plusieurs partitions officielles. Une séparation fondée seulement sur les noms de fichiers ne suffit donc pas à prévenir la fuite de données (\textit{Data Leakage}).
+
+Le manifeste officiel est conservé sans modification. Un manifeste expérimental dérivé ne conserve qu'un représentant par groupe de contenu identique. La stratégie déterministe, documentée dans \code{docs/data_cleaning_report.md}, retire les représentations surnuméraires sans supprimer ni déplacer les images originales. Les fichiers retenus conservent leur partition d'origine ; les effectifs deviennent 315 Train, 315 Validation et 314 Test. Les annotations officielles restent intactes.
+
+Le tableau~\ref{tab:dataset} donne les effectifs réellement consignés dans le manifeste nettoyé. La diminution concerne uniquement \code{dotted}. Aucune image artificielle n'est ajoutée pour rétablir 40 observations par classe.
+\begin{table}[htbp]\centering
+\caption{Répartition du sous-ensemble expérimental DTD après déduplication exacte.}\label{tab:dataset}
+\begin{tabular}{lrrrr}\toprule
+Classe & Train & Validation & Test & Total\\\midrule
+banded &40&40&40&120\\ chequered &40&40&40&120\\ dotted &35&35&34&104\\ fibrous &40&40&40&120\\ knitted &40&40&40&120\\ woven &40&40&40&120\\ cracked &40&40&40&120\\ striped &40&40&40&120\\\midrule
+Total &315&315&314&944\\\bottomrule
+\end{tabular}\end{table}
+\figureaudit{02_distribution_dataset.png}{Distribution historique des classes et partitions du manifeste expérimental. Aucun rééquilibrage supplémentaire n'est appliqué.}{fig:distribution}
+La figure~\ref{fig:distribution} permet de visualiser ce léger déséquilibre. Les métriques macro sont retenues pour donner un poids identique à chaque classe, tandis que l'exactitude compte toutes les observations avec le même poids.
+
+\section{Traçabilité et intégrité}
+Le manifeste nettoyé associe à chaque référence un chemin relatif, une classe, une partition expérimentale, une empreinte SHA-256, des dimensions et une partition officielle d'origine. Il décrit 944 contenus uniques et aucun SHA-256 commun entre Train, Validation et Test. Cette propriété porte sur les doublons binaires exacts : elle ne démontre pas l'absence de quasi-doublons, de scènes apparentées ou d'autres dépendances visuelles.
+
+Les données brutes, archives, caractéristiques générées et modèles locaux sont ignorés par Git. Les métadonnées et les rapports sont versionnés. Les scripts refusent d'écraser un fichier de sortie existant sans autorisation. Une empreinte garantit la détection d'une modification du contenu ; elle ne prouve ni la qualité sémantique d'une annotation ni l'indépendance statistique de deux images.
+
+Pour la rédaction, seuls les manifestes et rapports existants sont consultés. Aucune image réelle de Test n'est rouverte. Les illustrations nouvelles de la construction des GLCM reposent sur un exemple synthétique déterministe. Les matrices de confusion Test sont des figures historiques dont la provenance est conservée.
+
+\section{Limites de la base expérimentale}
+L'apprentissage à huit classes repose sur seulement 315 images. Les variations d'éclairage, de taille apparente des motifs et de composition sont plausibles dans DTD, mais leur contribution aux erreurs n'a pas été isolée par une étude d'ablation. Les annotations décrivent des propriétés visuelles susceptibles de se recouvrir. Enfin, la déduplication entraîne un déséquilibre léger et ne transforme pas la base en un échantillon représentatif de toutes les textures industrielles.
+
+Ces limites justifient un protocole prudent : fixer les partitions, conserver les résultats négatifs, séparer la sélection de modèle de l'évaluation finale et ne pas annoncer une généralisation qui n'a pas été mesurée.

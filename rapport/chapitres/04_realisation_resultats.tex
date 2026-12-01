@@ -1,0 +1,162 @@
+\chapter{Réalisation, résultats et discussion}
+\label{ch:resultats}
+\section{Lecture des résultats et provenance}
+Les valeurs de ce chapitre sont transcrites depuis les rapports versionnés des phases 06, 07 et 08. L'arrondi à deux décimales est un choix de présentation ; les JSON conservent les valeurs complètes. Les tableaux séparent les résultats Validation, les moyennes de validation croisée sur Train et le Test historique. Aucun score n'a été recalculé pour la rédaction.
+
+\section{Phase 06 : classification originale à huit classes}
+\subsection{Comparaison sur Validation}
+Le tableau~\ref{tab:val06} présente les meilleurs candidats de chaque famille sur les 315 Validation. Le SVM obtient un F1 macro de 51,05\%, contre 47,76\% pour la forêt. Il est choisi selon le critère préalable, sans apprentissage sur Validation. La figure~\ref{fig:modeles} reprend la comparaison historique.
+\begin{table}[htbp]\centering\small
+\caption{Phase 06 : meilleurs candidats sur Validation, en pourcentage.}\label{tab:val06}
+\begin{tabular}{lrrrrr}\toprule
+Modèle & Accuracy & Précision & Rappel & F1 macro & BA\\\midrule
+SVM RBF &51,43&52,86&51,12&51,05&51,12\\
+Random Forest &47,94&49,94&47,59&47,76&47,59\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Précision et rappel sont macro ; BA désigne l'exactitude équilibrée.
+\end{table}
+\figureaudit{14_comparaison_modeles.png}{Comparaison historique SVM/Random Forest sur Validation à huit classes.}{fig:modeles}
+
+\subsection{Évaluation finale historique du SVM}
+La référence principale est le SVM à huit classes. Sur 314 Test, le rapport archivé donne 168 prédictions correctes, soit \textbf{53,50\% d'exactitude}, et \textbf{52,91\% de F1 macro}. Les cinq indicateurs sont consignés dans le tableau~\ref{tab:test06}. Le Test est désormais consommé ; il n'est pas utilisé pour réajuster ce modèle ni pour les expériences suivantes.
+\begin{table}[htbp]\centering
+\caption{Phase 06 : évaluation Test historique du seul SVM sélectionné.}\label{tab:test06}
+\begin{tabular}{lr}\toprule
+Indicateur & Valeur (\%)\\\midrule
+Accuracy &53,50\\ Précision macro &53,93\\ Rappel macro &53,44\\ F1 macro &52,91\\ Balanced Accuracy &53,44\\\bottomrule
+\end{tabular}\end{table}
+La figure~\ref{fig:conf8} est la matrice de confusion historique. Elle est reproduite à partir de la collection auditée ; aucune image Test ni prédiction n'est rouverte ou exécutée pour la produire dans ce rapport.
+\figureaudit{15_matrice_confusion_8_classes.png}{Matrice de confusion historique du SVM à huit classes sur Test. Lignes : classes réelles ; colonnes : classes prédites.}{fig:conf8}
+
+\subsection{Analyse des confusions existantes}
+Le rappel de \code{knitted} est le plus élevé : 32 images reconnues sur 40, soit 80\%. La classe \code{woven} ne compte que 13 reconnaissances sur 40, soit 32,5\%. Ses erreurs se répartissent notamment vers \code{knitted} (7), \code{cracked} (7) et \code{fibrous} (6). Cette dispersion montre que la difficulté ne se limite pas à une seule paire de labels.
+
+Douze images \code{banded} sont prédites \code{chequered}. Les images \code{dotted} donnent 17 bonnes réponses sur 34, avec sept erreurs vers \code{banded} et six vers \code{chequered}. Les classes \code{fibrous} et \code{cracked} présentent des confusions réciproques : huit \code{fibrous} sont prédites \code{cracked}, et dix \code{cracked} sont prédites \code{fibrous}. \code{striped} et \code{chequered} comptent chacune 24 bonnes réponses sur 40 ; \code{banded} et \code{fibrous} en comptent 18, et \code{cracked} 22.
+
+Ces observations sont descriptives. Des motifs directionnels communs ou une structure locale proche pourraient contribuer aux confusions, mais leur cause n'est pas isolée par la matrice. Le score de 53,50\% ne peut être attribué quantitativement à la seule conversion en gris, à la quantification ou au choix du SVM en l'absence d'ablations correspondantes.
+
+\section{Phase 07 : réduction et redondance}
+\subsection{Résultats sur les mêmes plis Train}
+Le tableau~\ref{tab:selection} reprend les moyennes et écarts-types d'échantillon des quinze plis externes. Les écarts-types sont exprimés en points de pourcentage. La stratégie B est la meilleure au F1 macro moyen, avec 60 variables. La figure~\ref{fig:selection} permet de comparer les quatre stratégies selon le même protocole.
+\begin{table}[htbp]\centering\small
+\caption{Phase 07 : validation croisée répétée sur Train, moyenne $\pm$ écart-type (\%).}\label{tab:selection}
+\begin{tabular}{lrrrr}\toprule
+Stratégie & Variables & Accuracy & F1 macro & BA\\\midrule
+A : référence &72&$52,38\pm5,47$&$51,22\pm5,65$&$52,13\pm5,48$\\
+B : doublons &60&$54,18\pm3,88$&$53,02\pm3,72$&$53,93\pm3,86$\\
+C : corrélation &13--18&$51,01\pm4,83$&$49,78\pm5,16$&$50,82\pm4,86$\\
+D : MI imbriquée &20--60&$53,86\pm6,13$&$52,20\pm6,81$&$53,54\pm6,08$\\\bottomrule
+\end{tabular}\end{table}
+\figureaudit{16_comparaison_selection_caracteristiques.png}{Comparaison historique des quatre stratégies de sélection sur les plis Train communs.}{fig:selection}
+
+B supprime les six descripteurs à \code{d2_a45} et les six à \code{d2_a135}, en conservant les configurations correspondantes à $d=1$. Le gain moyen observé de F1 sur A est de 1,80 point. Il n'établit pas une significativité statistique et les quinze plis répétés ne sont pas indépendants.
+
+C conserve de 13 à 18 variables selon le pli. Sur Train complet, l'analyse descriptive forme 17 composantes. Les douze ASM, les douze variances et les douze entropies forment notamment des groupes, avec des représentants propres à cet ajustement. Ces représentants ne sont pas universels : les groupes changent lorsque l'apprentissage change.
+
+D choisit $K=20$ dans deux plis, 30 dans deux, 40 dans cinq, 50 dans quatre et 60 dans deux. Sa variabilité est la plus élevée des quatre stratégies. Les deux variables \code{entropy_d1_a135} et \code{entropy_d2_a135}, pourtant identiques, sont retenues dans les quinze plis. Une forte association univariée avec la cible ne garantit donc pas l'élimination de la redondance.
+
+Les scores MI moyens les plus élevés concernent notamment \code{correlation_d1_a90} (0,4212 nat), \code{idm_d3_a90} (0,4050 nat) et \code{idm_d3_a135} (0,3914 nat). À l'inverse, \code{contrast_d1_a0} obtient 0,0641 nat. Ces nombres ne sont ni des probabilités ni des importances causales ; une faible association seule n'exclut pas une utilité multivariée.
+
+\subsection{Contrôle Validation de B}
+Le tableau~\ref{tab:val07} montre que l'avantage CV de B ne se confirme pas sur Validation. B reconnaît 159 observations sur 315, contre 162 pour la référence historique. La réduction de dimension est démontrée ; une amélioration prédictive générale ne l'est pas.
+\begin{table}[htbp]\centering\small
+\caption{Contrôle secondaire sur Validation : référence et stratégie B, en pourcentage.}\label{tab:val07}
+\begin{tabular}{lrrrrr}\toprule
+Pipeline & Accuracy & Précision & Rappel & F1 macro & BA\\\midrule
+Référence 72 &51,43&52,86&51,12&51,05&51,12\\
+B, 60 variables &50,48&51,49&50,18&49,92&50,18\\\bottomrule
+\end{tabular}\end{table}
+Retirer des duplications change le poids relatif des coordonnées dans la distance du noyau RBF ; à $\gamma$ fixé, la géométrie du classifieur change. Cela donne une raison mathématique de ne pas attendre une identité des prédictions malgré l'absence de nouvelle information. Ce mécanisme ne mesure pas à lui seul la cause des trois erreurs supplémentaires.
+
+L'utilisation répétée de Validation doit être reconnue : elle a déjà guidé la phase 06. Elle est un contrôle de développement, pas un Test indépendant. Aucun nouvel essai sur Test n'a été conduit pour départager A et B, et la référence originale à 72 variables est conservée.
+
+\section{Phase 08 : expérience à quatre classes}
+\subsection{Justification du sous-ensemble}
+Le classement préalable sur Train retient \code{knitted}, \code{cracked}, \code{striped} et \code{fibrous}. Le tableau~\ref{tab:classes4} restitue les éléments déterminants du classement. Le score pénalisé est défini avant la lecture de Validation. \code{fibrous} devance de peu \code{banded} grâce à une dispersion plus faible ; ce n'est pas une preuve que ces quatre classes soient le meilleur sous-ensemble possible.
+\begin{table}[htbp]\centering\small
+\caption{Sélection des classes sur Train : F1 par pli et score pénalisé (\%).}\label{tab:classes4}
+\begin{tabular}{lrrr}\toprule
+Classe & F1 moyen & Écart-type & F1 moyen $-0,5s$\\\midrule
+knitted &64,51&14,77&57,13\\ cracked &60,04&6,29&56,89\\ striped &60,72&17,57&51,94\\ fibrous &49,45&8,80&45,04\\\midrule
+banded (non retenue)&56,55&24,13&44,49\\\bottomrule
+\end{tabular}\end{table}
+Les quatre catégories contiennent chacune 40 observations Train et 40 Validation. Aucune image n'est déplacée, aucun label ne change et aucune caractéristique n'est recalculée. La sélection des classes sur Train rend la comparaison CV conditionnelle à cette sélection ; il faut éviter de présenter cette estimation comme totalement indépendante du choix du sous-problème.
+
+\subsection{Comparaison Train et résultat Validation}
+Sur les cinq plis communs des 160 Train, le SVM obtient la meilleure exactitude moyenne (tableau~\ref{tab:cv08} et figure~\ref{fig:quatre}). Il est donc le seul modèle contrôlé sur Validation.
+\begin{table}[htbp]\centering
+\caption{Phase 08 : comparaison sur Train en CV à cinq plis (\%).}\label{tab:cv08}
+\begin{tabular}{lrr}\toprule
+Modèle & Accuracy & F1 macro\\\midrule
+SVM RBF &$66,88\pm3,56$&$66,74\pm4,00$\\
+Random Forest &$59,38\pm9,38$&$59,17\pm8,69$\\\bottomrule
+\end{tabular}\end{table}
+\figureaudit{17_experience_quatre_classes.png}{Comparaison historique des deux classifieurs sur les seules observations Train des quatre classes.}{fig:quatre}
+
+Les métriques Validation sont données dans le tableau~\ref{tab:val08}. Le résultat est de \textbf{100 prédictions correctes sur 160}, soit \textbf{62,50\% d'exactitude} et \textbf{62,86\% de F1 macro}. Le seuil exploratoire strictement supérieur à 70\% n'est pas atteint. Aucun autre sous-ensemble ou paramètre n'a été essayé après ce constat pour forcer un meilleur résultat.
+\begin{table}[htbp]\centering
+\caption{Phase 08 : contrôle Validation du SVM à quatre classes, en pourcentage.}\label{tab:val08}
+\begin{tabular}{lr}\toprule
+Indicateur & Valeur\\\midrule
+Accuracy &62,50\\ Précision macro &64,61\\ Rappel macro &62,50\\ F1 macro &62,86\\ Balanced Accuracy &62,50\\\bottomrule
+\end{tabular}\end{table}
+La matrice historique de la figure~\ref{fig:conf4} montre 28 bonnes réponses pour \code{knitted}, et 24 pour chacune des autres classes. Treize images \code{cracked} sont prédites \code{fibrous} ; dix \code{fibrous} sont prédites \code{knitted}. La restriction du nombre de labels n'élimine donc pas les confusions de texture.
+\figureaudit{18_matrice_confusion_quatre_classes.png}{Matrice de confusion Validation historique du SVM à quatre classes.}{fig:conf4}
+
+\section{Bilan comparatif sans confusion de protocoles}
+Le tableau~\ref{tab:bilan} résume les résultats clés. Les deux dernières lignes ne constituent pas une comparaison à conditions identiques : le nombre de classes et la partition d'évaluation diffèrent. Affirmer que 62,50\% remplace ou améliore directement 53,50\% serait trompeur. La référence principale demeure le résultat Test historique à huit classes.
+\begin{table}[htbp]\centering\small
+\caption{Synthèse des résultats historiques et de leurs rôles expérimentaux (\%).}\label{tab:bilan}
+\begin{tabularx}{\linewidth}{Xlrr}\toprule
+Expérience & Évaluation & Accuracy & F1 macro\\\midrule
+SVM, 8 classes, 72 variables &Validation (315)&51,43&51,05\\
+B, 8 classes, 60 variables &Validation (315)&50,48&49,92\\
+SVM, 8 classes, référence &Test (314)&53,50&52,91\\
+SVM, 4 classes, complément &Validation (160)&62,50&62,86\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Application Streamlit : démonstration et pédagogie}
+\label{sec:app}
+L'application \textit{GLCM Texture Analyzer} présente les calculs et les résultats dans huit pages (tableau~\ref{tab:pages}). Elle sépare l'interface, les services, le chargement des rapports et l'inférence \cite{streamlit}. Le thème utilise un bleu nuit, des fonds clairs et des cartes sobres ; les graphiques scientifiques restent centraux.
+\begin{table}[htbp]\centering\small
+\caption{Pages réalisées et objectifs pédagogiques.}\label{tab:pages}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Page & Fonction\\\midrule
+Tableau de bord & Présenter le sujet, les effectifs, le pipeline et la référence historique\\
+Dataset & Explorer les métadonnées et des aperçus contrôlés de Train\\
+Prétraitement & Comparer RGB, niveaux de gris et quantification sur une image importée\\
+Matrices GLCM & Choisir distance/angle, distinguer comptages, symétrie et probabilités\\
+Caractéristiques & Expliquer les six formules et afficher les 72 valeurs ordonnées\\
+Classification & Démontrer l'inférence avec les modèles historiques disponibles\\
+Résultats historiques & Séparer les phases 06, 07 et 08 et leurs évaluations\\
+Méthodologie et limites & Présenter technologies, protocoles et portée des conclusions\\\bottomrule
+\end{tabularx}\end{table}
+La figure~\ref{fig:streamlit} est une véritable capture de l'application exécutée, conservée dans la collection d'audit. Elle ne simule ni une interface ni une prédiction.
+\figureaudit{19_interface_streamlit.png}{Capture réelle de l'interface Streamlit : tableau de bord du projet.}{fig:streamlit}
+
+\subsection{Inférence et gestion des artefacts}
+Le service d'inférence vérifie l'intégrité des artefacts disponibles, les classes, l'ordre des 72 variables et la compatibilité du pipeline. Il utilise le scaler et le SVM historiques ; aucun ajustement automatique ne se produit. Le modèle à quatre classes est distinct de celui à huit classes. Une forêt sans artefact d'inférence disponible n'est pas annoncée comme opérationnelle.
+
+Une installation clonée ne contient pas nécessairement les modèles locaux ignorés par Git. L'interface affiche alors un état indisponible et une explication plutôt qu'une prédiction inventée. Les scores de décision SVM sont montrés avec leur interprétation limitée : ce ne sont pas des probabilités calibrées. Une image importée constitue une démonstration qualitative et non une nouvelle mesure d'exactitude.
+
+\subsection{Performance, sécurité et limites applicatives}
+Les caches de données et de ressources évitent les chargements inutiles. Les fichiers importés sont validés ; les limites applicatives sont de 8 Mio, quatre mégapixels et au moins $4\times4$ pixels. Les exceptions produisent des messages explicites. L'application ne charge pas l'ensemble des images DTD à chaque interaction.
+
+Une protection par empreinte bloque les octets des images Test historiques connus avant leur décodage. Elle ne reconnaît pas toute version réencodée, recadrée ou modifiée d'une image ; elle ne constitue donc pas une garantie universelle contre une importation externe inappropriée. Les démonstrations prévues utilisent une image importée autorisée, un exemple synthétique ou une image Train. L'image synthétique par défaut est lisse par construction ; son aspect ne démontre pas une dégradation du fichier source par le prétraitement.
+
+\section{Discussion scientifique et limites}
+\subsection{Constats directement mesurés}
+L'audit a mesuré les doublons exacts du sous-ensemble initial et la séparation SHA-256 du manifeste dérivé. Les expériences montrent des performances modérées et des confusions inégales selon les classes. B réduit exactement la dimension à 60 et améliore la moyenne CV par rapport à A, sans confirmer un gain sur Validation. L'expérience à quatre classes n'atteint pas son seuil exploratoire. Ces résultats positifs et négatifs restent tous conservés.
+
+\subsection{Propriétés établies sans mesure d'effet causal}
+La conversion en gris perd la couleur, la quantification fusionne des intensités et le comptage global perd la localisation fine des motifs. La discrétisation des diagonales crée des duplications structurelles et les variables restent sensibles aux directions et distances. La symétrisation n'assure pas l'invariance à la rotation. Ces propriétés sont vérifiables dans les formules et le code, mais ne quantifient pas leur effet sur le score de classification.
+
+\subsection{Explications plausibles et hypothèses ouvertes}
+Le faible nombre d'observations d'apprentissage, les changements d'éclairage et d'échelle, les proximités entre attributs DTD et l'usage de descripteurs globaux peuvent limiter la séparabilité. Aucune ablation ne permet d'attribuer une part d'erreur à chacun. Les six résumés de chaque matrice ne décrivent pas toute sa structure ; deux distributions différentes peuvent partager certains moments.
+
+Les réutilisations de Validation durant le développement et le choix des stratégies peuvent introduire un optimisme. Les choix de classes de phase 08 sont fondés sur Train, mais sa CV de comparaison reste conditionnelle à ce choix de sous-problème. Les écarts-types de plis décrivent une dispersion empirique et ne sont pas des tests de significativité. Aucun résultat ne prouve une efficacité générale sur des matériaux industriels.
+
+\subsection{Améliorations raisonnables à étudier ultérieurement}
+Une première piste est une comparaison préalable et limitée de quantifications ou de déplacements réellement distincts, sous un protocole Train imbriqué. Une deuxième est l'étude d'une agrégation des orientations pour tester un compromis entre sensibilité directionnelle et réduction de dimension. Une troisième est une analyse qualitative contrôlée des erreurs sur des données de développement autorisées. Chacune doit être définie avant calcul et ne promet aucun gain.
+
+Le Test historique ne peut pas devenir une boucle d'optimisation. Une future estimation indépendante nécessiterait un protocole et des données appropriés, plutôt qu'une répétition de son évaluation. Ajouter des modèles complexes, multiplier les combinaisons de classes pour dépasser 70\% ou présenter une probabilité non calibrée comme fiable ne répondrait pas à l'objectif pédagogique actuel.

@@ -1,0 +1,7 @@
+# Sources du rapport reproductibles ; copies du modèle conservées octet pour octet.
+*.tex text eol=lf
+*.cls text eol=lf
+*.bib text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+template/** -text

@@ -1,0 +1,10 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Ce mini-projet étudie la classification de textures d'images numériques à partir des matrices de cooccurrence des niveaux de gris (\emph{Gray-Level Co-occurrence Matrix}, GLCM). Le programme réalise un chargement OpenCV, une conversion explicite en niveaux de gris, une quantification fixe sur seize niveaux et le calcul de douze GLCM symétriques normalisées. Six descripteurs par configuration constituent une signature de 72 caractéristiques.
+
+L'expérience utilise huit catégories du Describable Textures Dataset. L'audit initial révèle seize paires de fichiers identiques, dont huit traversent les partitions officielles. Un manifeste dérivé conserve 944 contenus uniques, répartis en 315 observations d'entraînement, 315 de validation et 314 de test. Le SVM sélectionné sur Validation obtient historiquement 53,50\,\% d'exactitude et 52,91\,\% de F1 macro sur Test. La suppression de colonnes structurellement dupliquées améliore la moyenne de validation croisée Train, sans gain confirmé sur Validation. Une expérience complémentaire à quatre classes atteint 62,50\,\% d'exactitude sur un contrôle Validation réutilisé, sans atteindre le seuil exploratoire supérieur à 70\,\% ni prouver un progrès équivalent sur la tâche initiale.
+
+Une application Streamlit permet d'expliquer les transformations, d'examiner les descripteurs et de consulter les résultats figés. L'inférence utilise les véritables SVM historiques lorsque leurs artefacts sont disponibles. Le rapport sépare les performances mesurées, les limites mathématiques et les hypothèses non vérifiées. Aucun résultat expérimental n'est régénéré pour sa rédaction.
+
+\vspace{0.4cm}
+\noindent\textbf{Mots-clés :} texture, GLCM, quantification, Haralick, SVM, qualité des données, reproductibilité, Streamlit.

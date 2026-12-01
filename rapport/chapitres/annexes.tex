@@ -1,0 +1,129 @@
+\chapter{Exemples Python et utilisation du programme}
+\label{ann:code}
+\section{Conversion et quantification}
+Le code~\ref{code:pretraitement} reprend les fonctions du package. Le chemin doit désigner une image autorisée, par exemple une image personnelle ou Train. Il ne faut pas l'appliquer au Test historique pour préparer une nouvelle illustration.
+\par\noindent\begin{minipage}{\linewidth}\singlespacing
+\begin{lstlisting}[caption={Chargement BGR, affichage RGB et quantification avec les fonctions existantes.},label={code:pretraitement}]
+import cv2
+from glcm_texture.preprocessing import (
+    load_image, to_grayscale, quantize_grayscale,
+)
+
+bgr = load_image("image_autorisee.png")
+rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+gray = to_grayscale(bgr, color_order="BGR")
+quantized = quantize_grayscale(gray)
+assert quantized.shape == gray.shape
+assert quantized.min() >= 0 and quantized.max() <= 15
+# quantized = gray // 16 ; aucun redimensionnement
+\end{lstlisting}
+\end{minipage}\par\medskip
+Le tableau \code{rgb} sert à l'affichage ; \code{gray} est calculé à partir de \code{bgr} avec le code de conversion correct. Un tableau déjà RGB doit explicitement utiliser \code{color_order="RGB"}.
+
+\section{Calcul et visualisation d'une GLCM}
+Le code~\ref{code:glcm} utilise la fonction de production pour les matrices normalisées. L'appel direct à scikit-image sert seulement à montrer les comptages orientés de l'exemple synthétique ; il ne remplace pas le package.
+\par\noindent\begin{minipage}{\linewidth}\singlespacing
+\begin{lstlisting}[caption={Exemple synthétique déterministe et distinction des trois matrices.},label={code:glcm}]
+import numpy as np
+import matplotlib.pyplot as plt
+from skimage.feature import graycomatrix
+from glcm_texture.glcm import compute_glcm
+
+gray = np.array([[8, 8, 24, 24], [8, 40, 40, 24],
+                 [40, 40, 56, 56], [8, 24, 40, 56]],
+                dtype=np.uint8)
+q = gray // 16
+directed = graycomatrix(q, [1], [0], levels=16,
+                       symmetric=False, normed=False)
+C = directed[:, :, 0, 0]
+S = C + C.T
+P = S / S.sum()
+stack = compute_glcm(q)  # forme (16, 16, 3, 4)
+assert C.sum() == 12 and S.sum() == 24
+assert np.allclose(P, stack[:, :, 0, 0])
+plt.imshow(P, cmap="Blues", interpolation="nearest")
+plt.xlabel("Niveau du voisin")
+plt.ylabel("Niveau de reference")
+plt.colorbar(label="Probabilite")
+plt.show()
+\end{lstlisting}
+\end{minipage}\par\medskip
+L'absence d'interpolation lors de l'affichage rend les cases nettes. Elle ne change aucune valeur. Les douze configurations de production correspondent à l'appel du code~\ref{code:config}.
+\par\noindent\begin{minipage}{\linewidth}\singlespacing
+\begin{lstlisting}[caption={Paramètres exacts de l'appel scikit-image de production.},label={code:config}]
+matrices = graycomatrix(
+    q, distances=[1, 2, 3],
+    angles=[0, np.pi/4, np.pi/2, 3*np.pi/4],
+    levels=16, symmetric=True, normed=True,
+)
+\end{lstlisting}
+\end{minipage}\par\medskip
+
+\section{Extraction des descripteurs}
+Le code~\ref{code:features} illustre les trois niveaux de sortie. Une matrice produit six valeurs ; les douze matrices produisent $(3,4,6)$ ; le vecteur final contient 72 nombres dans l'ordre de la constante de colonnes.
+\par\noindent\begin{minipage}{\linewidth}\singlespacing
+\begin{lstlisting}[caption={Six descripteurs et ordre stable des 72 caractéristiques.},label={code:features}]
+from glcm_texture.features import (
+    texture_features, extract_glcm_features,
+    flatten_glcm_features, FEATURE_COLUMNS,
+)
+
+six = texture_features(stack[:, :, 0, 0])
+cube = extract_glcm_features(stack)
+vector = flatten_glcm_features(stack)
+assert six.shape == (6,)
+assert cube.shape == (3, 4, 6)
+assert vector.shape == (72,)
+assert np.isfinite(vector).all()
+named = dict(zip(FEATURE_COLUMNS, vector, strict=True))
+print(named["contrast_d1_a0"])
+\end{lstlisting}
+\end{minipage}\par\medskip
+Ces appels exécutent les validations de normalisation et de finitude du module. Les formules détaillées figurent au tableau~\ref{tab:descripteurs} ; elles ne sont pas remplacées par une autre convention d'énergie ou de variance.
+
+\section{SVM : structure d'apprentissage et inférence}
+Le code~\ref{code:svm} montre la structure conceptuelle de la référence. Il est \textbf{pédagogique et n'est pas exécuté pour produire ce rapport}. Il ne constitue pas une instruction de réentraîner un modèle historique. Dans le programme, \code{X_train} doit contenir exclusivement les colonnes de \code{FEATURE_COLUMNS} et les observations Train ; le scaler est ajusté par le pipeline.
+\par\noindent\begin{minipage}{\linewidth}\singlespacing
+\begin{lstlisting}[caption={Structure du pipeline SVM historique ; exemple documentaire non exécuté.},label={code:svm}]
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+pipeline = Pipeline([
+    ("scaler", StandardScaler()),
+    ("svm", SVC(kernel="rbf", C=100, gamma=0.01,
+                random_state=42, probability=False)),
+])
+# Uniquement dans le protocole d'apprentissage autorise :
+# pipeline.fit(X_train, y_train)
+# Le scaler ne doit jamais etre ajuste sur Validation/Test.
+# Dans l'application : charger le pipeline historique verifie,
+# puis lui transmettre vector.reshape(1, 72) pour l'inference.
+\end{lstlisting}
+\end{minipage}\par\medskip
+\chapter{Traçabilité documentaire et reproduction}
+\section{Correspondance entre résultats et sources}
+Les chemins ci-dessous sont relatifs à la racine du dépôt. Ils identifient les sources des tableaux et ne constituent pas des commandes d'expérimentation à relancer :
+\begingroup\sloppy
+\begin{itemize}
+\item \path{data/metadata/dtd_split1_clean_manifest.csv} : références, partitions et empreintes des 944 contenus ;
+\item \path{data/metadata/dtd_split1_clean_integrity.json} : audit du manifeste dérivé ;
+\item \path{docs/results/06_classification/validation.json} et \path{docs/results/06_classification/test_final.json} : résultats de phase 06 ;
+\item \path{docs/results/07_feature_selection/train_cv.json} et \path{docs/results/07_feature_selection/validation.json} : comparaison et contrôle de phase 07 ;
+\item \path{docs/results/08_four_class/class_selection.json}, \path{docs/results/08_four_class/train_comparison.json} et \path{docs/results/08_four_class/validation.json} : expérience complémentaire ;
+\item \path{docs/audit_final/manifest_figures.json} : sources, dimensions et SHA-256 des figures auditées.
+\end{itemize}
+\endgroup
+
+\section{Compilation et contrôles du rapport}
+Le fichier maître est \path{rapport/main.tex}. Les chapitres, métadonnées et références bibliographiques sont séparés. Le script \path{rapport/compiler.py} vérifie les ressources et appelle XeLaTeX puis BibTeX, sans \textit{shell-escape} ni installation automatique de paquets. Les auxiliaires sont placés dans le répertoire local ignoré \path{data/generated/rapport_glcm/}. La compilation ne lit pas le CSV de caractéristiques et ne charge aucun modèle.
+
+Le fichier \path{rapport/README.md} donne les commandes exactes et les dépendances. La présence d'une compilation réussie ne suffit pas à garantir la mise en page : le PDF est aussi rendu en images pour vérifier couverture, sommaire, équations, tableaux, légendes et dernières pages.
+
+\section{Adaptation du modèle et informations administratives}
+Le modèle ENSAM a été fourni par les étudiants dans le dossier \code{template_ENSAM_complet}. Les sources utiles originales et leurs empreintes sont conservées sous \path{rapport/template/}. La classe dérivée reprend les marges, Times New Roman, les logos fournis et l'organisation générale. Le libellé PFE est adapté au mini-projet et les champs entreprise/diplôme non pertinents ne sont pas inventés. Les résumés français et anglais sont ceux demandés pour ce travail.
+
+Le guide institutionnel mentionné par le README du modèle n'était pas présent dans le dossier fourni. La conformité à d'éventuelles consignes supplémentaires doit être confirmée par l'encadrant. La date de présentation et la composition du jury restent « À compléter ». Les étudiants doivent relire et valider l'ensemble du rapport, ses références et les remerciements avant dépôt.
+
+\section{Aide à la rédaction et responsabilité}
+La préparation documentaire, l'assistance à la rédaction, la mise en forme et les contrôles automatisés ont bénéficié d'un assistant logiciel Codex. Les sources scientifiques sont citées et les résultats proviennent exclusivement des rapports du projet. Cette assistance ne remplace ni la compréhension du programme ni la responsabilité des deux auteurs pour la version remise.

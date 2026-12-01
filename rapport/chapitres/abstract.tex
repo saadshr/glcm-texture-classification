@@ -1,0 +1,13 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{english}
+This project studies image texture classification using Gray-Level Co-occurrence Matrices (GLCMs). Eight categories from the official Describable Textures Dataset are considered. An exact-duplicate audit reduces the initial 960 image references to 944 unique files, assigned to the existing experimental training, validation and test partitions of 315, 315 and 314 images, respectively. The original annotations remain unchanged.
+
+Images are converted to grayscale with OpenCV and quantized into 16 levels. Six descriptors are computed for three distances and four orientations, yielding 72 features per image. A scaled radial-basis-function Support Vector Machine and a Random Forest are compared using training and validation data. The historical eight-class SVM achieves 53.50\% test accuracy and a 52.91\% macro F1-score. This report reuses these archived results without conducting another test evaluation.
+
+Feature-selection experiments identify twelve exact structural duplicates. Removing them improves mean training cross-validation macro F1 but does not improve the subsequent validation check. A complementary four-class experiment obtains 62.50\% validation accuracy, corresponding to 100 correct predictions out of 160, and a 62.86\% macro F1-score. Its exploratory 70\% threshold is not reached. Because the task and evaluation partition differ, this result is not evidence of an improvement over the eight-class reference.
+
+An eight-page Streamlit application explains the processing stages and supports qualitative inference when verified historical model artifacts are available. The discussion separates observed limitations, mathematical properties and plausible but untested explanations.
+
+\noindent\textbf{Keywords:} texture classification; GLCM; Haralick descriptors; SVM; Random Forest; data leakage; reproducibility.
+\end{english}

@@ -1,0 +1,11 @@
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+Ce mini-projet a construit une chaîne explicable de classification de textures, depuis les pixels jusqu'à la décision d'un modèle. Le travail a d'abord traité la qualité des données : les 960 références DTD initiales contenaient 16 paires de fichiers identiques, dont huit inter-partitions. Le manifeste expérimental conserve 944 contenus uniques répartis en 315 Train, 315 Validation et 314 Test, sans modifier les originaux ni les annotations officielles.
+
+Le prétraitement OpenCV, la quantification à seize niveaux et les GLCM symétriques normalisées produisent 72 caractéristiques ordonnées. Les six descripteurs sont explicités par leurs formules, leurs conventions numériques et un exemple de comptage $4\times4$. Cette transparence permet de relier la programmation aux fondements du traitement d'image.
+
+La référence SVM à huit classes obtient historiquement 53,50\% d'exactitude et 52,91\% de F1 macro sur Test. Ce résultat reste la référence principale. La phase 07 démontre une redondance structurelle et une réduction possible à 60 variables, mais son avantage moyen en CV n'est pas confirmé sur Validation. L'expérience complémentaire à quatre classes obtient 62,50\% d'exactitude et 62,86\% de F1 macro sur Validation, avec 100 bonnes réponses sur 160. Le seuil exploratoire de 70\% n'est pas atteint ; le problème plus restreint ne permet pas une comparaison directe avec le Test à huit classes.
+
+L'application Streamlit rend ces étapes accessibles : elle montre les images transformées, les matrices, les descripteurs et les résultats historiques, et autorise une inférence qualitative lorsque les artefacts sont présents et vérifiés. Elle ne réentraîne pas les modèles et ne transforme pas une démonstration en nouvelle mesure de performance.
+
+Les perspectives restent volontairement limitées : mieux justifier une petite gamme de paramètres GLCM, tester prudemment l'agrégation directionnelle et analyser les erreurs sur des données de développement. Leurs effets doivent être mesurés, non présumés. L'apport principal du projet réside dans l'articulation entre une méthode interprétable, une préparation rigoureuse des données, un protocole traçable et une discussion honnête des résultats.

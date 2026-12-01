@@ -1,0 +1,74 @@
+{
+  "principe": "Transcription et arrondi uniquement ; aucun recalcul de prediction ou metrique",
+  "sources": [
+    {
+      "fichier": "data/metadata/dtd_split1_clean_manifest.csv",
+      "sha256": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5",
+      "tableaux": [
+        "tab:dataset"
+      ],
+      "role": "Metadonnees des partitions"
+    },
+    {
+      "fichier": "docs/results/06_classification/validation.json",
+      "sha256": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9",
+      "tableaux": [
+        "tab:val06",
+        "tab:val07",
+        "tab:bilan"
+      ],
+      "role": "Validation historique huit classes"
+    },
+    {
+      "fichier": "docs/results/06_classification/test_final.json",
+      "sha256": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc",
+      "tableaux": [
+        "tab:test06",
+        "tab:bilan"
+      ],
+      "role": "Test historique huit classes, lecture du rapport uniquement"
+    },
+    {
+      "fichier": "docs/results/07_feature_selection/train_cv.json",
+      "sha256": "fd97b3160292d17dc3e543fa3cbca90f40cbdadff0d8de6c13aea282b8d70333",
+      "tableaux": [
+        "tab:selection"
+      ],
+      "role": "Validation croisee historique sur Train"
+    },
+    {
+      "fichier": "docs/results/07_feature_selection/validation.json",
+      "sha256": "2f34be9386e86627f6a37c75b44560a7cf4ea8cb4747f4f1abde0f07bfa4cb30",
+      "tableaux": [
+        "tab:val07",
+        "tab:bilan"
+      ],
+      "role": "Controle secondaire Validation"
+    },
+    {
+      "fichier": "docs/results/08_four_class/class_selection.json",
+      "sha256": "ef0aafceb7d43dd1d7fb6aab84fcf35a7eb937ce753b61f5ed741ae4e2815a56",
+      "tableaux": [
+        "tab:classes4"
+      ],
+      "role": "Selection historique sur Train"
+    },
+    {
+      "fichier": "docs/results/08_four_class/train_comparison.json",
+      "sha256": "b8f1e517deaa59763d002a33f31d5489d3f11cb0c9bd053e6af704d13441604e",
+      "tableaux": [
+        "tab:cv08"
+      ],
+      "role": "Comparaison historique sur Train"
+    },
+    {
+      "fichier": "docs/results/08_four_class/validation.json",
+      "sha256": "767e886e48122c482d45b7649098ec0858cccc152ebe6705c8724cffaa8a79cb",
+      "tableaux": [
+        "tab:val08",
+        "tab:bilan"
+      ],
+      "role": "Controle secondaire Validation quatre classes"
+    }
+  ]
+}

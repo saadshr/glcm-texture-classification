@@ -1,0 +1,81 @@
+\chapter{Conception logicielle et protocoles expérimentaux}
+\label{ch:protocoles}
+\section{Architecture modulaire et technologies}
+Le package \code{glcm_texture} sépare le prétraitement, les matrices, les descripteurs, la classification et les sélections expérimentales. Les scripts orchestrent les traitements et écrivent des rapports ; l'application Streamlit appelle les services métier sans remplacer ces fonctions. Cette séparation réduit les risques de divergence entre l'exemple pédagogique, l'extraction historique et l'inférence.
+
+\begin{table}[htbp]\centering
+\caption{Technologies intégrées et responsabilités effectives.}\label{tab:technologies}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Outil & Utilisation\\\midrule
+Python 3.12 & Package, scripts, tests et application\\
+OpenCV & Décodage des images et conversion des canaux\\
+NumPy & Tableaux, quantification et formules des descripteurs\\
+scikit-image & Calcul de \code{graycomatrix}\\
+scikit-learn & Pipelines, SVM, forêt aléatoire, sélections et métriques\\
+Matplotlib & Figures scientifiques et heatmaps\\
+Pandas, Pillow & Tableaux de l'interface et gestion des images\\
+Streamlit & Navigation, affichage et interactions\\
+pytest & Tests unitaires et contrôles d'intégration\\\bottomrule
+\end{tabularx}\end{table}
+Le tableau~\ref{tab:technologies} décrit les dépendances réellement employées. Le projet ne contient pas de réseau de neurones, d'API de prédiction distante ni de base de données. Les calculs scientifiques sont locaux et les artefacts volumineux restent hors de Git.
+
+\section{Contrat des données numériques}
+Chaque image correspond à une ligne de 72 valeurs finies, accompagnée de \code{image_path}, \code{sha256}, \code{label} et \code{partition}. L'ordre est contrôlé par \code{FEATURE_COLUMNS}. Les chemins et empreintes sont utiles à l'intégrité, mais leur introduction dans l'entrée du modèle créerait une représentation sans justification scientifique. Le label constitue la cible ; la partition détermine le rôle expérimental. Aucun des quatre champs de métadonnées n'est une caractéristique.
+
+Le CSV est rapproché du manifeste pour vérifier les références, les classes, les affectations et les empreintes consignées. Les scripts ne redistribuent pas les observations. Les expériences ultérieures filtrent les partitions avant toute conversion numérique autorisée. Les données Test ne servent ni à calculer les corrélations ni à sélectionner les classes.
+
+\section{Classifieurs et standardisation}
+\subsection{SVM à noyau RBF}
+Le SVM (\textit{Support Vector Machine}) construit une frontière de décision à partir des observations d'apprentissage. Le noyau radial utilisé est :
+\begin{equation}
+K(x,x')=\exp\left(-\gamma\lVert x-x'\rVert^2\right).
+\end{equation}
+Le paramètre $C$ règle la pénalisation des erreurs d'apprentissage et $\gamma$ l'étendue locale du noyau. Les caractéristiques ayant des unités très différentes, le pipeline applique \code{StandardScaler} avant \code{SVC} \cite{sklearn}. Pour une caractéristique $j$, $z_j=(x_j-\mu_j)/s_j$, où les paramètres sont calculés exclusivement sur l'ensemble d'apprentissage considéré.
+
+La référence retenue en phase 06 utilise \code{kernel="rbf"}, $C=100$, $\gamma=0{,}01$ et la graine 42. Le scaler final historique est ajusté sur les 315 Train. Aucune moyenne ni variance de Validation ou Test ne participe à cet ajustement. Le SVM n'est pas calibré en probabilités : ses scores de décision ne doivent pas être présentés comme une confiance probabiliste.
+
+\subsection{Forêt aléatoire}
+La forêt aléatoire (\textit{Random Forest}) agrège des arbres de décision. Elle peut modéliser des interactions non linéaires sans exiger la même standardisation que le SVM. En phase 06, la comparaison porte sur 200 arbres, deux profondeurs possibles (non limitée ou 12) et trois tailles minimales de feuille (1, 2, 4), avec \code{max_features="sqrt"} et graine 42. Le meilleur candidat Validation utilise une profondeur de 12 et une feuille minimale de 2. Ces paramètres ne doivent pas être confondus avec ceux, fixés séparément, de l'expérience à quatre classes.
+
+La figure~\ref{fig:classif} montre les deux branches du protocole. La standardisation appartient au pipeline SVM et doit rester à l'intérieur de chaque apprentissage, y compris lors d'une validation croisée.
+\figureaudit{13_architecture_classification.png}{Architecture des pipelines SVM et Random Forest et rôle des partitions.}{fig:classif}
+
+\section{Rôle des partitions et métriques}
+\label{sec:roles}
+Train sert à ajuster les paramètres appris. Validation sert à comparer les candidats et constitue donc une donnée de développement. Test est réservé à l'évaluation finale historique du modèle choisi. Il n'est pas réutilisé pour améliorer la représentation, choisir des classes ou développer l'application.
+
+Pour une classe $k$, la précision vaut $TP_k/(TP_k+FP_k)$, le rappel $TP_k/(TP_k+FN_k)$ et le F1 est leur moyenne harmonique. Les moyennes macro attribuent le même poids aux huit classes. L'exactitude (\textit{Accuracy}) est la proportion de prédictions correctes. L'exactitude équilibrée (\textit{Balanced Accuracy}) est la moyenne des rappels par classe ; elle coïncide ici avec le rappel macro. Une matrice de confusion utilise les classes réelles en lignes et les classes prédites en colonnes.
+
+Les cinq indicateurs sont complémentaires : une exactitude globale peut masquer une classe mal reconnue. Le rapport de classification conserve aussi les effectifs par classe. Une mesure sur une seule partition ne donne pas à elle seule une incertitude de généralisation. Les écarts-types de plis répétés ne sont pas des intervalles de confiance, car les apprentissages se recouvrent.
+
+\section{Phase 06 : référence à huit classes}
+Douze candidats SVM combinent $C\in\{0{,}1,1,10,100\}$ et \code{gamma} parmi \code{scale}, $0{,}01$ et $0{,}1$. Six candidats de forêt complètent la comparaison. Les 18 modèles sont ajustés sur Train seulement, puis évalués sur Validation. Le critère principal est le F1 macro, suivi de l'exactitude équilibrée et d'un départage déterministe.
+
+Cette phase n'emploie pas de validation croisée pour choisir les paramètres. Le meilleur SVM est ensuite évalué une seule fois sur les 314 Test historiques. Aucun réajustement sur Train+Validation n'est effectué. Il n'existe pas de score Test historique de la forêt dans ce protocole ; une cellule absente ne peut pas être remplacée par une estimation.
+
+\section{Phase 07 : sélection de caractéristiques}
+\subsection{Comparaison commune sur Train}
+Quatre stratégies sont évaluées avec les mêmes quinze partitions externes de \code{RepeatedStratifiedKFold} : cinq plis, trois répétitions, graine 42. Chaque apprentissage externe comprend 252 observations et son pli réservé 63. Le SVM et ses paramètres restent identiques ; le scaler est ajusté à l'intérieur de chaque apprentissage.
+
+\textbf{A} conserve les 72 variables. \textbf{B} retire les douze colonnes des configurations $d=2$ à $45^\circ$ et $135^\circ$, après vérification d'égalité exacte et de la géométrie. L'égalité historique a été contrôlée sur les 630 lignes Train+Validation, conformément à l'autorisation spécifique ; aucun tableau numérique Test n'a été utilisé.
+
+\textbf{C} calcule les corrélations de Pearson uniquement dans l'apprentissage du pli. Les arêtes de corrélation absolue au moins égale à $0{,}95$ définissent des composantes connexes. Un représentant de variance brute maximale est conservé par composante, avec départage lexical. Une chaîne de corrélations peut relier deux variables dont la corrélation directe est inférieure au seuil. Le choix par variance dépend des unités et ne mesure pas directement l'utilité prédictive.
+
+\textbf{D} utilise \code{SelectKBest} avec l'information mutuelle (\textit{Mutual Information}, MI), graine 42, et $K\in\{10,20,30,40,50,60\}$. Une validation croisée interne stratifiée à trois plis choisit $K$ sur le F1 macro. Le pli externe réservé ne participe pas à ce choix. La sélection et la standardisation sont réajustées dans les apprentissages appropriés ; la performance externe est mesurée une fois par pli.
+
+\subsection{Sélection et contrôle secondaire}
+La stratégie gagnante est choisie au F1 macro moyen sur Train. Elle est ensuite ajustée sur Train complet et contrôlée sur Validation. Cette partition avait déjà servi en phase 06 ; ce contrôle n'est donc pas un test indépendant. Les paramètres SVM eux-mêmes proviennent de la sélection historique sur Validation. La comparaison CV est conditionnelle à ce choix antérieur.
+
+Les scores MI décrivent une association univariée et non une importance causale du SVM. Deux variables exactement identiques peuvent être toutes deux sélectionnées. L'extraction originale de 72 valeurs est préservée quelle que soit la stratégie.
+
+\section{Phase 08 : expérience complémentaire à quatre classes}
+Les classes sont choisies exclusivement à partir des 315 Train. Un SVM de référence fournit des prédictions hors pli (\textit{Out-of-Fold}, OOF) avec cinq plis stratifiés et la graine 42. La règle préalable classe les catégories par F1 moyen moins $0{,}5$ fois l'écart-type du F1, avec départage déterministe. Le coefficient est une heuristique fixée avant l'analyse, pas une quantité optimisée après lecture de Validation.
+
+Les classes retenues sont \code{knitted}, \code{cracked}, \code{striped} et \code{fibrous}. La stabilité de \code{fibrous} lui permet de devancer \code{banded}, malgré un F1 moyen inférieur. Le sous-ensemble conserve les 72 caractéristiques, les labels et les affectations d'origine : 40 Train et 40 Validation par classe, soit 160 et 160.
+
+Le SVM fixé à $C=100$, $\gamma=0{,}01$ et une forêt de 200 arbres, profondeur non limitée et feuille minimale de 1, sont comparés sur les mêmes cinq plis Train. Aucun réglage n'est fait sur les plis réservés. Le SVM choisi sur Train est ajusté sur les seuls 160 Train, puis évalué une fois sur les 160 Validation. Aucun sous-ensemble Test n'est évalué. Ce résultat est un contrôle de développement répété, sur une tâche plus restreinte, et non une nouvelle évaluation indépendante.
+
+\section{Reproductibilité, tests et protections}
+La graine 42, les colonnes, les paramètres et les empreintes des sources sont consignés dans les rapports JSON et CSV. Les tests vérifient les formules, les dimensions, la symétrie, les entrées invalides, l'ordre des variables, les rôles des partitions et les services applicatifs. La référence de l'audit précédent est de 244 tests réussis et un cas désélectionné : ce dernier ouvre des images réelles de la partition Test et reste exclu conformément à la protection scientifique.
+
+Le présent rapport ne relance pas les scripts d'expérimentation. La compilation LaTeX lit les figures auditées et les textes ; elle n'importe ni modèle ni image DTD. La vérification documentaire compare les empreintes des sources protégées pour s'assurer que la rédaction ne modifie pas l'histoire expérimentale.
