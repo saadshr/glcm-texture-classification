@@ -17,7 +17,7 @@ La validation de livraison — empreinte PDF, pagination, rendu et tests — est
 - Filière : **INDIA — Ingénierie Numérique en Data Science, IA & Santé Digitale** ; le caractère `&` est échappé en LaTeX.
 - Année universitaire : **2026–2027**.
 - Intitulé officiel : **GLCM-Based Texture Classification**, accompagné d'un sous-titre scientifique français.
-- Seule information de couverture encore manquante : **date de présentation — À compléter**. Aucun horaire ni aucune durée ne sont inventés ou exigés par cet audit.
+- Date de présentation, confirmée après l'audit initial par les étudiants : **jeudi 3 décembre 2026**. Aucun horaire ni aucune durée ne sont inventés ou exigés par cet audit.
 
 La couverture, les métadonnées PDF, l'annexe administrative, le README et la provenance du modèle ont été alignés. Les remerciements restent soumis à la relecture des auteurs ; aucune contribution individuelle nouvelle n'est attribuée. Le guide institutionnel cité par le README du template n'est pas présent dans le dossier fourni : sa consultation n'est pas affirmée et des exigences supplémentaires ne sont pas supposées.
 
@@ -106,7 +106,7 @@ Les sept entrées existantes sont conservées. La référence scikit-learn est r
 
 Corrections effectuées :
 
-1. Jury confirmé, institution abrégée exacte, filière avec `&`, titre officiel anglais et sous-titre français ; date toujours explicitement manquante.
+1. Jury confirmé, institution abrégée exacte, filière avec `&`, titre officiel anglais et sous-titre français ; date initialement manquante, puis confirmée au jeudi 3 décembre 2026.
 2. Synchronisation de l'annexe, du README et de la provenance documentaire avec ces informations.
 3. Exemple SVM aligné sur le nom d'étape `classifier` ; équations et algorithmes existants conservés.
 4. Conversion en gris décrite comme combinaison pondérée ; distinction entre propriété mathématique et effet empirique préservée.
@@ -120,6 +120,6 @@ La livraison contrôlée comporte **47 pages, 19 figures, 14 tableaux, cinq bloc
 
 ## Informations restantes et décision
 
-La **date de présentation** est la seule information de couverture encore à fournir. L'heure et la durée ne figurent pas dans le modèle adapté et ne sont pas inventées. Aucun autre membre du jury n'est attendu sans nouvelle confirmation. Les contributions individuelles, si elles sont demandées par l'établissement, doivent être précisées par les auteurs ; cet audit ne les attribue pas.
+La **date de présentation est confirmée au jeudi 3 décembre 2026** ; aucune information de couverture ne reste marquée « À compléter ». L'heure et la durée ne figurent pas dans le modèle adapté et ne sont pas inventées. Aucun autre membre du jury n'est attendu sans nouvelle confirmation. Les contributions individuelles, si elles sont demandées par l'établissement, doivent être précisées par les auteurs ; cet audit ne les attribue pas.
 
-Le rapport est validable scientifiquement dans le périmètre des preuves archivées et des limites explicites. Sa conformité à des consignes institutionnelles non fournies ne peut être certifiée. La remise reste soumise à la confirmation de la date et à la relecture finale des étudiants et de Pr. Hammouch. Aucun PowerPoint n'est créé pendant cette tâche.
+Le rapport est validable scientifiquement dans le périmètre des preuves archivées et des limites explicites. Sa conformité à des consignes institutionnelles non fournies ne peut être certifiée. La remise reste soumise à la relecture finale des étudiants et de Pr. Hammouch. Aucun PowerPoint n'est créé pendant cette tâche.

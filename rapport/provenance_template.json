@@ -28,8 +28,8 @@
   "adaptation": "Mini-projet commun en français ; classe dérivée ; aucune modification du template source",
   "guide_officiel_cite_dans_readme": "Absent du dossier fourni ; non consulté",
   "elements_manquants": [
-    "Date de présentation",
     "Contributions individuelles à confirmer par les auteurs"
   ],
-  "jury_confirme": "Pr. Hammouch, également encadrant"
+  "jury_confirme": "Pr. Hammouch, également encadrant",
+  "date_presentation_confirmee": "2026-12-03"
 }

@@ -3,7 +3,7 @@
   "pdf": {
     "fichier": "rapport/rapport_glcm.pdf",
     "pages": 47,
-    "sha256": "d38687d130525b0d67f0fcf285bb9836314d9ac48e97ec2146b7c239e04ee0da",
+    "sha256": "6b03a413341f74e772724a937627a70d63f8e09805ee63695cf8b180d8efbc8a",
     "auteurs": "Saad Sahraoui et Hassna Aitiaz",
     "titre": "GLCM-Based Texture Classification"
   },
@@ -65,9 +65,7 @@
     "aucune_page_vide": true,
     "details": "47 pages rendues et inspectées en planches ; couverture, sommaire, équations, tableaux, matrices, bibliographie et annexes examinés en détail. Paragraphes séparés des flottants ; aucun débordement, code coupé ni page vide observé."
   },
-  "informations_a_completer": [
-    "Date de présentation"
-  ],
+  "informations_a_completer": [],
   "validation_humaine_requise": "Relecture scientifique, administrative et des remerciements par les deux auteurs avant remise.",
   "audit_rapport": {
     "lignes_numeriques_recoupees": 38,
@@ -79,6 +77,16 @@
     "encadrant": "Pr. Hammouch",
     "etablissement": "ENSAM Rabat",
     "filiere": "INDIA — Ingénierie Numérique en Data Science, IA & Santé Digitale",
-    "annee": "2026–2027"
+    "annee": "2026–2027",
+    "date_presentation": "2026-12-03"
+  },
+  "actualisation_date_presentation": {
+    "libelle": "jeudi 3 décembre 2026",
+    "pages_modifiees": [
+      1,
+      47
+    ],
+    "autres_pages_texte_identique": true,
+    "source": "Confirmation explicite des étudiants"
   }
 }

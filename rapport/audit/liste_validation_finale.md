@@ -10,7 +10,7 @@ Contrôle du 1er décembre 2026. Les sources détaillées figurent dans le [bila
 - [x] Titre officiel « GLCM-Based Texture Classification » et sous-titre français.
 - [x] Logos, Times New Roman, marges A4 et identité du modèle fourni conservés.
 - [x] Aucun prénom d'encadrant, horaire, durée, autre membre du jury ou exigence institutionnelle inventé.
-- [ ] Date de présentation à fournir par les étudiants ; champ « À compléter » conservé.
+- [x] Date de présentation confirmée par les étudiants : **jeudi 3 décembre 2026**.
 
 ## Données et méthode
 
@@ -50,4 +50,4 @@ Contrôle du 1er décembre 2026. Les sources détaillées figurent dans le [bila
 - [x] Aucun débordement, référence manquante, caractère absent, bloc de code coupé ou page vide constaté ; les flottants ne coupent plus les phrases.
 - [x] Sources, PDF, méthode de compilation, bilan, corrections, trace numérique et informations manquantes disponibles.
 
-La seule donnée administrative restant à compléter sur la couverture est la **date de présentation**. Une dernière relecture par les auteurs et l'encadrant reste nécessaire avant la remise institutionnelle. Cette liste valide les contrôles effectués et ne certifie pas des règles ENSAM non fournies. Aucun PowerPoint n'a été créé.
+Les informations administratives de couverture sont confirmées, dont la date du **jeudi 3 décembre 2026**. Une dernière relecture par les auteurs et l'encadrant reste nécessaire avant la remise institutionnelle. Cette liste valide les contrôles effectués et ne certifie pas des règles ENSAM non fournies. Aucun PowerPoint n'a été créé.
