@@ -1,0 +1,39 @@
+tableau,ligne,source,valeurs_archivees_formatees,conforme
+tab:val06,SVM RBF,docs/results/06_classification/validation.json,"51,43 ; 52,86 ; 51,12 ; 51,05 ; 51,12",True
+tab:val06,Random Forest,docs/results/06_classification/validation.json,"47,94 ; 49,94 ; 47,59 ; 47,76 ; 47,59",True
+tab:test06,Accuracy,docs/results/06_classification/test_final.json,"53,50",True
+tab:test06,Précision macro,docs/results/06_classification/test_final.json,"53,93",True
+tab:test06,Rappel macro,docs/results/06_classification/test_final.json,"53,44",True
+tab:test06,F1 macro,docs/results/06_classification/test_final.json,"52,91",True
+tab:test06,Balanced Accuracy,docs/results/06_classification/test_final.json,"53,44",True
+tab:val08,Accuracy,docs/results/08_four_class/validation.json,"62,50",True
+tab:val08,Précision macro,docs/results/08_four_class/validation.json,"64,61",True
+tab:val08,Rappel macro,docs/results/08_four_class/validation.json,"62,50",True
+tab:val08,F1 macro,docs/results/08_four_class/validation.json,"62,86",True
+tab:val08,Balanced Accuracy,docs/results/08_four_class/validation.json,"62,50",True
+tab:val07,Référence 72,docs/results/06_classification/validation.json,"51,43 ; 52,86 ; 51,12 ; 51,05 ; 51,12",True
+tab:val07,"B, 60 variables",docs/results/07_feature_selection/validation.json,"50,48 ; 51,49 ; 50,18 ; 49,92 ; 50,18",True
+tab:selection,A : référence,docs/results/07_feature_selection/train_cv.json,"72 ; 52,38\pm5,47 ; 51,22\pm5,65 ; 52,13\pm5,48",True
+tab:selection,B : doublons,docs/results/07_feature_selection/train_cv.json,"60 ; 54,18\pm3,88 ; 53,02\pm3,72 ; 53,93\pm3,86",True
+tab:selection,C : corrélation,docs/results/07_feature_selection/train_cv.json,"13--18 ; 51,01\pm4,83 ; 49,78\pm5,16 ; 50,82\pm4,86",True
+tab:selection,D : MI imbriquée,docs/results/07_feature_selection/train_cv.json,"20--60 ; 53,86\pm6,13 ; 52,20\pm6,81 ; 53,54\pm6,08",True
+tab:classes4,knitted,docs/results/08_four_class/class_selection.json,"64,51 ; 14,77 ; 57,13",True
+tab:classes4,cracked,docs/results/08_four_class/class_selection.json,"60,04 ; 6,29 ; 56,89",True
+tab:classes4,striped,docs/results/08_four_class/class_selection.json,"60,72 ; 17,57 ; 51,94",True
+tab:classes4,fibrous,docs/results/08_four_class/class_selection.json,"49,45 ; 8,80 ; 45,04",True
+tab:classes4,banded (non retenue),docs/results/08_four_class/class_selection.json,"56,55 ; 24,13 ; 44,49",True
+tab:cv08,SVM RBF,docs/results/08_four_class/train_comparison.json,"66,88\pm3,56 ; 66,74\pm4,00",True
+tab:cv08,Random Forest,docs/results/08_four_class/train_comparison.json,"59,38\pm9,38 ; 59,17\pm8,69",True
+tab:bilan,"SVM, 8 classes, 72 variables",docs/results/06_classification/validation.json,"Validation (315) ; 51,43 ; 51,05",True
+tab:bilan,"B, 8 classes, 60 variables",docs/results/07_feature_selection/validation.json,"Validation (315) ; 50,48 ; 49,92",True
+tab:bilan,"SVM, 8 classes, référence",docs/results/06_classification/test_final.json,"Test (314) ; 53,50 ; 52,91",True
+tab:bilan,"SVM, 4 classes, complément",docs/results/08_four_class/validation.json,"Validation (160) ; 62,50 ; 62,86",True
+tab:dataset,banded,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,chequered,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,cracked,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,dotted,data/metadata/dtd_split1_clean_manifest.csv,35 ; 35 ; 34 ; 104,True
+tab:dataset,fibrous,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,knitted,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,striped,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,woven,data/metadata/dtd_split1_clean_manifest.csv,40 ; 40 ; 40 ; 120,True
+tab:dataset,Total,data/metadata/dtd_split1_clean_manifest.csv,315 ; 315 ; 314 ; 944,True

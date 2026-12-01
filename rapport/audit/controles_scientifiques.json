@@ -1,0 +1,17 @@
+{
+  "statut": "conforme",
+  "lignes_de_tableaux_verifiees": 38,
+  "csv_json_historiques_coherents": true,
+  "exemples_synthetiques_valides": 4,
+  "exemple_chargement_verifie_par_lecture_et_ast": true,
+  "effectifs": {
+    "train": 315,
+    "validation": 315,
+    "test": 314
+  },
+  "images_uniques_sha256_manifestes": 944,
+  "ouverture_images_dtd": false,
+  "entrainement": false,
+  "predictions_reexecutees": false,
+  "metriques_recalculees": false
+}
