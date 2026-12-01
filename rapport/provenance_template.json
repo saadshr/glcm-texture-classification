@@ -29,7 +29,7 @@
   "guide_officiel_cite_dans_readme": "Absent du dossier fourni ; non consulté",
   "elements_manquants": [
     "Date de présentation",
-    "Composition du jury",
     "Contributions individuelles à confirmer par les auteurs"
-  ]
+  ],
+  "jury_confirme": "Pr. Hammouch, également encadrant"
 }

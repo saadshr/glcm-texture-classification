@@ -63,17 +63,32 @@ def main() -> None:
              "-halt-on-error", "-file-line-error", f"-output-directory={BUILD}", "main.tex"]
     lancer(latex, "xelatex_1")
     lancer(["bibtex", str(BUILD / "main")], "bibtex")
+    def pagination():
+        return tuple((BUILD / f"main.{suffix}").read_bytes()
+                     if (BUILD / f"main.{suffix}").exists() else b""
+                     for suffix in ("aux", "toc", "lof", "lot", "out"))
+
     lancer(latex, "xelatex_2")
-    lancer(latex, "xelatex_3")
+    previous = pagination()
+    passes = 2
+    for passes in range(3, 7):
+        lancer(latex, f"xelatex_{passes}")
+        current = pagination()
+        if current == previous:
+            break
+        previous = current
+    else:
+        raise RuntimeError("Pagination non stabilisée après six passes XeLaTeX.")
     log = (BUILD / "main.log").read_text(encoding="utf-8", errors="replace")
     problems = re.findall(r"(?:LaTeX Warning: (?:Reference|Citation)[^\n]*undefined|"
-                          r"There were undefined[^\n]*|Overfull \\[hv]box[^\n]*)", log)
+                          r"There were undefined[^\n]*|Overfull \\[hv]box[^\n]*|"
+                          r"Missing character[^\n]*|Label\(s\) may have changed[^\n]*)", log)
     if problems:
         raise RuntimeError("Contrôles de mise en page : " + " ; ".join(problems))
     pdf = BUILD / "main.pdf"
     shutil.copyfile(pdf, REPORT / "rapport_glcm.pdf")
     evidence["pdf_sha256"] = hashlib.sha256(pdf.read_bytes()).hexdigest()
-    evidence["compilation"] = "XeLaTeX, BibTeX, XeLaTeX, XeLaTeX"
+    evidence["compilation"] = f"BibTeX et {passes} passes XeLaTeX ; pagination stabilisée"
     evidence["inspection_visuelle"] = "À effectuer après compilation"
     (BUILD / "verification_sources.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"PDF compilé : {REPORT / 'rapport_glcm.pdf'}")

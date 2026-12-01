@@ -91,7 +91,7 @@ from sklearn.svm import SVC
 
 pipeline = Pipeline([
     ("scaler", StandardScaler()),
-    ("svm", SVC(kernel="rbf", C=100, gamma=0.01,
+    ("classifier", SVC(kernel="rbf", C=100, gamma=0.01,
                 random_state=42, probability=False)),
 ])
 # Uniquement dans le protocole d'apprentissage autorise :
@@ -123,7 +123,7 @@ Le fichier \path{rapport/README.md} donne les commandes exactes et les dépendan
 \section{Adaptation du modèle et informations administratives}
 Le modèle ENSAM a été fourni par les étudiants dans le dossier \code{template_ENSAM_complet}. Les sources utiles originales et leurs empreintes sont conservées sous \path{rapport/template/}. La classe dérivée reprend les marges, Times New Roman, les logos fournis et l'organisation générale. Le libellé PFE est adapté au mini-projet et les champs entreprise/diplôme non pertinents ne sont pas inventés. Les résumés français et anglais sont ceux demandés pour ce travail.
 
-Le guide institutionnel mentionné par le README du modèle n'était pas présent dans le dossier fourni. La conformité à d'éventuelles consignes supplémentaires doit être confirmée par l'encadrant. La date de présentation et la composition du jury restent « À compléter ». Les étudiants doivent relire et valider l'ensemble du rapport, ses références et les remerciements avant dépôt.
+Le guide institutionnel mentionné par le README du modèle n'était pas présent dans le dossier fourni. La conformité à d'éventuelles consignes supplémentaires doit être confirmée par l'encadrant. Pr. Hammouch assure l'encadrement et constitue le jury, selon les informations confirmées par les étudiants. Seule la date de présentation reste « À compléter ». Aucun horaire, aucune durée ni aucun autre membre du jury n'est supposé. Les étudiants doivent relire et valider l'ensemble du rapport, ses références et les remerciements avant dépôt.
 
 \section{Aide à la rédaction et responsabilité}
 La préparation documentaire, l'assistance à la rédaction, la mise en forme et les contrôles automatisés ont bénéficié d'un assistant logiciel Codex. Les sources scientifiques sont citées et les résultats proviennent exclusivement des rapports du projet. Cette assistance ne remplace ni la compréhension du programme ni la responsabilité des deux auteurs pour la version remise.

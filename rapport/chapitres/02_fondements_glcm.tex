@@ -9,7 +9,7 @@ La figure~\ref{fig:rgb} est une illustration synthétique identifiée comme tell
 \figureaudit[0.75]{03_image_originale_rgb.png}{Image couleur synthétique utilisée pour l'explication du prétraitement.}{fig:rgb}
 
 \section{Conversion en niveaux de gris}
-La fonction \code{to_grayscale} appelle \code{cv2.cvtColor} avec un code de conversion conforme à l'ordre des canaux. Pour une image RGB, la conversion utilise la relation de luminance suivante \cite{opencv} :
+La fonction \code{to_grayscale} appelle \code{cv2.cvtColor} avec un code de conversion conforme à l'ordre des canaux. Pour une image RGB, la conversion utilise la combinaison pondérée suivante \cite{opencv} :
 \begin{equation}\label{eq:gray}
 I_{\mathrm{gray}}\simeq 0{,}299R+0{,}587G+0{,}114B.
 \end{equation}

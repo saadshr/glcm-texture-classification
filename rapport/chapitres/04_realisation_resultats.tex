@@ -118,6 +118,8 @@ SVM, 4 classes, complément &Validation (160)&62,50&62,86\\\bottomrule
 \section{Application Streamlit : démonstration et pédagogie}
 \label{sec:app}
 L'application \textit{GLCM Texture Analyzer} présente les calculs et les résultats dans huit pages (tableau~\ref{tab:pages}). Elle sépare l'interface, les services, le chargement des rapports et l'inférence \cite{streamlit}. Le thème utilise un bleu nuit, des fonds clairs et des cartes sobres ; les graphiques scientifiques restent centraux.
+
+Le parcours pratique est : importation d'une image, conversion en gris, quantification, construction des GLCM, extraction des six descripteurs, puis classification avec un artefact historique vérifié. La page d'évaluation consulte séparément les résultats archivés ; elle ne calcule pas une nouvelle exactitude à partir de l'image importée. Les pages partagent l'analyse de l'image en session.
 \begin{table}[htbp]\centering\small
 \caption{Pages réalisées et objectifs pédagogiques.}\label{tab:pages}
 \begin{tabularx}{\linewidth}{lX}\toprule
@@ -152,7 +154,7 @@ L'audit a mesuré les doublons exacts du sous-ensemble initial et la séparation
 La conversion en gris perd la couleur, la quantification fusionne des intensités et le comptage global perd la localisation fine des motifs. La discrétisation des diagonales crée des duplications structurelles et les variables restent sensibles aux directions et distances. La symétrisation n'assure pas l'invariance à la rotation. Ces propriétés sont vérifiables dans les formules et le code, mais ne quantifient pas leur effet sur le score de classification.
 
 \subsection{Explications plausibles et hypothèses ouvertes}
-Le faible nombre d'observations d'apprentissage, les changements d'éclairage et d'échelle, les proximités entre attributs DTD et l'usage de descripteurs globaux peuvent limiter la séparabilité. Aucune ablation ne permet d'attribuer une part d'erreur à chacun. Les six résumés de chaque matrice ne décrivent pas toute sa structure ; deux distributions différentes peuvent partager certains moments.
+Le faible nombre d'observations d'apprentissage, les changements d'éclairage et d'échelle, les proximités entre attributs DTD et l'usage de descripteurs globaux peuvent limiter la séparabilité. Aucune ablation ne permet d'attribuer une part d'erreur à chacun. Les six résumés de chaque matrice ne décrivent pas toute sa structure ; deux distributions différentes peuvent partager certains moments. Les comptages de paires ne conservent ni la position exacte des motifs ni leur géométrie complète, et des distances fixes en pixels ne représentent pas une échelle physique constante.
 
 Les réutilisations de Validation durant le développement et le choix des stratégies peuvent introduire un optimisme. Les choix de classes de phase 08 sont fondés sur Train, mais sa CV de comparaison reste conditionnelle à ce choix de sous-problème. Les écarts-types de plis décrivent une dispersion empirique et ne sont pas des tests de significativité. Aucun résultat ne prouve une efficacité générale sur des matériaux industriels.
 

@@ -23,6 +23,9 @@
 \RequirePackage[left=2.5cm,right=2.5cm,top=2cm,bottom=3.5cm]{geometry}
 \RequirePackage{url}
 \RequirePackage[hidelinks,unicode]{hyperref}
+% Les flottants ne doivent pas interrompre une phrase du texte courant.
+\AddToHook{env/table/before}{\par}
+\AddToHook{env/table/after}{\par}
 \urlstyle{same}
 \graphicspath{{../docs/audit_final/rapport/}{../docs/screenshots/09_streamlit/}{logos/}}
 \titleformat{\chapter}[display]{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{16pt}{\Huge}
@@ -41,6 +44,7 @@
 \setlength{\emergencystretch}{6em}
 \newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
 \newcommand{\figureaudit}[4][0.94]{%
+  \par
   \begin{figure}[htbp]\centering
   \includegraphics[width=#1\linewidth,height=0.66\textheight,keepaspectratio]{#2}
   \caption{#3}\label{#4}
