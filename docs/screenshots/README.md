@@ -34,3 +34,15 @@ Les cinq figures utilisent seulement les rapports Train figés ; elles ne refont
 ```
 
 Choisir un dossier neuf. Le CSV d’analyse existant est vérifié puis réutilisé, sans écrasement. Les résultats et limites sont détaillés dans le [rapport de phase 07](../phase07_results.md). Aucun accès prédictif à Test, aucune figure Streamlit et aucune phase 08 ne sont ajoutés.
+
+## Phase 08 — expérience complémentaire à quatre classes
+
+Six PNG à 300 dpi : [classement Train des huit classes](08_four_class/classement_huit_classes_train.png), [effectifs du sous-ensemble](08_four_class/repartition_quatre_classes.png), [comparaison des modèles sur Train](08_four_class/comparaison_modeles_train.png), [confusion Train OOF](08_four_class/matrice_confusion_train_oof.png), [confusion Validation](08_four_class/matrice_confusion_validation.png) et [comparaison contextuelle 4/8 classes](08_four_class/comparaison_contextuelle_quatre_huit_classes.png).
+
+Le [manifeste distinct](08_four_class/manifest_figures.json) identifie les quatre sources et les empreintes. Le [bilan](../phase08_four_class_results.md) conserve le cas B : 62,50 % d’exactitude Validation, objectif >70 % non atteint. La figure 4/8 compare deux tâches différentes et ne démontre pas un gain sur le problème original. Les figures historiques restent inchangées.
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.plot_four_class --output data/generated/08_four_class/figures_reproduites
+```
+
+Choisir un dossier neuf. Cette commande lit uniquement les rapports figés, sans entraînement ni prédiction. Aucune image Test, capture de terminal, interface Streamlit, diapositive ou rapport universitaire n’est créé pendant cette expérience.

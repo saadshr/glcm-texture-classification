@@ -1,0 +1,72 @@
+{
+  "source_sha256": {
+    "class_selection": "ef0aafceb7d43dd1d7fb6aab84fcf35a7eb937ce753b61f5ed741ae4e2815a56",
+    "train_comparison": "b8f1e517deaa59763d002a33f31d5489d3f11cb0c9bd053e6af704d13441604e",
+    "four_class_validation": "767e886e48122c482d45b7649098ec0858cccc152ebe6705c8724cffaa8a79cb",
+    "eight_class_historical_validation": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9"
+  },
+  "dpi_requested": 300,
+  "figures": [
+    {
+      "path": "classement_huit_classes_train.png",
+      "width": 3000,
+      "height": 2100,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "57278d80bfceb998653406786d98662e875c535799681be691aa90e9e5516ed4"
+    },
+    {
+      "path": "repartition_quatre_classes.png",
+      "width": 2700,
+      "height": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "f87e0e0de0fb81fb9c0e7d4ce8b7387cd9a4a3b3b05d7703e34f5c5c09ad772e"
+    },
+    {
+      "path": "comparaison_modeles_train.png",
+      "width": 3600,
+      "height": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "b4740cbca722d71d31476c0f11fcc2ab18a98062ba07313307bba36bd2b1fe9f"
+    },
+    {
+      "path": "matrice_confusion_validation.png",
+      "width": 2400,
+      "height": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "d17ce73b46dba1316bec788a0b399fd713989b28bc7063b16df216b5d7fdc2c7"
+    },
+    {
+      "path": "matrice_confusion_train_oof.png",
+      "width": 2400,
+      "height": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "3e1188f4482340e3e4be9c3f9a6a4ae8947af7ece9b62d093b7ebb66524cdfbf"
+    },
+    {
+      "path": "comparaison_contextuelle_quatre_huit_classes.png",
+      "width": 3300,
+      "height": 1800,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "548ef3c2ec6c87f99d0e24a3a8046030315f8e970ea37d67c28458e8c559b710"
+    }
+  ],
+  "warning": "Train CV conditioned on selected classes; Validation reused; 4/8 tasks not directly comparable."
+}
