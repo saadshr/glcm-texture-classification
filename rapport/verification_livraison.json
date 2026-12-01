@@ -1,0 +1,70 @@
+{
+  "date_verification": "2026-12-01",
+  "pdf": {
+    "fichier": "rapport/rapport_glcm.pdf",
+    "pages": 47,
+    "sha256": "0a7b47ed13c93158391cf31675f2c50db9e02c6c8aebdbc71cb0de300ff12d78",
+    "auteurs": "Saad Sahraoui et Hassna Aitiaz"
+  },
+  "compilation": {
+    "moteur": "XeLaTeX",
+    "bibliographie": "BibTeX / ieeetr",
+    "shell_escape": false,
+    "installation_paquets": false,
+    "references_non_resolues": 0,
+    "debordements_overfull": 0,
+    "caracteres_manquants": 0,
+    "passe_finale_synchronisation_sommaire": true
+  },
+  "contenu": {
+    "chapitres_principaux": 4,
+    "figures_auditees": 19,
+    "tableaux": 14,
+    "exemples_python_syntaxiquement_valides": 5,
+    "references_bibliographiques_citees": 7,
+    "annexes": 2
+  },
+  "tests": {
+    "commande": ".venv/Scripts/python.exe scripts/test_audit_safely.py",
+    "reussis": 244,
+    "deselectionnes": 1,
+    "secondes": 205.52,
+    "avertissements": [
+      "AnyIO : alias pytest deprecie",
+      "joblib/loky : detection des coeurs physiques indisponible, repli logique"
+    ],
+    "chemins_test_proteges": 320,
+    "tentatives_ouverture_image_test": 0
+  },
+  "integrite": {
+    "fichiers_historiques_suivis_inchanges": 182,
+    "fichiers_template_original_inchanges": 47,
+    "copies_template_indexees_verifiees": 45,
+    "modeles_historiques_sha256_verifies": 3,
+    "csv_caracteristiques_et_manifeste_sha256_verifies": true,
+    "predictions_historiques_reexecutees": false,
+    "metriques_historiques_recalculees": false
+  },
+  "skill": {
+    "nom": "ensam-engineering-report",
+    "installation_personnelle": "C:/Users/hp/.codex/skills/ensam-engineering-report",
+    "validation_quick_validate": "reussie, copie versionnee et installation",
+    "yaml_utf8": "valide",
+    "copie_installee_identique": true
+  },
+  "inspection_visuelle": {
+    "methode": "Rendu Poppler PNG et inspection des planches de pages, puis des pages cles a taille lisible",
+    "couverture": true,
+    "sommaire_listes": true,
+    "equations_tableaux_figures": true,
+    "bibliographie": true,
+    "annexes_blocs_code_entiers": true,
+    "aucune_page_vide": true,
+    "details": "Logos fournis conserves, aucun debordement visible, code non coupe et suppression des pages orphelines constatees."
+  },
+  "informations_a_completer": [
+    "Date de presentation",
+    "Composition du jury"
+  ],
+  "validation_humaine_requise": "Relecture scientifique, administrative et des remerciements par les deux auteurs avant remise."
+}
