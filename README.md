@@ -6,8 +6,34 @@
 ![scikit-image](https://img.shields.io/badge/scikit--image-0.26-65A5A6)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.8-F7931E?logo=scikitlearn&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-3.10-11557C)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.57-FF4B4B?logo=streamlit&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-3.1-150458?logo=pandas&logoColor=white)
 
-GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée. La phase 07 compare quatre stratégies de sélection ; sa réduction à 60 caractéristiques améliore la CV Train, mais ne confirme pas de gain sur Validation. L’interface Streamlit reste prévue.
+GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée. La phase 07 compare quatre stratégies de sélection ; sa réduction à 60 caractéristiques améliore la CV Train, mais ne confirme pas de gain sur Validation. **GLCM Texture Analyzer**, l’application Streamlit de phase 09, permet désormais d’explorer et de démontrer la chaîne existante.
+
+![GLCM Texture Analyzer — tableau de bord réel](docs/screenshots/09_streamlit/01_dashboard.png)
+
+## Application interactive — phase 09
+
+**Analyse et classification intelligente des textures par matrices de cooccurrence.** Huit pages en français : tableau de bord, dataset, prétraitement, matrices GLCM, caractéristiques, classification, résultats historiques, méthodologie et limites. L’interface bleu nuit et blanc sépare le laboratoire d’image des résultats expérimentaux archivés.
+
+```powershell
+python -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+& .\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+L’application démarre sur [127.0.0.1:8501](http://127.0.0.1:8501). L’import JPG/PNG est limité à 8 Mio et 4 millions de pixels. Sans import, une texture synthétique déterministe sans label illustre les calculs. Les 72 colonnes gardent l’ordre historique.
+
+Les vrais SVM à huit et quatre classes sont utilisables **si leurs artefacts locaux de confiance sont présents**, après contrôle d’empreinte et de compatibilité. Un clone sans modèles affiche une inférence indisponible ; aucun modèle n’est entraîné automatiquement. Les rapports restent consultables sans le CSV de caractéristiques. Les images DTD et les modèles restent ignorés par Git. Les aperçus du dataset utilisent seulement Train ; un import identique à une image Test connue est bloqué avant décodage.
+
+![Quantification interactive à 16 niveaux](docs/screenshots/09_streamlit/06_quantification_16_levels.png)
+
+![Prédiction réelle du SVM historique sur une texture synthétique sans label](docs/screenshots/09_streamlit/14_svm_prediction.png)
+
+Cette prédiction est qualitative, sans vérité terrain ni nouvelle mesure d’accuracy. Les scores de décision OVR ne sont pas des probabilités calibrées. La forêt dispose de rapports historiques mais pas d’artefact d’inférence sauvegardé. **Aucune expérience, aucun entraînement et aucune réévaluation Test ne sont lancés par l’application.**
+
+Consulter l’[audit](docs/phase09_streamlit_audit.md), le [guide d’architecture et de lancement](docs/phase09_streamlit.md) et les [vingt captures réelles avec leur procédure de régénération](docs/screenshots/09_streamlit/README.md). Les résultats scientifiques initiaux ci-dessous restent les références.
 
 Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Le modèle sélectionné uniquement sur Validation est un SVM RBF : son évaluation finale unique sur Test donne **53,50 % d’exactitude** et **52,91 % de F1 macro**. Le [rapport de phase 06](docs/phase06_results.md) précise le protocole et ses limites.
 
@@ -29,7 +55,7 @@ Les objectifs du projet sont les suivants ; leur état réel est précisé dans 
 - Étudier l’influence de la quantification et de la configuration GLCM sur les performances.
 - Proposer une interface Streamlit pour examiner les images, les caractéristiques et les prédictions après validation de la chaîne de traitement principale.
 
-Le prétraitement, la quantification, les GLCM et l’extraction des caractéristiques (Feature Extraction) sont réalisés. Les deux modèles de référence et leurs métriques sont également réalisés. L’interface reste prévue ; les résultats mesurés sont limités au protocole DTD documenté.
+Le prétraitement, la quantification, les GLCM et l’extraction des caractéristiques (Feature Extraction) sont réalisés. Les deux modèles de référence et leurs métriques sont également réalisés. L’interface Streamlit est implémentée ; les résultats mesurés restent limités au protocole DTD documenté.
 
 ## Fondements scientifiques : matrice de cooccurrence des niveaux de gris
 
@@ -47,7 +73,7 @@ L’implémentation actuelle utilise 16 niveaux, une symétrisation et une norma
 
 ## Installation et environnement
 
-Environnement vérifié sous Windows : Python 3.12.1, NumPy 2.4.3, OpenCV 5.0.0.93, scikit-image 0.26.0, Matplotlib 3.10.8, scikit-learn 1.8.0, Pillow 12.1.1 et pytest 9.2.0. Les dépendances directes sont spécifiées dans [requirements.txt](requirements.txt) et [requirements-dev.txt](requirements-dev.txt). Pillow sert aux audits de données et aux tests ; scikit-learn réalise la classification. Streamlit n’est pas intégré.
+Environnement vérifié sous Windows : Python 3.12.1, NumPy 2.4.3, OpenCV 5.0.0.93, scikit-image 0.26.0, Matplotlib 3.10.8, scikit-learn 1.8.0, Pillow 12.1.1, Streamlit 1.57.0, Pandas 3.1.1 et pytest 9.2.0. Les dépendances scientifiques sont spécifiées dans [requirements.txt](requirements.txt), l’interface dans [requirements-app.txt](requirements-app.txt) et les tests dans [requirements-dev.txt](requirements-dev.txt). Pillow valide notamment les imports ; scikit-learn fournit les pipelines historiques, sans ajustement dans l’application.
 
 Depuis la racine du dépôt, pour un nouvel environnement :
 
@@ -62,6 +88,14 @@ Dans l’environnement local utilisé pour cette phase, les bibliothèques déj�
 ## Architecture minimale et fonctions implémentées
 
 ```text
+app.py                  # lancement de l’application Streamlit
+streamlit_app/
+  services/             # images, métadonnées et inférence authentifiée
+  views/                # huit pages pédagogiques et résultats historiques
+  charts.py             # graphiques Matplotlib
+  ui.py                 # composants partagés et état de session
+  styles/theme.css      # thème bleu nuit et blanc
+.streamlit/config.toml  # thème natif et limites d’import
 glcm_texture/
   __init__.py
   preprocessing.py      # lecture, conversion et quantification
@@ -470,7 +504,7 @@ $env:MPLBACKEND = "Agg"
 & .\.venv\Scripts\python.exe -m scripts.generate_figures --output-root data/generated/figures_reproduites
 ```
 
-Les originaux restent intacts ; aucun fichier existant n’est écrasé. Les figures scientifiques remplacent les captures inutiles de terminal ou de code. Aucune figure Streamlit n’est attendue à ce stade.
+Les originaux restent intacts ; aucun fichier existant n’est écrasé. Les figures scientifiques remplacent les captures inutiles de terminal ou de code. La phase 09 ajoute séparément vingt captures réelles de l’application ; elle ne remplace aucune figure historique.
 
 ## Feuille de route du projet
 
@@ -487,15 +521,15 @@ Les originaux restent intacts ; aucun fichier existant n’est écrasé. Les fig
 - [x] Produire des rapports JSON et des figures scientifiques reproductibles.
 - [x] Comparer quatre stratégies de sélection sur Train, documenter les redondances et le contrôle Validation de phase 07.
 - [x] Documenter l’expérience complémentaire à quatre classes et son résultat inférieur au seuil exploratoire de 70 %.
-- [ ] Construire la démonstration Streamlit après validation de la chaîne principale.
+- [x] Construire la démonstration Streamlit en réutilisant la chaîne principale, avec tests et captures réelles.
 
 ## État du projet
 
-**Étape actuelle : expérience complémentaire de phase 08 terminée, sans fusion.**
+**Étape actuelle : application Streamlit de phase 09 implémentée sur une branche dédiée, proposée en Pull Request sans fusion.**
 
-La chaîne comprend la préparation auditée de DTD, le prétraitement, les 12 GLCM, les six descripteurs, le CSV local de 944 × 72 valeurs, les pipelines SVM / forêt, la sélection sur Validation et l’évaluation finale unique du SVM sur Test. Les 215 tests exécutés réussissent ; le seul cas sur images Test est désélectionné conformément à la consigne de phase 07. Les données officielles et les manifestes sont préservés ; données brutes, CSV de caractéristiques et modèles restent ignorés par Git.
+La chaîne comprend la préparation auditée de DTD, le prétraitement, les 12 GLCM, les six descripteurs, le CSV local de 944 × 72 valeurs, les pipelines SVM / forêt, la sélection sur Validation et l’évaluation finale unique du SVM sur Test. Les 215 tests historiques sont conservés et 29 tests de services et d’interface sont ajoutés. Le seul cas sur images Test reste désélectionné conformément à la consigne. Les données officielles et les manifestes sont préservés ; données brutes, CSV de caractéristiques et modèles restent ignorés par Git.
 
-Les limites concernent notamment les petits effectifs, l’unique séparation expérimentale, les quasi-doublons non audités et la sensibilité des descripteurs à l’échelle et à l’orientation. Streamlit reste prévu après validation ; aucun développement d’interface n’est inclus dans cette phase.
+Les limites concernent notamment les petits effectifs, l’unique séparation expérimentale, les quasi-doublons non audités et la sensibilité des descripteurs à l’échelle et à l’orientation. L’application expose ces limites et conserve la distinction entre huit classes, sélection de caractéristiques et expérience complémentaire à quatre classes. Aucun nouveau résultat ML n’est ajouté en phase 09.
 
 ## Licence
 

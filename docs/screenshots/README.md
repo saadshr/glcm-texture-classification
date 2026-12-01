@@ -21,7 +21,7 @@ $env:MPLBACKEND = "Agg"
 
 Le répertoire de sortie doit être neuf : aucun PNG existant n'est écrasé. Le script lit les rapports figés et recalcule seulement les petits exemples synthétiques. Il n'ajuste aucun modèle et ne prédit pas de nouveau sur Test. Les trois matrices de confusion utilisent une échelle commune d'effectifs, les barres de scores partent de zéro et les nombres publiés proviennent des JSON. Les tableaux affichent des pourcentages arrondis ; les JSON gardent les valeurs mesurées complètes.
 
-Le script source est [scripts/generate_figures.py](../../scripts/generate_figures.py) et les fonctions de rendu sont dans [glcm_texture/reporting.py](../../glcm_texture/reporting.py). Les images DTD, le CSV de caractéristiques et les modèles restent locaux et ignorés par Git. Aucune figure d'interface Streamlit n'existe : cette interface n'est pas développée pendant cette phase.
+Le script source est [scripts/generate_figures.py](../../scripts/generate_figures.py) et les fonctions de rendu sont dans [glcm_texture/reporting.py](../../glcm_texture/reporting.py). Les images DTD, le CSV de caractéristiques et les modèles restent locaux et ignorés par Git. Ces figures des phases 03–06 précèdent l'interface Streamlit ; les captures réelles ajoutées en phase 09 sont inventoriées séparément ci-dessous.
 
 ## Phase 07 — sélection de caractéristiques
 
@@ -46,3 +46,9 @@ Le [manifeste distinct](08_four_class/manifest_figures.json) identifie les quatr
 ```
 
 Choisir un dossier neuf. Cette commande lit uniquement les rapports figés, sans entraînement ni prédiction. Aucune image Test, capture de terminal, interface Streamlit, diapositive ou rapport universitaire n’est créé pendant cette expérience.
+
+## Phase 09 — application Streamlit
+
+Vingt [captures réelles de GLCM Texture Analyzer](09_streamlit/README.md) complètent les figures historiques : accueil, dataset, RGB/gris/quantification, quatre directions GLCM, normalisation, descripteurs, vecteur de 72 valeurs, vraie inférence qualitative, résultats archivés des phases 06–08 et limites. Le [manifeste des captures](09_streamlit/manifest_captures.json) conserve les dimensions et SHA-256 ; [le parcours Playwright](../../scripts/capture_streamlit.js) permet leur régénération dans un nouveau dossier. Les PNG historiques et leurs manifestes restent intacts.
+
+Ces captures sont des vues actuelles de l'application exécutée, pas des captures historiques inventées. Les images de démonstration sont synthétiques sans label ; les seuls aperçus DTD proviennent de Train. Les matrices Test affichées sont lues dans les rapports figés, sans nouvelle prédiction ou évaluation. Les captures gardent la résolution réelle du navigateur, contrairement aux exports scientifiques à 300 dpi.
