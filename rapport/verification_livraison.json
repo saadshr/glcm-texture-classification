@@ -3,8 +3,9 @@
   "pdf": {
     "fichier": "rapport/rapport_glcm.pdf",
     "pages": 47,
-    "sha256": "0a7b47ed13c93158391cf31675f2c50db9e02c6c8aebdbc71cb0de300ff12d78",
-    "auteurs": "Saad Sahraoui et Hassna Aitiaz"
+    "sha256": "d38687d130525b0d67f0fcf285bb9836314d9ac48e97ec2146b7c239e04ee0da",
+    "auteurs": "Saad Sahraoui et Hassna Aitiaz",
+    "titre": "GLCM-Based Texture Classification"
   },
   "compilation": {
     "moteur": "XeLaTeX",
@@ -14,7 +15,8 @@
     "references_non_resolues": 0,
     "debordements_overfull": 0,
     "caracteres_manquants": 0,
-    "passe_finale_synchronisation_sommaire": true
+    "stabilisation_automatique_pagination": true,
+    "passes_xelatex": 3
   },
   "contenu": {
     "chapitres_principaux": 4,
@@ -28,7 +30,7 @@
     "commande": ".venv/Scripts/python.exe scripts/test_audit_safely.py",
     "reussis": 244,
     "deselectionnes": 1,
-    "secondes": 205.52,
+    "secondes": 178.4,
     "avertissements": [
       "AnyIO : alias pytest deprecie",
       "joblib/loky : detection des coeurs physiques indisponible, repli logique"
@@ -37,13 +39,14 @@
     "tentatives_ouverture_image_test": 0
   },
   "integrite": {
-    "fichiers_historiques_suivis_inchanges": 182,
     "fichiers_template_original_inchanges": 47,
     "copies_template_indexees_verifiees": 45,
     "modeles_historiques_sha256_verifies": 3,
     "csv_caracteristiques_et_manifeste_sha256_verifies": true,
     "predictions_historiques_reexecutees": false,
-    "metriques_historiques_recalculees": false
+    "metriques_historiques_recalculees": false,
+    "fichiers_proteges_sha256_inchanges": 192,
+    "fichiers_bruts_archives_stat_inchanges": 5674
   },
   "skill": {
     "nom": "ensam-engineering-report",
@@ -60,11 +63,22 @@
     "bibliographie": true,
     "annexes_blocs_code_entiers": true,
     "aucune_page_vide": true,
-    "details": "Logos fournis conserves, aucun debordement visible, code non coupe et suppression des pages orphelines constatees."
+    "details": "47 pages rendues et inspectées en planches ; couverture, sommaire, équations, tableaux, matrices, bibliographie et annexes examinés en détail. Paragraphes séparés des flottants ; aucun débordement, code coupé ni page vide observé."
   },
   "informations_a_completer": [
-    "Date de presentation",
-    "Composition du jury"
+    "Date de présentation"
   ],
-  "validation_humaine_requise": "Relecture scientifique, administrative et des remerciements par les deux auteurs avant remise."
+  "validation_humaine_requise": "Relecture scientifique, administrative et des remerciements par les deux auteurs avant remise.",
+  "audit_rapport": {
+    "lignes_numeriques_recoupees": 38,
+    "exemples_synthetiques_valides": 4,
+    "bilan": "rapport/audit/rapport_audit_final.md"
+  },
+  "administration": {
+    "jury": "Pr. Hammouch",
+    "encadrant": "Pr. Hammouch",
+    "etablissement": "ENSAM Rabat",
+    "filiere": "INDIA — Ingénierie Numérique en Data Science, IA & Santé Digitale",
+    "annee": "2026–2027"
+  }
 }
