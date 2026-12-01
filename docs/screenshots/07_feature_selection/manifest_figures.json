@@ -1,0 +1,57 @@
+{
+  "source_sha256": "fd97b3160292d17dc3e543fa3cbca90f40cbdadff0d8de6c13aea282b8d70333",
+  "dpi_requested": 300,
+  "figures": [
+    {
+      "path": "comparaison_quatre_experiences.png",
+      "sha256": "c49573f56905e90aee644821aef10feb5034c40a4260549b5df139994e05d15a",
+      "width": 3900,
+      "height": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "path": "correlations_train.png",
+      "sha256": "77cb2acbd3431c944ff0e56cc1a762b03f7c8fa3f49a147b67f155650317bee7",
+      "width": 4500,
+      "height": 4200,
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "path": "classement_information_mutuelle.png",
+      "sha256": "569e0e78bd8bacdf257a6a17b83f1cd9ad737b6361e0aec6ce6ce283f574b36c",
+      "width": 3300,
+      "height": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "path": "frequences_selection.png",
+      "sha256": "c3f6fcbca334b3efbc0ce1f8c89b11651d5c1624a62e92945cc8cda44b4f76c2",
+      "width": 4800,
+      "height": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "path": "dimension_et_f1_macro.png",
+      "sha256": "a63a930da7ba740d65067913ccbaef22df0cf21df561ee9f68c1e2dca8812637",
+      "width": 3000,
+      "height": 1800,
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  ],
+  "uncertainty": "Sample SD across 15 overlapping outer folds; not confidence intervals."
+}
