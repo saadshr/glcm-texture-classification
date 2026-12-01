@@ -1,0 +1,782 @@
+{
+  "base_main": "d8b3124a844157d5ca5edb357654d31a2a8737f5",
+  "branche_audit": "feat/final-scientific-audit",
+  "main_local": "d8b3124a844157d5ca5edb357654d31a2a8737f5",
+  "main_distant": "d8b3124a844157d5ca5edb357654d31a2a8737f5",
+  "branches": [
+    "feat/dtd-leakage-free-splits                    ff97fd9 [origin/feat/dtd-leakage-free-splits] feat(dataset): crÃ©er des partitions sans fuite de donnÃ©es.",
+    "* feat/final-scientific-audit                     d8b3124 chore: merge phase 09 Streamlit application",
+    "  feat/four-class-experiment                      550a5ed [origin/feat/four-class-experiment] merge: synchronize four-class experiment with main",
+    "  feat/phase06-classification                     76b74b5 [origin/feat/phase06-classification] docs: present phase 06 results and scientific workflow",
+    "  feat/phase07-feature-selection                  f516310 [origin/feat/phase07-feature-selection] docs(selection): publish validation findings and scientific figures",
+    "  feat/phase09-streamlit-dashboard                6e4b03b [origin/feat/phase09-streamlit-dashboard: ahead 1] fix(ui): declare French and disable automatic browser translation",
+    "  main                                            d8b3124 [origin/main] chore: merge phase 09 Streamlit application",
+    "  remotes/origin/HEAD                             -> origin/main",
+    "  remotes/origin/feat/dtd-leakage-free-splits     ff97fd9 feat(dataset): crÃ©er des partitions sans fuite de donnÃ©es.",
+    "  remotes/origin/feat/four-class-experiment       550a5ed merge: synchronize four-class experiment with main",
+    "  remotes/origin/feat/phase06-classification      76b74b5 docs: present phase 06 results and scientific workflow",
+    "  remotes/origin/feat/phase07-feature-selection   f516310 docs(selection): publish validation findings and scientific figures",
+    "  remotes/origin/feat/phase09-streamlit-dashboard 6bf5baf docs(streamlit): document architecture setup and scientific safeguards",
+    "  remotes/origin/main                             d8b3124 chore: merge phase 09 Streamlit application"
+  ],
+  "historique_merge": [
+    "d8b3124 chore: merge phase 09 Streamlit application",
+    "a8c7ed5 merge: integrate phase 08 four-class experiment",
+    "550a5ed merge: synchronize four-class experiment with main",
+    "59e2329 merge: integrate phase 07 GLCM feature selection",
+    "82da771 merge: intÃ©grer la phase 06 de classification GLCM",
+    "73f667e feat(dataset): merge leakage-free DTD splits (#1)"
+  ],
+  "correctif_traduction_local": [
+    "6e4b03bf442cc452d0fd12b8c546ee4e37bb4d01 fix(ui): declare French and disable automatic browser translation"
+  ],
+  "dataset": {
+    "chemins_officiels": 960,
+    "contenus_manifestes_uniques": 944,
+    "partitions": {
+      "train": 315,
+      "validation": 315,
+      "test": 314
+    },
+    "effectifs_par_classe": {
+      "banded": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "chequered": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "dotted": {
+        "train": 35,
+        "validation": 35,
+        "test": 34
+      },
+      "fibrous": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "knitted": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "woven": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "cracked": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      },
+      "striped": {
+        "train": 40,
+        "validation": 40,
+        "test": 40
+      }
+    },
+    "doublons_exacts_groupes": 16,
+    "groupes_inter_partitions_officielles": 8,
+    "annotations_officielles_empreintes_verifiees": 30,
+    "relecture_images_test": false,
+    "verification_sha_images": "Rapports historiques uniquement ; pas de nouveau hachage des images Test"
+  },
+  "artefacts": {
+    "06_classification": {
+      "present": true,
+      "empreinte_conforme": true
+    },
+    "07_feature_selection": {
+      "present": true,
+      "empreinte_conforme": true
+    },
+    "08_four_class": {
+      "present": true,
+      "empreinte_conforme": true
+    }
+  },
+  "csv_local_empreinte_conforme": true,
+  "conversion_caracteristiques_test": false,
+  "cv_phase07": {
+    "plis_externes": 15,
+    "scalers_par_apprentissage": 252,
+    "reserve_par_pli": 63,
+    "indicateurs_recalcules": false
+  },
+  "versions": {
+    "numpy": "2.4.3",
+    "opencv-python": "5.0.0.93",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "pillow": "12.1.1",
+    "streamlit": "1.57.0",
+    "pandas": "3.1.1",
+    "pytest": "9.2.0"
+  },
+  "sources": {
+    ".streamlit/config.toml": {
+      "sha256": "626153d064a35054d1fd0ffbfee95203165f49d418fa812e401b343ae733f53d"
+    },
+    "README.md": {
+      "sha256": "ae3647f1375d0503a3c6ca3099451f3348e18af6fe57bf70f39bc03f2b422db1"
+    },
+    "app.py": {
+      "sha256": "9439bba18c0790e5c44a8bb4d761d866a48faeaed4e572977437ddf28484fb9d",
+      "fonctions": {}
+    },
+    "data/README.md": {
+      "sha256": "64aca3951731d504f16408c93b3de181cf7007c5093ad293d6f3fd0645186f6f"
+    },
+    "data/metadata/dtd_split1_clean_integrity.json": {
+      "sha256": "fe296ba909341ee1a004a8c79f61a9bcb16cdb578c19ee1f56f5990fa128224d"
+    },
+    "data/metadata/dtd_split1_clean_manifest.csv": {
+      "sha256": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5"
+    },
+    "data/metadata/dtd_split1_integrity.json": {
+      "sha256": "73e361028a89ca032b32ee40e6c87a404e92ede2e28cb8801b684b0f047865cf"
+    },
+    "data/metadata/dtd_split1_official_audit.csv": {
+      "sha256": "bfe0e67ac067ab790e61ae528b1009af6a198cb08ba57352ed89e815330402f4"
+    },
+    "docs/data_cleaning_report.md": {
+      "sha256": "1cdba59055c9fb0723d0043bc0ca94db7e731e9d6ac159ed1a227a516f4d1185"
+    },
+    "docs/dataset_plan.md": {
+      "sha256": "66c407107fffffdd1c38d6cffec26888761621977329441bdb730b5a6dcb4738"
+    },
+    "docs/phase06_protocol.md": {
+      "sha256": "94bf3310bb208587ee0dcae8c7edde5e10080ce3d010b9419d540ddc99316d88"
+    },
+    "docs/phase06_results.md": {
+      "sha256": "09e1afc172ed5fdc1833e9a0704bfbbb6846808035891833673a85af57548e45"
+    },
+    "docs/phase07_protocol.md": {
+      "sha256": "65c05f954f759b47b2d6549c667eda4e3c74bf77af29103849d83977d6e583d6"
+    },
+    "docs/phase07_results.md": {
+      "sha256": "ff308da14cbfd1da2b9a9ec56192312b35441961c5b89175a1bd8ea3d9dfcfb7"
+    },
+    "docs/phase08_four_class_protocol.md": {
+      "sha256": "53911f957bfae396b6c8f6a6c55b95c3d3e3f3c5ea9ba9c988f9119bb8dd515a"
+    },
+    "docs/phase08_four_class_results.md": {
+      "sha256": "c28c5b4343606fe422b3c5db007e1811f4219c7ae9a5ab60c62c16ccee8a3737"
+    },
+    "docs/phase09_streamlit.md": {
+      "sha256": "78bbe05e5b591eae813d0123934692e71570e4e4cecef55821b22fdb70d44dca"
+    },
+    "docs/phase09_streamlit_audit.md": {
+      "sha256": "cb81eed45949f495f957ef992920554360c2ca1447221ffcb2797a28693464bd"
+    },
+    "docs/results/06_classification/test_final.json": {
+      "sha256": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc"
+    },
+    "docs/results/06_classification/validation.json": {
+      "sha256": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9"
+    },
+    "docs/results/07_feature_selection/comparison.csv": {
+      "sha256": "efe2719755d017613433f3fe18fb188a8f94d1e4c07ae49cc0457165f207d6a2"
+    },
+    "docs/results/07_feature_selection/feature_analysis.csv": {
+      "sha256": "ad32b69d46dbe8097e2d8c135440f8c5c4d42da31f899f10a1c8fe74786814da"
+    },
+    "docs/results/07_feature_selection/outer_fold_metrics.csv": {
+      "sha256": "be20f98b32882d3d27ab44f9bc190f445d01581972facd7960eb6cf9963a2931"
+    },
+    "docs/results/07_feature_selection/train_cv.json": {
+      "sha256": "fd97b3160292d17dc3e543fa3cbca90f40cbdadff0d8de6c13aea282b8d70333"
+    },
+    "docs/results/07_feature_selection/validation.json": {
+      "sha256": "2f34be9386e86627f6a37c75b44560a7cf4ea8cb4747f4f1abde0f07bfa4cb30"
+    },
+    "docs/results/08_four_class/class_ranking.csv": {
+      "sha256": "22e2556d9fcd9873a68b98440e69faac132e29e61c71d9a0074b343b1b1590cb"
+    },
+    "docs/results/08_four_class/class_selection.json": {
+      "sha256": "ef0aafceb7d43dd1d7fb6aab84fcf35a7eb937ce753b61f5ed741ae4e2815a56"
+    },
+    "docs/results/08_four_class/eight_class_oof_predictions.csv": {
+      "sha256": "9ad288ebefb44c3149a31e9dcd842dd69ed8181174f9caea68e9fb4b4c4b68bf"
+    },
+    "docs/results/08_four_class/model_comparison.csv": {
+      "sha256": "32a4bc09bf77c1bf70b8baa51ec2fb32418982ea55508f7c60a2b10bd8c8ea29"
+    },
+    "docs/results/08_four_class/subset_train.csv": {
+      "sha256": "2fff11e900e612c3f8badb6883de38cae7da6e699af89e3ff07b6201a43c561a"
+    },
+    "docs/results/08_four_class/subset_validation.csv": {
+      "sha256": "595a64c0710c56f04757d79fb8928c42bcc04fa0d9a82986dfbda2fb5b2abc9a"
+    },
+    "docs/results/08_four_class/train_comparison.json": {
+      "sha256": "b8f1e517deaa59763d002a33f31d5489d3f11cb0c9bd053e6af704d13441604e"
+    },
+    "docs/results/08_four_class/validation.json": {
+      "sha256": "767e886e48122c482d45b7649098ec0858cccc152ebe6705c8724cffaa8a79cb"
+    },
+    "docs/results/09_streamlit/verification.json": {
+      "sha256": "ba4856f0eee11662f0c02f667b15c0677e1c66f17f405cc24e5b7d05110a84b3"
+    },
+    "docs/screenshots/07_feature_selection/manifest_figures.json": {
+      "sha256": "f44e79aa1dff5cca038d5c4533f1a0df362c6690994465ce9ed8f008625602b3"
+    },
+    "docs/screenshots/08_four_class/manifest_figures.json": {
+      "sha256": "343dac24bf3ebaa471aac106f056ea42519aa0bebe3516e44138d9e0dc54744b"
+    },
+    "docs/screenshots/09_streamlit/README.md": {
+      "sha256": "a67e432caa7bf83fc47eef965530d62a50367eb3c2eedffec9e0b6851b83aac0"
+    },
+    "docs/screenshots/09_streamlit/manifest_captures.json": {
+      "sha256": "0fe67ec3dac3b08aa92d9a99b570f633aa03134b6b23b1652d426ab5a451b75b"
+    },
+    "docs/screenshots/README.md": {
+      "sha256": "bc8fee19dcea8d5323ca3ee825ec945aa52c68fb0b448802ba124e2dda973af2"
+    },
+    "docs/screenshots/manifest_figures.json": {
+      "sha256": "82dc5e5a2c124a0143586c8adae4bf8f06c9f2d45d66ebb930cc81cbea63d060"
+    },
+    "examples/__init__.py": {
+      "sha256": "c9f5d5cb4b0f330c3fb799d2f3663114b035d1e8b1def54bc07d0a6d5235605d",
+      "fonctions": {}
+    },
+    "examples/glcm_demo.py": {
+      "sha256": "ef65a3954489ffe816d800fbf0ae0e5e9b0192de7060f940a329782516584d8c",
+      "fonctions": {
+        "synthetic_image": 14,
+        "main": 20
+      }
+    },
+    "glcm_texture/__init__.py": {
+      "sha256": "b25bc8cb7c215ea5016b53bf0ec55ce37d7a7d35c061aeb4b0ca738a3217171f",
+      "fonctions": {}
+    },
+    "glcm_texture/classification.py": {
+      "sha256": "75387dd08c601d4ecf653e0e9da061192ac36b0c4e16baad04785e5664f34969",
+      "fonctions": {
+        "require": 29,
+        "audit_feature_csv": 58,
+        "predefined_candidates": 115,
+        "protocol": 125,
+        "make_pipeline": 136,
+        "validate_partition": 148,
+        "fit_on_train": 157,
+        "evaluate_predictions": 162,
+        "_rank": 180,
+        "compare_on_validation": 184,
+        "write_json_exclusive": 212,
+        "evaluate_test_once": 219
+      }
+    },
+    "glcm_texture/feature_selection.py": {
+      "sha256": "f85461c57fd9ce1155920b18827fd181b75d7b3e6d21d81da5eca5b06708735b",
+      "fonctions": {
+        "duplicate_pairs": 27,
+        "verify_geometry": 32,
+        "make_selection_pipeline": 134,
+        "inner_search": 143,
+        "selection_record": 156,
+        "run_train_experiments": 172,
+        "fit_selected_on_train": 214,
+        "validation_check": 221,
+        "fit": 88,
+        "transform": 120,
+        "get_support": 124,
+        "get_feature_names_out": 128,
+        "__init__": 84
+      }
+    },
+    "glcm_texture/features.py": {
+      "sha256": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae",
+      "fonctions": {
+        "_real_array": 17,
+        "_probability_matrix": 28,
+        "_describe": 37,
+        "texture_features": 68,
+        "asm": 73,
+        "contrast": 78,
+        "correlation": 83,
+        "variance": 88,
+        "idm": 93,
+        "entropy": 98,
+        "feature_column_names": 103,
+        "extract_glcm_features": 113,
+        "flatten_glcm_features": 127
+      }
+    },
+    "glcm_texture/four_class.py": {
+      "sha256": "cc63bb9c87b047e5cd1d2034ce961232dee357d7704e8bf74e4a5b4781537069",
+      "fonctions": {
+        "check_partition": 18,
+        "pipeline_for": 27,
+        "evaluate": 38,
+        "oof_predictions": 52,
+        "rank_classes": 80,
+        "subset": 101,
+        "compare_models": 114,
+        "fit_and_validate": 131
+      }
+    },
+    "glcm_texture/glcm.py": {
+      "sha256": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+      "fonctions": {
+        "compute_glcm": 13
+      }
+    },
+    "glcm_texture/preprocessing.py": {
+      "sha256": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+      "fonctions": {
+        "_validate_uint8": 13,
+        "validate_grayscale": 22,
+        "load_image": 29,
+        "to_grayscale": 56,
+        "quantize_grayscale": 71
+      }
+    },
+    "glcm_texture/reporting.py": {
+      "sha256": "e9fd92adc4103c71dc4c593147a1ec9f2f093dff93a3f7491a2138f6ff6a9272",
+      "fonctions": {
+        "_export": 36,
+        "_distribution": 52,
+        "_comparison": 72,
+        "_confusion": 91,
+        "_table": 108,
+        "_metrics_table": 126,
+        "_class_table": 139,
+        "_retro_audit": 148,
+        "_retro_symmetry": 167,
+        "_retro_features": 191,
+        "generate_figures": 203
+      }
+    },
+    "glcm_texture/visualization.py": {
+      "sha256": "aa8d99817fef6c8ed4e79d30434996259bc528bbb012655c819754d48c3cb6f8",
+      "fonctions": {
+        "plot_preprocessing": 13
+      }
+    },
+    "requirements-app.txt": {
+      "sha256": "211cbf4a5b9b0a27c71ea22853df935cabfb5bab7dfbe6596fc5d7082fe0690c"
+    },
+    "requirements-dev.txt": {
+      "sha256": "c01c1708a7386e9856e6b17dfee793ca6678d83dcbd0e6d7e87ff172f5932a06"
+    },
+    "requirements.txt": {
+      "sha256": "35c2ddf132a7331476c58dd97f37e73c55a165fe4918e3f8af35bcb4d67da71a"
+    },
+    "scripts/classify_textures.py": {
+      "sha256": "4c1409ae9990346113b5af43e6aeb3990c815ea108304af297bf5296117ca4e7",
+      "fonctions": {
+        "main": 25
+      }
+    },
+    "scripts/create_leakage_free_splits.py": {
+      "sha256": "d0ab59df02f10a8df55c2b9c3f13b5371531787d2e7491d099855cb2e367ae3c",
+      "fonctions": {
+        "require": 32,
+        "hash_bytes": 37,
+        "hash_file": 41,
+        "read_image": 59,
+        "group_records": 86,
+        "source_snapshot": 104,
+        "audit_source": 112,
+        "seeded_rank": 153,
+        "balanced_targets": 158,
+        "assign_class": 164,
+        "make_manifest": 200,
+        "manifest_bytes": 220,
+        "validate_manifest": 228,
+        "build": 257,
+        "render_document": 322,
+        "main": 366
+      }
+    },
+    "scripts/experiment_feature_selection.py": {
+      "sha256": "535395c12e364a447764c80d3a010414d2a26c9a7dd4e83b6173a53014c6807c",
+      "fonctions": {
+        "code_fingerprint": 32,
+        "load_development_data": 37,
+        "write_csv_exclusive": 110,
+        "protected_state": 120,
+        "run_cv": 129,
+        "run_validation": 161,
+        "main": 186
+      }
+    },
+    "scripts/experiment_four_class.py": {
+      "sha256": "e87c95a154f025ba50ff01dd301a5e13ba8b5cc7c462e374a9241314676863da",
+      "fonctions": {
+        "historical_state": 26,
+        "load_partition": 36,
+        "metadata_rows": 92,
+        "train_stage": 97,
+        "validation_stage": 128,
+        "main": 159
+      }
+    },
+    "scripts/extract_features.py": {
+      "sha256": "c30db0566de1a231e49aa186b6dd25eb3a3f32b67f3212c0d332bd95764ee43d",
+      "fonctions": {
+        "extract_image_features": 31,
+        "_features_from_bgr": 36,
+        "read_manifest": 40,
+        "extract_dataset": 72,
+        "main": 120
+      }
+    },
+    "scripts/generate_figures.py": {
+      "sha256": "9b1ce2322e11dfabb602b2b1d6ec309e758b6c66b21498c89bd0da3d5e726441",
+      "fonctions": {
+        "main": 11
+      }
+    },
+    "scripts/plot_feature_selection.py": {
+      "sha256": "0449d5f459f4e0b0c8fb9cb206a26b88abbb2a651e907aa0ecb1e279902e3cb8",
+      "fonctions": {
+        "generate_figures": 23,
+        "save": 49
+      }
+    },
+    "scripts/plot_four_class.py": {
+      "sha256": "137f68fcc5af49278fd5608cf6b99f45dabf1d765b90b70d74ac61a858f3d362",
+      "fonctions": {
+        "confusion": 18,
+        "generate_figures": 34,
+        "save": 50
+      }
+    },
+    "scripts/prepare_dtd.py": {
+      "sha256": "9d0f922171a92c0fc3c33f8c39ae49c77186244a0cd79c9e924f25f270b7db66",
+      "fonctions": {
+        "require": 38,
+        "sha256": 43,
+        "inspect_archive": 51,
+        "extract": 74,
+        "validate": 92,
+        "main": 244
+      }
+    },
+    "streamlit_app/__init__.py": {
+      "sha256": "167c0eb3a2b854fc813825861852982a0e97e2f3ce77fd7e106db17f87714c49",
+      "fonctions": {}
+    },
+    "streamlit_app/charts.py": {
+      "sha256": "e35649f045d503dc3a6ed4eac3876d555df59ef20c9acb4acf661bb934cd0658",
+      "fonctions": {
+        "image_plot": 9,
+        "histogram": 23,
+        "heatmap": 38,
+        "confusion": 53,
+        "comparison": 68,
+        "distribution": 83,
+        "feature_values": 96
+      }
+    },
+    "streamlit_app/config.py": {
+      "sha256": "7547f5022467dce17819f46d99365df455844a6afdfd139c9fcb14dcce4ed159",
+      "fonctions": {}
+    },
+    "streamlit_app/services/__init__.py": {
+      "sha256": "5cba55aac60bbf303a2788c3aaeefe48fc6f939d196a0995376a52e68c3a30e5",
+      "fonctions": {}
+    },
+    "streamlit_app/services/data_service.py": {
+      "sha256": "ce6a52a57fe1cc14a62807d6f763aaa941491024141b9f2460371fa617711923",
+      "fonctions": {
+        "digest": 14,
+        "file_stamp": 18,
+        "_read_json": 24,
+        "report": 29,
+        "_manifest": 40,
+        "manifest": 53,
+        "class_distribution": 61,
+        "test_hashes": 66,
+        "preview_path": 71
+      }
+    },
+    "streamlit_app/services/image_service.py": {
+      "sha256": "7d7eb21bdf3e7f6adb45d1a7af86c680e4c960ead2f236714692173dc98ee39f",
+      "fonctions": {
+        "decode_upload": 18,
+        "synthetic_png": 45,
+        "analyze": 57,
+        "_read_preview": 75,
+        "preview": 79
+      }
+    },
+    "streamlit_app/services/prediction_service.py": {
+      "sha256": "622847eeab61e5de35a6fbf4d000bdfefc10bcce8c000b53b6f927fe5a97d52b",
+      "fonctions": {
+        "model_status": 21,
+        "_load": 41,
+        "predict": 75
+      }
+    },
+    "streamlit_app/ui.py": {
+      "sha256": "4ef7742857412bf582adc7a4db8df059d7dc380e1eb47e7be51bbd10f8d8b7d9",
+      "fonctions": {
+        "header": 12,
+        "note": 17,
+        "percent": 21,
+        "metrics": 25,
+        "show_plot": 31,
+        "image_analysis": 38,
+        "unavailable": 54
+      }
+    },
+    "streamlit_app/views/__init__.py": {
+      "sha256": "3b66d23c5f11bb9ba733b9f60784ab3cbd6f5fec26a595e373b9d4d5a257273c",
+      "fonctions": {}
+    },
+    "streamlit_app/views/about.py": {
+      "sha256": "d2c51028f622cddf435e966019b5eff078e8241354a7588c924bacecee6910d8",
+      "fonctions": {
+        "render": 6
+      }
+    },
+    "streamlit_app/views/dashboard.py": {
+      "sha256": "cdc924ebcf4e0282860947dc968ebe8e4722c1130444ad401f140e5a21de4a65",
+      "fonctions": {
+        "render": 8
+      }
+    },
+    "streamlit_app/views/dataset.py": {
+      "sha256": "456ea4df1f8797032c243f5aef84e245de45493d31583059302ab1e0ac2035f2",
+      "fonctions": {
+        "render": 8
+      }
+    },
+    "streamlit_app/views/evaluation.py": {
+      "sha256": "fdc942a2725320fab6c2fccb48bf22bd3e5970b399dd21c3f897be9738e2e0bb",
+      "fonctions": {
+        "eight_classes": 8,
+        "selection": 30,
+        "four_classes": 52,
+        "render": 80
+      }
+    },
+    "streamlit_app/views/features.py": {
+      "sha256": "8c4ce2d9c3e1c33fa50fb83d9d993758ea57b41be82454519b135e4c251dab53",
+      "fonctions": {
+        "render": 19
+      }
+    },
+    "streamlit_app/views/glcm.py": {
+      "sha256": "a1014b9b3061f7ac2ee0eb663abed6e454ea58187c18b03b663a59a1e93b8a92",
+      "fonctions": {
+        "render": 8
+      }
+    },
+    "streamlit_app/views/prediction.py": {
+      "sha256": "2a74a81055653c64b94f4cf63f956ff64b0e4fbca3321588af5d442f6c50b5c4",
+      "fonctions": {
+        "render": 12
+      }
+    },
+    "streamlit_app/views/processing.py": {
+      "sha256": "ba79671ddbcc9f58bb6642b6a78dea7dd8abe9ab9ecb5f786d5300422fc22dd5",
+      "fonctions": {
+        "render": 7
+      }
+    },
+    "tests/test_classification.py": {
+      "sha256": "a982c32b7ae04e46cf70cb7e8c2cc99b624edebfe0bde7417a28c338166b2106",
+      "fonctions": {
+        "audited_files": 25,
+        "write_csv": 41,
+        "test_audit_preserves_fixed_counts_and_excludes_all_metadata": 48,
+        "test_audit_rejects_missing_infinite_or_inconsistent_values": 69,
+        "test_audit_rejects_reordered_features": 77,
+        "test_audit_rejects_removed_rows_and_duplicate_images": 85,
+        "test_duplicate_numeric_vectors_are_reported_not_silently_removed": 96,
+        "synthetic_partition": 105,
+        "small_parts": 115,
+        "small_candidates": 120,
+        "test_declared_search_is_fixed_at_twelve_svm_and_six_forests": 125,
+        "test_scaler_is_fit_only_on_train_and_has_exactly_72_features": 135,
+        "test_all_fit_calls_receive_train_only_and_validation_is_not_fit": 146,
+        "test_validation_selection_and_predictions_are_reproducible": 161,
+        "test_role_substitution_and_cross_partition_hash_leakage_are_rejected": 169,
+        "test_metrics_have_analytical_perfect_and_constant_predictor_values": 182,
+        "test_final_test_uses_one_predict_and_never_fit_then_refuses_repeat": 195,
+        "test_failed_final_prediction_still_consumes_attempt": 214,
+        "spy": 150,
+        "fit": 199,
+        "predict": 216
+      }
+    },
+    "tests/test_create_leakage_free_splits.py": {
+      "sha256": "83a66f9b0a7833a800554c244b7fc4a794b9b56b08ef7db8f4d91250e1c03902",
+      "fonctions": {
+        "record": 16,
+        "test_cross_partition_duplicates_form_one_group": 22,
+        "test_same_content_with_conflicting_classes_is_rejected": 28,
+        "test_repeated_source_path_is_rejected": 33,
+        "test_unknown_class_is_rejected": 37,
+        "test_inconsistent_duplicate_dimensions_are_rejected": 41,
+        "test_largest_remainder_targets": 49,
+        "test_allocator_matches_brute_force_minimum_moves": 57,
+        "test_required_reassignments_are_supported": 74,
+        "test_reproducibility_is_independent_of_source_order": 79,
+        "setUp": 93,
+        "test_decode_preserves_original_image_bytes": 104,
+        "test_missing_image_is_rejected": 111,
+        "test_unreadable_image_is_rejected": 116,
+        "test_wrong_dimensions_are_rejected": 121,
+        "test_escaping_path_is_rejected": 125,
+        "test_output_provenance_and_hash_are_validated": 129,
+        "test_creation_refuses_to_overwrite_existing_output": 142
+      }
+    },
+    "tests/test_feature_extraction.py": {
+      "sha256": "be062ea93fbdac93e2529c469e4fbd2f3c965055661266e81b397048b60722a9",
+      "fonctions": {
+        "write_manifest": 17,
+        "dataset": 26,
+        "test_export_preserves_order_metadata_finite_values_and_is_byte_reproducible": 42,
+        "test_existing_csv_is_never_overwritten": 68,
+        "test_invalid_manifest_rows_are_rejected_without_output": 82,
+        "test_duplicate_content_across_partitions_is_rejected": 91,
+        "test_image_failures_leave_no_partial_output": 101,
+        "test_output_outside_ignored_processed_directory_is_rejected": 119,
+        "test_label_and_partition_do_not_affect_feature_computation": 125,
+        "test_empty_manifest_is_rejected": 148,
+        "test_two_real_images_per_partition_are_finite_reproducible_and_unchanged": 156
+      }
+    },
+    "tests/test_feature_selection.py": {
+      "sha256": "b56c971cf23db63d91d0d4fb5860e0531ec5871e101875e2b644892c38b9f7e8",
+      "fonctions": {
+        "train": 22,
+        "test_structural_exact_columns_and_preservation": 34,
+        "test_almost_equal_is_not_exact": 44,
+        "test_connected_components_include_indirect_links": 51,
+        "test_variance_ties_use_lexical_names_and_constants_stay_singletons": 61,
+        "test_pipeline_clone_scaler_and_dimensions": 70,
+        "test_invalid_values_are_rejected": 82,
+        "test_transform_requires_fit_and_correct_names": 89,
+        "test_selectors_do_not_relearn_from_holdout": 99,
+        "test_nested_cv_same_outer_folds_no_leakage_reproducible": 109,
+        "test_experiment_refuses_any_non_train_partition": 134,
+        "test_validation_guard_rejects_test_role": 141,
+        "test_overlapping_cv_is_rejected": 149,
+        "test_loader_never_converts_test_values_and_preserves_csv": 154,
+        "test_mi_is_refitted_inside_each_inner_training_fold": 199,
+        "test_figures_use_frozen_outputs_without_fitting": 220,
+        "guard": 113,
+        "spy": 209,
+        "forbidden": 225,
+        "predict": 143
+      }
+    },
+    "tests/test_features.py": {
+      "sha256": "100224d66238924844258307136388af2e7b36e996347fc47cc7e4fe126e23df",
+      "fonctions": {
+        "test_each_formula_on_uniform_diagonal_and_antidiagonal_matrices": 21,
+        "test_uniform_16_level_matrix_has_analytical_moments_and_eight_bit_entropy": 25,
+        "test_row_variance_is_not_column_variance_for_asymmetric_matrices": 32,
+        "test_constant_nonzero_level_has_zero_correlation_and_entropy": 39,
+        "test_tiny_positive_variance_is_not_mistaken_for_zero": 46,
+        "test_existing_4x4_demo_distribution_matches_hand_computation": 53,
+        "test_invalid_nonfinite_or_unnormalized_probability_matrices_are_rejected": 69,
+        "test_normalization_tolerance_does_not_silently_renormalize": 74,
+        "stack_with_distinct_offsets": 80,
+        "test_tensor_vector_and_column_order_follow_distance_angle_descriptor_contract": 88,
+        "test_stack_shape_validation": 118,
+        "test_stack_value_validation": 124,
+        "test_one_unnormalized_slice_invalidates_whole_stack": 131
+      }
+    },
+    "tests/test_four_class.py": {
+      "sha256": "85368bbb2e9f199d72b60f671e3da1cb5e563b722acfca623fbdff5ba518bf94",
+      "fonctions": {
+        "train": 21,
+        "test_oof_exact_coverage_scaler_and_reproducibility": 29,
+        "test_class_ranking_rule_and_four_original_labels": 43,
+        "test_subset_keeps_order_values_labels_and_hashes": 55,
+        "test_train_operations_refuse_other_roles": 66,
+        "test_test_subset_is_forbidden": 73,
+        "test_four_class_model_folds_identical_and_decision_train_only": 78,
+        "test_validation_one_call_and_no_train_validation_fit": 90,
+        "test_invalid_features_rejected": 118,
+        "test_loader_ignores_forbidden_partition_values": 125,
+        "test_invalid_model_and_class_set": 157,
+        "test_seventy_percent_is_strict_threshold": 165,
+        "test_failed_validation_consumes_marker_and_refuses_repeat": 181,
+        "test_report_figures_do_not_fit_or_predict": 204,
+        "failed": 194,
+        "forbidden": 209,
+        "fit": 174,
+        "predict": 175
+      }
+    },
+    "tests/test_image_processing.py": {
+      "sha256": "c6ce1597adeb17a6a63fcc159c49b2229a0e4265c3e163b61f9af26d72f1d210",
+      "fonctions": {
+        "manual_counts": 29,
+        "test_grayscale_known_bgr_colors_and_explicit_rgb": 38,
+        "test_existing_grayscale_is_copied": 48,
+        "test_all_256_intensities_are_quantized_into_equal_width_bins": 55,
+        "test_quantization_rejects_invalid_inputs": 74,
+        "test_grayscale_rejects_invalid_inputs": 85,
+        "test_load_image_preserves_channels_dimensions_and_file_bytes": 90,
+        "test_loader_ignores_exif_rotation_to_preserve_native_dimensions": 101,
+        "test_missing_and_corrupt_files_are_rejected": 111,
+        "test_analytical_4x4_example": 120,
+        "test_all_glcm_configurations_against_independent_pair_counting": 137,
+        "test_normalization_symmetry_finiteness_and_reproducibility": 153,
+        "test_constant_image_has_one_probability_mass_per_matrix": 165,
+        "test_glcm_rejects_images_without_pairs_for_every_offset": 172,
+        "test_glcm_rejects_unquantized_values_and_invalid_flags": 177,
+        "test_four_panel_plot_renders_and_displays_bgr_as_rgb": 184,
+        "test_visualization_rejects_invalid_selection": 202,
+        "test_demo_prints_intermediate_results_and_refuses_overwrite": 209
+      }
+    },
+    "tests/test_reporting.py": {
+      "sha256": "4f4c17009727bf2a69e78c99ecc17a8e8cf4611cf9eef32da07d7780d1127a37",
+      "fonctions": {
+        "report_sources": 22,
+        "test_all_figures_render_at_300_dpi_without_fitting_or_predicting": 40,
+        "test_confusion_figure_export_is_byte_reproducible": 63,
+        "test_unrelated_validation_and_test_results_are_rejected": 71,
+        "forbidden": 42
+      }
+    },
+    "tests/test_streamlit_services.py": {
+      "sha256": "3321913d52ba6158548c41c0e8c238604302d1711a82d6733c9b85265dc82700",
+      "fonctions": {
+        "png": 17,
+        "test_memory_decode_bgr_rgb_and_existing_pipeline": 23,
+        "test_invalid_uploads_are_explicit": 41,
+        "test_invalid_dimensions_rejected_before_cv_decode": 47,
+        "test_test_hash_rejected_without_decoding": 54,
+        "test_analysis_reproducible_preserves_inputs": 61,
+        "test_metadata_and_historical_reports_only": 70,
+        "test_missing_reports_and_models_are_not_invented": 83,
+        "test_real_historical_inference_on_synthetic_unlabelled_image_only": 93,
+        "test_inference_rejects_wrong_order_and_values": 109,
+        "test_tampered_model_is_rejected_before_unpickling": 118,
+        "test_no_artifact_means_no_prediction": 127,
+        "forbidden": 97
+      }
+    },
+    "tests/test_streamlit_ui.py": {
+      "sha256": "4a47b724c41db34ebcbf1ecb883424a4c214380d02c313332de3c023abdfdbf4",
+      "fonctions": {
+        "test_all_views_render_without_exception": 17,
+        "test_entrypoint_navigation_theme_and_no_automatic_prediction": 24,
+        "test_glcm_controls_keep_normalization_and_offsets": 31,
+        "test_historical_evaluation_switches_without_training": 40,
+        "test_prediction_is_explicit_and_qualitative": 53,
+        "test_chart_functions_preserve_inputs_and_axes": 64,
+        "forbidden": 42
+      }
+    }
+  }
+}
