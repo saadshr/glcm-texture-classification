@@ -1,0 +1,37 @@
+{
+  "base_main": "d8b3124a844157d5ca5edb357654d31a2a8737f5",
+  "tests": {
+    "reussis": 244,
+    "deselectionnes": 1,
+    "duree_secondes": 148.71,
+    "chemins_test_proteges": 320,
+    "tentatives_ouverture_images_test": 0,
+    "avertissement": "AnyIO : PytestRemovedIn10Warning ; alias CallSpec2"
+  },
+  "protection": {
+    "fichiers_preexistants_empreintes_inchangees": 143,
+    "fichiers_bruts_taille_date_inchangees": 5673,
+    "aucune_nouvelle_prediction_ou_metrique_historique": true,
+    "aucun_modele_reel_entraine": true,
+    "images_test_ouvertes": 0
+  },
+  "illustrations": {
+    "rapport": 19,
+    "presentation": 9,
+    "png_historiques_valides_depuis_manifestes": 42,
+    "reproduction_28_sha256_identiques": true,
+    "creation_sur_dossier_existant_refusee": true,
+    "liens_markdown_locaux_valides": true,
+    "revision_visuelle": "Planches de contrôle et vues individuelles, avec correction des schémas nouveaux avant publication"
+  },
+  "verification_mathematique": {
+    "comptages_independants_12_decalages_synthetiques": true,
+    "six_formules_cas_analytiques": true,
+    "identite_contraste_variance_correlation_symetrique_sur_exemple": true
+  },
+  "sources": {
+    "script_audit_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff",
+    "lanceur_tests_sha256": "c727c11e8df57eb4264c627967353b6da23f3562f8103b338027feed97525d11"
+  },
+  "limite": "Audit de code et preuves locales ; validation scientifique finale et conformité ENSAM à confirmer par les étudiants."
+}
