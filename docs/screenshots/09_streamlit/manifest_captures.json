@@ -1,0 +1,132 @@
+{
+  "phase": 9,
+  "date_locale": "2026-12-01",
+  "type": "Captures réelles du navigateur, sans retouche",
+  "source": "app.py et scripts/capture_streamlit.js",
+  "base_commit": "a8c7ed57938d0f03914278685d5796c1865aa736",
+  "demo_image": "Texture synthétique déterministe sans label créée par synthetic_png()",
+  "demo_sha256": "3ff1baa2d22efbb0074d334d04549cb7623d7f2147f724e7dba29473e5c47019",
+  "data_previews": "Trois images Train au maximum par classe affichée ; aucune image Test",
+  "captures": [
+    {
+      "file": "01_dashboard.png",
+      "width": 1920,
+      "height": 1113,
+      "sha256": "52939d1d34ddac674d61998990faa4b1e960a2cf470f6db741811a664150ea4a"
+    },
+    {
+      "file": "02_dataset_overview.png",
+      "width": 1920,
+      "height": 2320,
+      "sha256": "0e02fdc6446c41b5fd67b14fb0d51313a4d848e2ced501983d620962ccaeab20"
+    },
+    {
+      "file": "03_dataset_distribution.png",
+      "width": 1920,
+      "height": 2401,
+      "sha256": "3889596c7331a922f6833c6fcffcf1c5958409563d11c530533afb466b979f6d"
+    },
+    {
+      "file": "04_rgb_original.png",
+      "width": 1920,
+      "height": 1201,
+      "sha256": "97f89493ac0e34bf19814ed9c930c3b89f7c14b1fc17945bc05470c5d5aeea10"
+    },
+    {
+      "file": "05_grayscale_conversion.png",
+      "width": 1920,
+      "height": 1085,
+      "sha256": "bf7d6ccea4fcffe9af1f3b42d4e0fe90b28591b9f0ca3fed8a07c281ff141f38"
+    },
+    {
+      "file": "06_quantification_16_levels.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "765d5671bc2e71d2f11a5407f8a844c9e89eba688f2a03e593fe90bf05ab38ae"
+    },
+    {
+      "file": "07_glcm_0_degrees.png",
+      "width": 1920,
+      "height": 1965,
+      "sha256": "f5ddd817d0b4b74ab953906fb07824f7ed291156561322ea6b337408a2ee7993"
+    },
+    {
+      "file": "08_glcm_45_degrees.png",
+      "width": 1920,
+      "height": 1965,
+      "sha256": "c3657b4a4f963f04cf97db5783a7731fef120a351c294d92288e8338b2c48180"
+    },
+    {
+      "file": "09_glcm_90_degrees.png",
+      "width": 1920,
+      "height": 1965,
+      "sha256": "8e07471d3bbba98b0854bb08c95ad7b0ad2edb76237a3abd40f2cf545a28e47f"
+    },
+    {
+      "file": "10_glcm_135_degrees.png",
+      "width": 1920,
+      "height": 1965,
+      "sha256": "b6461aafcb0e64faf2ffbf0f53cd1b73b5122791a08cd6816a7ba2e82a1f429a"
+    },
+    {
+      "file": "11_glcm_normalized_matrix.png",
+      "width": 1920,
+      "height": 1970,
+      "sha256": "261a2c5b3e36925061b7d1392dc26ad13dc85c47745a2c89c32f3454c21e90c7"
+    },
+    {
+      "file": "12_six_descriptors.png",
+      "width": 1920,
+      "height": 2030,
+      "sha256": "684bce0ab84e7d204a74f79401ad49e7adcc149d9c9b5299d85f822bd74c7fb3"
+    },
+    {
+      "file": "13_feature_vector_72.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "a8792259f8e4b1561fd8e22df0e7aa36428e40b82cc39486fb9ee0b230779d0d"
+    },
+    {
+      "file": "14_svm_prediction.png",
+      "width": 1920,
+      "height": 1338,
+      "sha256": "ebeb92353651bd4f5ba083894536e80a43ca4ace261522728ea909a3d603842e"
+    },
+    {
+      "file": "15_model_comparison.png",
+      "width": 1920,
+      "height": 1345,
+      "sha256": "997624e03f5bf55bcdc0ebc2def0984d9bc7fd8a22f7f5ee1182f428b916ee6e"
+    },
+    {
+      "file": "16_confusion_matrix_8_classes.png",
+      "width": 1920,
+      "height": 1345,
+      "sha256": "48b5c6ae68d8c41e772fa11123b079009044012c71f9c0f5bde00fc948b2889a"
+    },
+    {
+      "file": "17_feature_selection_comparison.png",
+      "width": 1920,
+      "height": 1618,
+      "sha256": "2ded109906d1063166bd9543ff91e9b9b4bb3cd3d881e9648bc2632a53655493"
+    },
+    {
+      "file": "18_four_class_experiment.png",
+      "width": 1920,
+      "height": 1681,
+      "sha256": "941bde68515d6508c10aa18c7ce78a80655c88c154ac1cbb7cd14a292e74ece8"
+    },
+    {
+      "file": "19_confusion_matrix_4_classes.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5e0a5c181a7024f5bce38c69bb05e25316ad2493dffd0f9807d93af65a41d47e"
+    },
+    {
+      "file": "20_about_limitations.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4edd6e560ea8bfc26673b5ba1a13dfa9c19fe6343935d0831527287c18b4d98e"
+    }
+  ]
+}

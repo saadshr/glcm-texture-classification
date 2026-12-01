@@ -1,0 +1,60 @@
+{
+  "phase": 9,
+  "base_commit": "a8c7ed57938d0f03914278685d5796c1865aa736",
+  "tests": {
+    "passed": 244,
+    "deselected": 1,
+    "deselected_case": "tests/test_feature_extraction.py::test_two_real_images_per_partition_are_finite_reproducible_and_unchanged[test]",
+    "new_tests": 29,
+    "historical_test_image_open_attempts": 0,
+    "duration_seconds": 109.72,
+    "warning": "PytestRemovedIn10Warning du plugin externe AnyIO, alias CallSpec2"
+  },
+  "browser": {
+    "pages_visited": 8,
+    "desktop_width": 1920,
+    "tablet_viewport": [
+      1024,
+      1366
+    ],
+    "tablet_routes_checked": [
+      "accueil",
+      "dataset",
+      "traitement",
+      "glcm",
+      "caracteristiques",
+      "classification",
+      "evaluation",
+      "methodologie"
+    ],
+    "tablet_horizontal_document_overflow": false,
+    "streamlit_exceptions": 0,
+    "valid_image_upload": true,
+    "invalid_image_upload_rejected_with_explicit_message": true,
+    "direction_controls_and_normalization": true,
+    "four_direction_comparison": true,
+    "qualitative_inference_svm8": "knitted",
+    "qualitative_inference_svm4": "knitted",
+    "inference_image_ground_truth": null,
+    "inference_is_accuracy_evaluation": false,
+    "real_captures": 20
+  },
+  "protection": {
+    "sha256_checked_files": 70,
+    "protected_historical_payload_changes": [],
+    "authorized_inventory_document_change": [
+      "docs/screenshots/README.md"
+    ],
+    "raw_files_size_and_mtime_checked": 5673,
+    "raw_files_changed": [],
+    "new_historical_test_evaluation": false,
+    "historical_model_retraining": false,
+    "feature_csv_loaded_by_application": false
+  },
+  "limitations": [
+    "Les pickles et le dataset ne sont pas distribués dans Git.",
+    "La forêt ne possède pas d’artefact d’inférence sauvegardé.",
+    "Le blocage Test par SHA-256 ne reconnaît pas une image réencodée.",
+    "Les contrôles ne constituent pas un audit de cybersécurité exhaustif ni une preuve d’invariance sur toutes les tailles d’écran."
+  ]
+}

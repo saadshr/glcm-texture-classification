@@ -1,0 +1,22 @@
+.block-container { max-width: 1550px; padding-top: 2rem; padding-bottom: 3rem; }
+h1, h2, h3 { letter-spacing: -0.035em; }
+.app-brand { color: #fff; font-size: 23px; font-weight: 750; line-height: 1.15; margin: 0 0 12px; }
+.app-brand span { display: block; color: #ADC6E4; font-size: 14px; font-weight: 450; margin-top: 7px; letter-spacing: .02em; }
+.page-intro { color: #52657C; font-size: 17px; max-width: 1000px; line-height: 1.6; margin: 0 0 22px; }
+.project-line { font-size: 12px; color: #57728C; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 14px; }
+.pipeline { display: flex; align-items: stretch; gap: 0; margin: 8px 0 22px; flex-wrap: wrap; }
+.pipeline div { flex: 1; min-width: 130px; padding: 16px 14px; border-bottom: 3px solid #A9BFDC; background: #fff; }
+.pipeline div:first-child { border-left: 3px solid #175CD3; }
+.pipeline strong { display: block; color: #172B43; font-size: 15px; }
+.pipeline small { color: #65798F; }
+.science-note { padding: 16px 20px; background: #EAF0F8; border-left: 3px solid #175CD3; color: #243E5A; line-height: 1.6; margin: 10px 0 22px; }
+.prediction-result { background: #10243A; color: #fff; border-radius: 8px; padding: 24px; margin: 16px 0; }
+.prediction-result small { color: #ADC6E4; font-size: 15px; }
+.prediction-result strong { display: block; font-size: 34px; font-weight: 700; }
+[data-testid="stMetric"] { background: white; padding: 18px 20px; border-bottom: 3px solid #D7E5FA; border-radius: 6px; }
+[data-testid="stMetricLabel"] { color: #52657C; }
+.st-key-image_upload [data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
+.st-key-image_upload [data-testid="stFileUploaderDropzone"] button:not([aria-label]) { font-size: 0; }
+.st-key-image_upload [data-testid="stFileUploaderDropzone"] button:not([aria-label]) p { display: none; }
+.st-key-image_upload [data-testid="stFileUploaderDropzone"] button:not([aria-label])::after { content: "Choisir un fichier"; font-size: 14px; white-space: nowrap; }
+@media(max-width: 1000px) { .block-container { padding: 1.4rem; } .pipeline div { flex: 1 0 30%; } h1 { font-size: 30px; } }
