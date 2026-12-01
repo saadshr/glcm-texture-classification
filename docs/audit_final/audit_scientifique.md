@@ -2,7 +2,7 @@
 
 ## Conclusion et périmètre
 
-Le projet réalise une **classification de textures d'images numériques par matrices de cooccurrence**, conformément au sujet « Classification d'images numériques en utilisant les matrices de cooccurrence ». Il ne classe pas des sols et ne démontre pas l'identification de matériaux physiques. Les huit labels DTD décrivent des attributs perceptifs. La représentation et les protocoles sont explicites et les résultats négatifs sont conservés. Les performances restent modérées ; aucune nouvelle expérience n'est nécessaire pour les présenter honnêtement.
+Le projet réalise une **classification de textures d'images numériques par matrices de cooccurrence**, conformément au sujet « Classification d'images numériques en utilisant les matrices de cooccurrence ». Les labels ne démontrent pas l'identification de matériaux physiques. Les huit labels DTD décrivent des attributs perceptifs. La représentation et les protocoles sont explicites et les résultats négatifs sont conservés. Les performances restent modérées ; aucune nouvelle expérience n'est nécessaire pour les présenter honnêtement.
 
 L'audit repose sur le code de `main` au merge `d8b3124a844157d5ca5edb357654d31a2a8737f5`, les manifestes et les JSON existants. Les [preuves automatisées](preuves_audit.json) lient les sources à leurs empreintes. Les [résultats comparés en CSV](comparaison_resultats_historiques.csv) sont des **transcriptions des indicateurs publiés**, pas des métriques recalculées. Une vérification finale par les étudiants reste requise avant tout dépôt universitaire.
 

@@ -4,7 +4,7 @@
 
 Le projet constitue une base traçable pour préparer le futur rapport d'ingénieur sur la **classification d'images numériques en utilisant les matrices de cooccurrence**. Les paramètres, partitions, conventions et résultats sont vérifiables. Les données expérimentales et les résultats historiques restent intacts. Ce dossier est un **audit préparatoire**, pas le rapport universitaire, un PowerPoint ou une nouvelle expérience ML.
 
-La rédaction pourra s'appuyer sur les preuves existantes, sous réserve de validation des étudiants et de la prise en compte des réserves ci-dessous. Aucun résultat ne permet d'annoncer une classification générale des matériaux ou des sols, une accuracy supérieure à 70 % ou une supériorité statistique démontrée de la réduction des caractéristiques.
+La rédaction pourra s'appuyer sur les preuves existantes, sous réserve de validation des étudiants et de la prise en compte des réserves ci-dessous. Aucun résultat ne permet d'annoncer une identification générale des matériaux, une accuracy supérieure à 70 % ou une supériorité statistique démontrée de la réduction des caractéristiques.
 
 ## Audit Git
 

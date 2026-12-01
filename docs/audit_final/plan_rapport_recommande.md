@@ -8,7 +8,7 @@ Page de garde, noms des étudiants, filière, encadrant, année, date et éventu
 
 ## 1. Introduction et contexte
 
-Présenter le sujet exact : « Classification d'images numériques en utilisant les matrices de cooccurrence ». Situer les textures d'images et la motivation universitaire. Ne pas présenter DTD comme un dataset de sols ou d'identification physique de matériaux. Figure candidate : [architecture générale](rapport/01_architecture_generale.png).
+Présenter le sujet exact : « Classification d'images numériques en utilisant les matrices de cooccurrence ». Situer les textures d'images et la motivation universitaire. Présenter DTD comme un jeu de textures naturelles annotées par attributs perceptifs. Figure candidate : [architecture générale](rapport/01_architecture_generale.png).
 
 ## 2. Problématique, objectifs et périmètre
 

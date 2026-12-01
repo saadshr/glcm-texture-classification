@@ -2,7 +2,7 @@
 
 Ce plan n'est **pas un PowerPoint**. Il organise neuf illustrations pour une cible de 10–15 minutes donnée par la demande. Le nombre de diapositives et les attentes ENSAM restent à confirmer. Les temps proposés sont des repères, pas une obligation institutionnelle.
 
-1. **Titre et question étudiée — environ 45 secondes.** Sujet exact, auteurs et contexte à fournir. Annoncer une classification de textures, pas de sols. Aucune figure décorative nécessaire.
+1. **Titre et question étudiée — environ 45 secondes.** Sujet exact, auteurs et contexte à fournir. Annoncer une classification de textures d'images. Aucune figure décorative nécessaire.
 2. **Chaîne de traitement — environ une minute.** [01_chaine_traitement.png](presentation/01_chaine_traitement.png). Expliquer les six étapes et le rôle des GLCM.
 3. **Données et fiabilité — environ une minute.** [02_donnees_et_partitions.png](presentation/02_donnees_et_partitions.png). Expliquer 960 chemins initiaux, 944 contenus uniques et 315/315/314 ; les SHA-256 ne prouvent pas l'absence de quasi-doublons.
 4. **Prétraitement — environ une minute.** [03_comparaison_pretraitement.png](presentation/03_comparaison_pretraitement.png). Expliquer RGB/BGR, gris et division entière ; l'exemple est synthétique, pas un résultat DTD.

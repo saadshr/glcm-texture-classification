@@ -34,7 +34,7 @@ Les documents de phase 07 annoncent 199 réussites, ceux de phase 08 215, puis p
 
 ### D05 — Vocabulaire du sujet et du dataset
 
-Le sujet concerne des textures d'images. Les exemples d'application à des matériaux sont une motivation possible ; DTD encode des attributs perceptifs, pas une identification chimique/physique de matériaux, et encore moins une classification de sols. Employer le sujet exact fourni et les huit labels d'origine. Les identifiants de code restent en anglais.
+Le sujet concerne des textures d'images. Les exemples d'application à des matériaux sont une motivation possible ; DTD encode des attributs perceptifs de texture ; il ne fournit pas une identification chimique ou physique de matériaux. Employer le sujet exact fourni et les huit labels d'origine. Les identifiants de code restent en anglais.
 
 ### D06 — « 60 caractéristiques » et interface du modèle
 

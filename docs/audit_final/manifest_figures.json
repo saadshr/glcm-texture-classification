@@ -1,0 +1,694 @@
+{
+  "base_main": "d8b3124a844157d5ca5edb357654d31a2a8737f5",
+  "auteur_verification": "Audit automatisé Codex ; validation finale des étudiants requise",
+  "figures": [
+    {
+      "fichier": "rapport/01_architecture_generale.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "90a750b2e3d023703794bc837e33a3cfa8dcdb16d761a7e1905093c4d3df4fae",
+      "description": "Architecture et flux réellement implémentés",
+      "objectif_scientifique": "Architecture et flux réellement implémentés",
+      "emplacement_recommande": "Architecture",
+      "limite_interpretation": "Schéma explicatif nouveau, pas une capture.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae",
+        "app.py": "9439bba18c0790e5c44a8bb4d761d866a48faeaed4e572977437ddf28484fb9d",
+        "glcm_texture/classification.py": "75387dd08c601d4ecf653e0e9da061192ac36b0c4e16baad04785e5664f34969",
+        "data/metadata/dtd_split1_clean_manifest.csv": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu architecture",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/02_distribution_dataset.png",
+      "collection": "rapport",
+      "largeur": 3600,
+      "hauteur": 1740,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "da5873a1eb75b576ef92a1ab0fac7d2aa3bf0ae6b6233e27fce1105d21a08cd1",
+      "description": "Effectifs des huit classes par partition",
+      "objectif_scientifique": "Effectifs des huit classes par partition",
+      "emplacement_recommande": "Dataset",
+      "limite_interpretation": "Métadonnées historiques ; aucune image Test ouverte.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/06_classification/distribution_des_classes.png": "da5873a1eb75b576ef92a1ab0fac7d2aa3bf0ae6b6233e27fce1105d21a08cd1",
+        "docs/screenshots/manifest_figures.json": "82dc5e5a2c124a0143586c8adae4bf8f06c9f2d45d66ebb930cc81cbea63d060",
+        "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/03_image_originale_rgb.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "047a4394c57901eae31a3b94aefbe65fe393b678d31563f1c493c311a61f24f7",
+      "description": "Texture géométrique RGB synthétique",
+      "objectif_scientifique": "Texture géométrique RGB synthétique",
+      "emplacement_recommande": "Prétraitement",
+      "limite_interpretation": "Exemple sans label, distinct de la texture sinusoïdale de Streamlit.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu rgb",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/04_conversion_niveaux_gris.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "743a247f34b7df83aad0100ea61bbbc39edc26d6f270f82fa91a35751de9b04b",
+      "description": "Conversion RGB explicite par la fonction existante",
+      "objectif_scientifique": "Conversion RGB explicite par la fonction existante",
+      "emplacement_recommande": "Prétraitement",
+      "limite_interpretation": "Perte chromatique établie, effet sur accuracy non mesuré.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu gris",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/05_quantification_16_niveaux.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "d4075cd097a29ad23a06274125f99e487d69d3cff360f63754fcc759d191fba3",
+      "description": "Division entière des intensités par 16",
+      "objectif_scientifique": "Division entière des intensités par 16",
+      "emplacement_recommande": "Prétraitement",
+      "limite_interpretation": "Échelle 0–15 fixe ; aucun étirement ni filtre de netteté.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu quantification",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/06_comptage_paires_pixels.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "9a0884b61d52fa0ad2ee4508f6cf99ec48372caf650fd1d3288eab9748e16d57",
+      "description": "Image 4×4 et douze couples horizontaux orientés",
+      "objectif_scientifique": "Image 4×4 et douze couples horizontaux orientés",
+      "emplacement_recommande": "Construction GLCM",
+      "limite_interpretation": "Exemple synthétique ; pas encore symétrisé.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu comptage",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/07_glcm_orientee.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "4ec046dd8ce6847db387dbfe24d3a101e2e7b4841e6807eb656ac30550a8c762",
+      "description": "Comptages de la GLCM orientée",
+      "objectif_scientifique": "Comptages de la GLCM orientée",
+      "emplacement_recommande": "Construction GLCM",
+      "limite_interpretation": "16×16 complète ; seuls les niveaux 0–3 sont occupés.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu orientee",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/08_glcm_symetrique.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "e7edb1844f0cc0bbc577a0eb5dc2c7193fb7f532f99e1ec70ca41b4e4572eb52",
+      "description": "C + Cᵀ, diagonale comprise",
+      "objectif_scientifique": "C + Cᵀ, diagonale comprise",
+      "emplacement_recommande": "Construction GLCM",
+      "limite_interpretation": "La somme double : 12 devient 24.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu symetrique",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/09_glcm_normalisee.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "012ed62a916df0ddd625d384220f102b85ad64e33e711af55881ef6e9f854439",
+      "description": "Matrice symétrique divisée par sa somme",
+      "objectif_scientifique": "Matrice symétrique divisée par sa somme",
+      "emplacement_recommande": "Construction GLCM",
+      "limite_interpretation": "Somme unitaire par configuration, pas normalisation globale du tenseur.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu normalisee",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/10_comparaison_directions.png",
+      "collection": "rapport",
+      "largeur": 3000,
+      "hauteur": 2550,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "16add9257ed75d9356b4c2827805c31aa13897517a9b297ff16e1e3829b810e7",
+      "description": "Quatre orientations du même exemple",
+      "objectif_scientifique": "Quatre orientations du même exemple",
+      "emplacement_recommande": "Construction GLCM",
+      "limite_interpretation": "Zoom 0–3 explicitement indiqué ; même échelle de couleur.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu directions",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/11_six_descripteurs.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "659c146ed60f41122bc36bc1aa3373518196573d09b7ade9e3b15d90b6711744",
+      "description": "Formules, conventions et valeurs synthétiques",
+      "objectif_scientifique": "Formules, conventions et valeurs synthétiques",
+      "emplacement_recommande": "Caractéristiques",
+      "limite_interpretation": "ASM n'est pas Energy ; entropie en bits.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu descripteurs",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/12_vecteur_72_caracteristiques.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "3fbe993f87bb1533816e7933940d8069ce822077f81451043da2c2d73dc9c010",
+      "description": "Douze configurations × six valeurs, ordre stable",
+      "objectif_scientifique": "Douze configurations × six valeurs, ordre stable",
+      "emplacement_recommande": "Caractéristiques",
+      "limite_interpretation": "Valeurs pédagogiques, pas les caractéristiques d'images Test.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu vecteur",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/13_architecture_classification.png",
+      "collection": "rapport",
+      "largeur": 3300,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "54de5073d02d9e4b5503584aa1c0056921624750c0f5fab1ef67cbb808bffab5",
+      "description": "Train, candidats, Validation et Test historique",
+      "objectif_scientifique": "Train, candidats, Validation et Test historique",
+      "emplacement_recommande": "Méthodologie ML",
+      "limite_interpretation": "Pas de CV en phase 06 ; pas de nouvel entraînement.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9",
+        "docs/results/06_classification/test_final.json": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc",
+        "glcm_texture/classification.py": "75387dd08c601d4ecf653e0e9da061192ac36b0c4e16baad04785e5664f34969"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage rapport ; rendu classification",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/14_comparaison_modeles.png",
+      "collection": "rapport",
+      "largeur": 3450,
+      "hauteur": 1800,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "8aa5c7919908b8adc0028018d81ad6b3aa8bee2a54ec88c3a7bbebcc224392ba",
+      "description": "Comparaison historique SVM et forêt sur Validation",
+      "objectif_scientifique": "Comparaison historique SVM et forêt sur Validation",
+      "emplacement_recommande": "Résultats huit classes",
+      "limite_interpretation": "Validation sert à sélectionner parmi 18 configurations.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/06_classification/comparaison_modeles_validation.png": "8aa5c7919908b8adc0028018d81ad6b3aa8bee2a54ec88c3a7bbebcc224392ba",
+        "docs/screenshots/manifest_figures.json": "82dc5e5a2c124a0143586c8adae4bf8f06c9f2d45d66ebb930cc81cbea63d060",
+        "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/15_matrice_confusion_8_classes.png",
+      "collection": "rapport",
+      "largeur": 3000,
+      "hauteur": 2400,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "4540c2d76683c616e5bc7af4f03e7ea2a18aed9c1fc62f2861436787f50e437b",
+      "description": "Confusion historique du SVM sur 314 Test",
+      "objectif_scientifique": "Confusion historique du SVM sur 314 Test",
+      "emplacement_recommande": "Résultats huit classes",
+      "limite_interpretation": "Copie binaire vérifiée ; aucune nouvelle prédiction ni métrique.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/06_classification/matrice_confusion_test_final.png": "4540c2d76683c616e5bc7af4f03e7ea2a18aed9c1fc62f2861436787f50e437b",
+        "docs/screenshots/manifest_figures.json": "82dc5e5a2c124a0143586c8adae4bf8f06c9f2d45d66ebb930cc81cbea63d060",
+        "docs/results/06_classification/test_final.json": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/16_comparaison_selection_caracteristiques.png",
+      "collection": "rapport",
+      "largeur": 3900,
+      "hauteur": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "c49573f56905e90aee644821aef10feb5034c40a4260549b5df139994e05d15a",
+      "description": "Quatre stratégies sur les mêmes plis Train",
+      "objectif_scientifique": "Quatre stratégies sur les mêmes plis Train",
+      "emplacement_recommande": "Sélection de caractéristiques",
+      "limite_interpretation": "Écarts-types de plis dépendants, pas intervalles de confiance.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/07_feature_selection/comparaison_quatre_experiences.png": "c49573f56905e90aee644821aef10feb5034c40a4260549b5df139994e05d15a",
+        "docs/screenshots/07_feature_selection/manifest_figures.json": "f44e79aa1dff5cca038d5c4533f1a0df362c6690994465ce9ed8f008625602b3",
+        "docs/results/07_feature_selection/train_cv.json": "fd97b3160292d17dc3e543fa3cbca90f40cbdadff0d8de6c13aea282b8d70333"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/17_experience_quatre_classes.png",
+      "collection": "rapport",
+      "largeur": 3600,
+      "hauteur": 1650,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "b4740cbca722d71d31476c0f11fcc2ab18a98062ba07313307bba36bd2b1fe9f",
+      "description": "SVM et forêt sur 160 Train retenus",
+      "objectif_scientifique": "SVM et forêt sur 160 Train retenus",
+      "emplacement_recommande": "Expérience complémentaire",
+      "limite_interpretation": "CV conditionnelle à une sélection préalable des classes sur Train.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/08_four_class/comparaison_modeles_train.png": "b4740cbca722d71d31476c0f11fcc2ab18a98062ba07313307bba36bd2b1fe9f",
+        "docs/screenshots/08_four_class/manifest_figures.json": "343dac24bf3ebaa471aac106f056ea42519aa0bebe3516e44138d9e0dc54744b",
+        "docs/results/08_four_class/train_comparison.json": "b8f1e517deaa59763d002a33f31d5489d3f11cb0c9bd053e6af704d13441604e"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/18_matrice_confusion_quatre_classes.png",
+      "collection": "rapport",
+      "largeur": 2400,
+      "hauteur": 1950,
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "d17ce73b46dba1316bec788a0b399fd713989b28bc7063b16df216b5d7fdc2c7",
+      "description": "Confusion Validation quatre classes",
+      "objectif_scientifique": "Confusion Validation quatre classes",
+      "emplacement_recommande": "Expérience complémentaire",
+      "limite_interpretation": "Contrôle de développement réutilisé ; 100/160, seuil non atteint.",
+      "nature": "figure historique sélectionnée",
+      "sources": {
+        "docs/screenshots/08_four_class/matrice_confusion_validation.png": "d17ce73b46dba1316bec788a0b399fd713989b28bc7063b16df216b5d7fdc2c7",
+        "docs/screenshots/08_four_class/manifest_figures.json": "343dac24bf3ebaa471aac106f056ea42519aa0bebe3516e44138d9e0dc54744b",
+        "docs/results/08_four_class/validation.json": "767e886e48122c482d45b7649098ec0858cccc152ebe6705c8724cffaa8a79cb"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "rapport/19_interface_streamlit.png",
+      "collection": "rapport",
+      "largeur": 1920,
+      "hauteur": 1113,
+      "dpi": null,
+      "sha256": "52939d1d34ddac674d61998990faa4b1e960a2cf470f6db741811a664150ea4a",
+      "description": "Vraie capture de l'accueil Streamlit, phase 09",
+      "objectif_scientifique": "Vraie capture de l'accueil Streamlit, phase 09",
+      "emplacement_recommande": "Implémentation Streamlit",
+      "limite_interpretation": "Capture existante sélectionnée, pas nouvelle capture ; résolution native conservée.",
+      "nature": "capture réelle historique sélectionnée",
+      "sources": {
+        "docs/screenshots/09_streamlit/01_dashboard.png": "52939d1d34ddac674d61998990faa4b1e960a2cf470f6db741811a664150ea4a",
+        "docs/screenshots/09_streamlit/manifest_captures.json": "0fe67ec3dac3b08aa92d9a99b570f633aa03134b6b23b1652d426ab5a451b75b",
+        "docs/results/09_streamlit/verification.json": "ba4856f0eee11662f0c02f667b15c0677e1c66f17f405cc24e5b7d05110a84b3"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/01_chaine_traitement.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "9a10781b467e0e8aa0c7bc9cf3ff44211f43c71e7c08c035b30a479e998588d2",
+      "description": "Six étapes du pipeline",
+      "objectif_scientifique": "Six étapes du pipeline",
+      "emplacement_recommande": "Diapositive 2",
+      "limite_interpretation": "Schéma explicatif, sans nouveau résultat.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae",
+        "app.py": "9439bba18c0790e5c44a8bb4d761d866a48faeaed4e572977437ddf28484fb9d",
+        "glcm_texture/classification.py": "75387dd08c601d4ecf653e0e9da061192ac36b0c4e16baad04785e5664f34969",
+        "data/metadata/dtd_split1_clean_manifest.csv": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu chaine",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/02_donnees_et_partitions.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "259f90b02f1f30650c7e019900fb9ce8101d14b7bdecd99877f8f1842a55c22c",
+      "description": "944 contenus et trois partitions",
+      "objectif_scientifique": "944 contenus et trois partitions",
+      "emplacement_recommande": "Diapositive 3",
+      "limite_interpretation": "SHA-256 ne prouve pas l'absence de quasi-doublons.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "data/metadata/dtd_split1_clean_manifest.csv": "06255becaaca7e0407cd5b2ecc4aa6d2ec1f4b2a3fd0a7fa670fef1701de89a5"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu partitions",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/03_comparaison_pretraitement.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "e4c0d2583d615b260016b37715768fad2598f8adfeb4f12edf12316a51b94fe1",
+      "description": "RGB, gris et quantification côte à côte",
+      "objectif_scientifique": "RGB, gris et quantification côte à côte",
+      "emplacement_recommande": "Diapositive 4",
+      "limite_interpretation": "Image synthétique, aucune photo Test.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu pretraitement",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/04_comprendre_cooccurrence.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "d95d8547bee767d91b0e5f9b60139821de0b39bd0214a3f99952731483d94e27",
+      "description": "Quatre étapes de construction de la GLCM",
+      "objectif_scientifique": "Quatre étapes de construction de la GLCM",
+      "emplacement_recommande": "Diapositive 5",
+      "limite_interpretation": "Zoom du support 0–3 dans les matrices calculées 16×16.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu cooccurrence",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/05_descripteurs_et_vecteur.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "031597badf95216cb090de1ccd0344fc8f060ad47ef6f2c32aadda15d8a259f0",
+      "description": "Six descripteurs et signature de 72 valeurs",
+      "objectif_scientifique": "Six descripteurs et signature de 72 valeurs",
+      "emplacement_recommande": "Diapositive 6",
+      "limite_interpretation": "Noms et dimensions du pipeline conservés.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "glcm_texture/preprocessing.py": "02f077fca981be9c086849cbe035be4cf82a46c93ff917ea6997f5f21d299675",
+        "glcm_texture/glcm.py": "2c163a02d7def05b27469c969875cb55e838ff120e819f97d9047afa06fbe3f5",
+        "glcm_texture/features.py": "a3418d2e4bcadd583a732f3ab1999656b1bdf1b8894c61a24fb869a69988acae"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu signature",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/06_resultats_huit_classes.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "93e9d282a95662bbc102df6d76943ac898c859ec689cfe06858ae0f266b473ab",
+      "description": "Comparaison Validation et rappel distinct du Test SVM",
+      "objectif_scientifique": "Comparaison Validation et rappel distinct du Test SVM",
+      "emplacement_recommande": "Diapositive 7",
+      "limite_interpretation": "Aucun Test forêt ; les deux partitions ne sont pas mélangées.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9",
+        "docs/results/06_classification/test_final.json": "0680e5a48fb04fc2ca7af7e18ee8271d38edcdb0f73c30b272879fb612e313bc",
+        "glcm_texture/classification.py": "75387dd08c601d4ecf653e0e9da061192ac36b0c4e16baad04785e5664f34969"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu resultats8",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/07_selection_caracteristiques.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "fc1bf6c01bcacf110ddd09edb108262f1bc58fa641221912fc61c5e7097365c5",
+      "description": "F1 Train CV et absence de confirmation Validation",
+      "objectif_scientifique": "F1 Train CV et absence de confirmation Validation",
+      "emplacement_recommande": "Diapositive 8",
+      "limite_interpretation": "Écarts-types de plis dépendants, pas IC.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "docs/results/07_feature_selection/train_cv.json": "fd97b3160292d17dc3e543fa3cbca90f40cbdadff0d8de6c13aea282b8d70333",
+        "docs/results/07_feature_selection/validation.json": "2f34be9386e86627f6a37c75b44560a7cf4ea8cb4747f4f1abde0f07bfa4cb30",
+        "docs/results/06_classification/validation.json": "f02290b0e6f8805f57315dd3c5bfd8cea76dfb93bd1096ea0c9c0e639fec40d9"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu selection",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/08_experience_quatre_classes.png",
+      "collection": "presentation",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "dpi": [
+        159.9946,
+        159.9946
+      ],
+      "sha256": "aff0004b29dd6a5c4864ad95be8e7a9810e4e93606b0532c2a6f8e45dcf446d9",
+      "description": "Comparaison Train et contrôle secondaire quatre classes",
+      "objectif_scientifique": "Comparaison Train et contrôle secondaire quatre classes",
+      "emplacement_recommande": "Diapositive 9",
+      "limite_interpretation": "Le résultat ne prouve pas un gain sur la tâche à huit classes.",
+      "nature": "illustration explicative nouvelle",
+      "sources": {
+        "docs/results/08_four_class/train_comparison.json": "b8f1e517deaa59763d002a33f31d5489d3f11cb0c9bd053e6af704d13441604e",
+        "docs/results/08_four_class/validation.json": "767e886e48122c482d45b7649098ec0858cccc152ebe6705c8724cffaa8a79cb"
+      },
+      "methode_generation": "python -m scripts.audit_final --stage presentation ; rendu quatre",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    },
+    {
+      "fichier": "presentation/09_application_streamlit.png",
+      "collection": "presentation",
+      "largeur": 1920,
+      "hauteur": 1113,
+      "dpi": null,
+      "sha256": "52939d1d34ddac674d61998990faa4b1e960a2cf470f6db741811a664150ea4a",
+      "description": "Vraie interface de démonstration",
+      "objectif_scientifique": "Vraie interface de démonstration",
+      "emplacement_recommande": "Diapositive 10",
+      "limite_interpretation": "Réemploi explicite de la capture historique, pas de capture fabriquée.",
+      "nature": "capture réelle historique sélectionnée",
+      "sources": {
+        "docs/screenshots/09_streamlit/01_dashboard.png": "52939d1d34ddac674d61998990faa4b1e960a2cf470f6db741811a664150ea4a",
+        "docs/screenshots/09_streamlit/manifest_captures.json": "0fe67ec3dac3b08aa92d9a99b570f633aa03134b6b23b1652d426ab5a451b75b",
+        "docs/results/09_streamlit/verification.json": "ba4856f0eee11662f0c02f667b15c0677e1c66f17f405cc24e5b7d05110a84b3"
+      },
+      "methode_generation": "copie binaire sans retouche",
+      "script_sha256": "aaa5053dbe8b9e052b8c66aa87e566a47b93cbbae399f6753d918f5d6fa7b6ff"
+    }
+  ],
+  "figures_historiques_verifiees": [
+    "docs/screenshots/03_preparation_dataset/audit_doublons_reconstitue.png",
+    "docs/screenshots/04_pretraitement_glcm/pretraitement_synthetique_regenere.png",
+    "docs/screenshots/04_pretraitement_glcm/comparaison_symetrie_glcm.png",
+    "docs/screenshots/05_caracteristiques/descripteurs_exemples_synthetiques.png",
+    "docs/screenshots/06_classification/distribution_des_classes.png",
+    "docs/screenshots/06_classification/comparaison_modeles_validation.png",
+    "docs/screenshots/06_classification/matrice_confusion_validation_svm.png",
+    "docs/screenshots/06_classification/matrice_confusion_validation_foret_aleatoire.png",
+    "docs/screenshots/06_classification/matrice_confusion_test_final.png",
+    "docs/screenshots/06_classification/tableau_des_metriques.png",
+    "docs/screenshots/06_classification/rapport_par_classe_test_final.png",
+    "docs/screenshots/07_feature_selection/comparaison_quatre_experiences.png",
+    "docs/screenshots/07_feature_selection/correlations_train.png",
+    "docs/screenshots/07_feature_selection/classement_information_mutuelle.png",
+    "docs/screenshots/07_feature_selection/frequences_selection.png",
+    "docs/screenshots/07_feature_selection/dimension_et_f1_macro.png",
+    "docs/screenshots/08_four_class/classement_huit_classes_train.png",
+    "docs/screenshots/08_four_class/repartition_quatre_classes.png",
+    "docs/screenshots/08_four_class/comparaison_modeles_train.png",
+    "docs/screenshots/08_four_class/matrice_confusion_validation.png",
+    "docs/screenshots/08_four_class/matrice_confusion_train_oof.png",
+    "docs/screenshots/08_four_class/comparaison_contextuelle_quatre_huit_classes.png",
+    "docs/screenshots/09_streamlit/01_dashboard.png",
+    "docs/screenshots/09_streamlit/02_dataset_overview.png",
+    "docs/screenshots/09_streamlit/03_dataset_distribution.png",
+    "docs/screenshots/09_streamlit/04_rgb_original.png",
+    "docs/screenshots/09_streamlit/05_grayscale_conversion.png",
+    "docs/screenshots/09_streamlit/06_quantification_16_levels.png",
+    "docs/screenshots/09_streamlit/07_glcm_0_degrees.png",
+    "docs/screenshots/09_streamlit/08_glcm_45_degrees.png",
+    "docs/screenshots/09_streamlit/09_glcm_90_degrees.png",
+    "docs/screenshots/09_streamlit/10_glcm_135_degrees.png",
+    "docs/screenshots/09_streamlit/11_glcm_normalized_matrix.png",
+    "docs/screenshots/09_streamlit/12_six_descriptors.png",
+    "docs/screenshots/09_streamlit/13_feature_vector_72.png",
+    "docs/screenshots/09_streamlit/14_svm_prediction.png",
+    "docs/screenshots/09_streamlit/15_model_comparison.png",
+    "docs/screenshots/09_streamlit/16_confusion_matrix_8_classes.png",
+    "docs/screenshots/09_streamlit/17_feature_selection_comparison.png",
+    "docs/screenshots/09_streamlit/18_four_class_experiment.png",
+    "docs/screenshots/09_streamlit/19_confusion_matrix_4_classes.png",
+    "docs/screenshots/09_streamlit/20_about_limitations.png"
+  ],
+  "nouvelle_evaluation_ml": false,
+  "sources_historiques": "Rapports existants ; aucun calcul de prédiction ni métrique historique.",
+  "reproduction": "python -m scripts.audit_final --stage preuves|rapport|presentation|manifeste --output DOSSIER_NEUF"
+}
