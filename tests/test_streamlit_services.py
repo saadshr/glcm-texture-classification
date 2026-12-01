@@ -113,3 +113,17 @@ def test_inference_rejects_wrong_order_and_values():
         ps.predict(np.ones(60), "svm8")
     with pytest.raises(ValueError, match="finies"):
         ps.predict(np.full(72, np.nan), "svm8")
+
+
+def test_tampered_model_is_rejected_before_unpickling(tmp_path, monkeypatch):
+    path = tmp_path / "data/models/06_classification/selected_pipeline.pkl"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"not a trusted historical pickle")
+    monkeypatch.setattr(ps.pickle, "load", lambda *a: pytest.fail("Untrusted pickle must never be loaded"))
+    with pytest.raises(ValueError, match="changé"):
+        ps._load("svm8", str(tmp_path), "0"*64, ds.file_stamp(path))
+
+
+def test_no_artifact_means_no_prediction(tmp_path):
+    with pytest.raises(ValueError, match="absent"):
+        ps.predict(np.zeros(72), "svm8", root=tmp_path)
