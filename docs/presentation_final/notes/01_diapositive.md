@@ -1,0 +1,1 @@
+Nous sommes Saad Sahraoui et Hassna Aitiaz, en filière INDIA à l’ENSAM Rabat. Sous l’encadrement du professeur Hammouch, nous avons réalisé un pipeline de classification de textures par matrices de cooccurrence. L’objectif de cette soutenance est surtout d’expliquer comment les relations entre pixels deviennent des caractéristiques numériques.

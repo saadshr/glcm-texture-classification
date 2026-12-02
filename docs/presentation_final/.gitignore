@@ -1,0 +1,12 @@
+# Intermédiaires régénérables ; conserver la livraison, les sources et les aperçus.
+exports/
+backup/
+svg_final/
+live_preview/
+analysis/
+__pycache__/
+validation/*.txt
+validation/*.log
+validation/*_native_charts_tables.report.json
+validation/svg_quality_early_report.json
+validation/text_calibration.json
