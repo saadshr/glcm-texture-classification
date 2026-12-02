@@ -1,0 +1,195 @@
+{
+  "engine": "Microsoft PowerPoint COM",
+  "slides": 18,
+  "render_size": [
+    2560,
+    1440
+  ],
+  "pdf": "presentation_glcm_ensam_finale.pdf",
+  "pptx_opened_read_only": true,
+  "source_pptx_saved": false,
+  "slide_summary": [
+    {
+      "slide": 1,
+      "shapes": 49,
+      "editable_text_shapes": 30,
+      "png": "01_diapositive.png"
+    },
+    {
+      "slide": 2,
+      "shapes": 16,
+      "editable_text_shapes": 12,
+      "png": "02_diapositive.png"
+    },
+    {
+      "slide": 3,
+      "shapes": 38,
+      "editable_text_shapes": 27,
+      "png": "03_diapositive.png"
+    },
+    {
+      "slide": 4,
+      "shapes": 16,
+      "editable_text_shapes": 15,
+      "png": "04_diapositive.png"
+    },
+    {
+      "slide": 5,
+      "shapes": 16,
+      "editable_text_shapes": 10,
+      "png": "05_diapositive.png"
+    },
+    {
+      "slide": 6,
+      "shapes": 17,
+      "editable_text_shapes": 13,
+      "png": "06_diapositive.png"
+    },
+    {
+      "slide": 7,
+      "shapes": 33,
+      "editable_text_shapes": 14,
+      "png": "07_diapositive.png"
+    },
+    {
+      "slide": 8,
+      "shapes": 47,
+      "editable_text_shapes": 30,
+      "png": "08_diapositive.png"
+    },
+    {
+      "slide": 9,
+      "shapes": 91,
+      "editable_text_shapes": 56,
+      "png": "09_diapositive.png"
+    },
+    {
+      "slide": 10,
+      "shapes": 49,
+      "editable_text_shapes": 18,
+      "png": "10_diapositive.png"
+    },
+    {
+      "slide": 11,
+      "shapes": 137,
+      "editable_text_shapes": 88,
+      "png": "11_diapositive.png"
+    },
+    {
+      "slide": 12,
+      "shapes": 31,
+      "editable_text_shapes": 25,
+      "png": "12_diapositive.png"
+    },
+    {
+      "slide": 13,
+      "shapes": 92,
+      "editable_text_shapes": 18,
+      "png": "13_diapositive.png"
+    },
+    {
+      "slide": 14,
+      "shapes": 23,
+      "editable_text_shapes": 21,
+      "png": "14_diapositive.png"
+    },
+    {
+      "slide": 15,
+      "shapes": 157,
+      "editable_text_shapes": 93,
+      "png": "15_diapositive.png"
+    },
+    {
+      "slide": 16,
+      "shapes": 57,
+      "editable_text_shapes": 40,
+      "png": "16_diapositive.png"
+    },
+    {
+      "slide": 17,
+      "shapes": 14,
+      "editable_text_shapes": 13,
+      "png": "17_diapositive.png"
+    },
+    {
+      "slide": 18,
+      "shapes": 22,
+      "editable_text_shapes": 21,
+      "png": "18_diapositive.png"
+    }
+  ],
+  "findings_for_visual_review": [
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 136",
+      "text": "banded"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 138",
+      "text": "chequered"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 140",
+      "text": "dotted"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 142",
+      "text": "fibrous"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 144",
+      "text": "knitted"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 146",
+      "text": "woven"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 148",
+      "text": "cracked"
+    },
+    {
+      "slide": 15,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 150",
+      "text": "striped"
+    },
+    {
+      "slide": 16,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 40",
+      "text": "knitted"
+    },
+    {
+      "slide": 16,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 42",
+      "text": "cracked"
+    },
+    {
+      "slide": 16,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 44",
+      "text": "striped"
+    },
+    {
+      "slide": 16,
+      "type": "hauteur_texte_a_inspecter",
+      "shape": "TextBox 46",
+      "text": "fibrous"
+    }
+  ]
+}

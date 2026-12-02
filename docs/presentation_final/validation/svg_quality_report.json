@@ -1,0 +1,1716 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "d7bea9fdd018acd037188a22ce8f2f5e01e481cd2855c73165336e4cbd447938",
+    "file_count": 18,
+    "files": [
+      {
+        "file": "01_diapositive.svg",
+        "sha256": "ef4556f5b04b0e8135c048fa0c552ccb56cb5fa945c3af51a0fc98c1dd781d35"
+      },
+      {
+        "file": "02_diapositive.svg",
+        "sha256": "af88679476beb6b9b739a9ad78edbb2fb0670c7021d951fcf87a57d9e3b22ed6"
+      },
+      {
+        "file": "03_diapositive.svg",
+        "sha256": "c58e12adec7f88f0e35ba635cc9efefcc516452ce3d961265b0d973c46ca8eea"
+      },
+      {
+        "file": "04_diapositive.svg",
+        "sha256": "b56bb8e1ab64261d0f39089f65832d7b5822e55b22c807b8eb024ba84b54ae14"
+      },
+      {
+        "file": "05_diapositive.svg",
+        "sha256": "f2bc45d6ba758a2b9577fa443ab1f09545482e02b297713a666c3924a9937182"
+      },
+      {
+        "file": "06_diapositive.svg",
+        "sha256": "4f73e804c34b895a5823d0399e26f2cc739800d55519d3e7b8ce6f72a1282a60"
+      },
+      {
+        "file": "07_diapositive.svg",
+        "sha256": "654ed2d8aeb5fd15c6a7819ecd7461c3e04d0271cb8b795d8c5428b32414d55a"
+      },
+      {
+        "file": "08_diapositive.svg",
+        "sha256": "30fd3dfed490b34d81c3e66cf78b085fb4073ed5206566a166b99234a4330ec9"
+      },
+      {
+        "file": "09_diapositive.svg",
+        "sha256": "97d73f790cd64346153048aff9cb19d047d39f96544ecfd7d02653e9d9a92eaa"
+      },
+      {
+        "file": "10_diapositive.svg",
+        "sha256": "3a215d73357604c36381add1e2baba35b74f840b794be99a87a22058b1fe11e7"
+      },
+      {
+        "file": "11_diapositive.svg",
+        "sha256": "e933a61da6a44da67b323d17a85f3a475bff50e83a6f9ee0d570212dd354f43e"
+      },
+      {
+        "file": "12_diapositive.svg",
+        "sha256": "fa27ff4078b787b61b990931f2b9a603063cc9b22747a701878b3f961e178e61"
+      },
+      {
+        "file": "13_diapositive.svg",
+        "sha256": "37ad29c7e29be2b779875c0b388b311145f37e350fd2074c0da4b633f00cc76a"
+      },
+      {
+        "file": "14_diapositive.svg",
+        "sha256": "87de0ddfaac5fd602882dd6cd33b42487b07f0ac59335c14a40f70f0aed95f51"
+      },
+      {
+        "file": "15_diapositive.svg",
+        "sha256": "dc8c0598a0ee14c30f1e2e2cc6379be7fef05027e5c6527797bf25a636091ccd"
+      },
+      {
+        "file": "16_diapositive.svg",
+        "sha256": "15c0d3bc54140541c67cda1e4bab63f30ae7c91fcb0109fae0552f4a50d3186a"
+      },
+      {
+        "file": "17_diapositive.svg",
+        "sha256": "2f646a08b162c6601a5fe41754eca289e23c98a51f09a6216f5a69bb40d82b7f"
+      },
+      {
+        "file": "18_diapositive.svg",
+        "sha256": "26939279c8d1477bf4bcbc764bebcae5ae89a7cc3a611dde6835eab4ea7299ec"
+      }
+    ]
+  },
+  "summary": {
+    "total": 18,
+    "passed": 0,
+    "warnings": 18,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 19,
+      "issues": [
+        {
+          "file": "01_diapositive.svg",
+          "message": "49 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "02_diapositive.svg",
+          "message": "16 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "03_diapositive.svg",
+          "message": "38 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "04_diapositive.svg",
+          "message": "15 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "05_diapositive.svg",
+          "message": "16 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "06_diapositive.svg",
+          "message": "17 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "07_diapositive.svg",
+          "message": "32 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "08_diapositive.svg",
+          "message": "47 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "09_diapositive.svg",
+          "message": "91 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "10_diapositive.svg",
+          "message": "49 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "11_diapositive.svg",
+          "message": "135 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "12_diapositive.svg",
+          "message": "25 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "13_diapositive.svg",
+          "message": "92 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "14_diapositive.svg",
+          "message": "23 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "15_diapositive.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains safely compactable page-space metadata (8 attribute(s)); examples: text[140]:transform 'rotate(-40 240.0 240)' -> 'rotate(-40 240 240)'; text[142]:transform 'rotate(-40 286.0 240)' -> 'rotate(-40 286 240)'; text[144]:transform 'rotate(-40 332.0 240)' -> 'rotate(-40 332 240)' (advisory; normalize with `python3 scripts/compact_svg_coordinates.py <svg_output> --inplace --keep-native-frames`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "15_diapositive.svg",
+          "message": "157 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "16_diapositive.svg",
+          "message": "57 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "17_diapositive.svg",
+          "message": "14 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        },
+        {
+          "file": "18_diapositive.svg",
+          "message": "22 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#000000": [
+        "07_diapositive.svg"
+      ],
+      "#111111": [
+        "07_diapositive.svg"
+      ],
+      "#222222": [
+        "07_diapositive.svg"
+      ],
+      "#263E55": [
+        "01_diapositive.svg",
+        "08_diapositive.svg",
+        "09_diapositive.svg"
+      ],
+      "#26788A": [
+        "13_diapositive.svg"
+      ],
+      "#333333": [
+        "07_diapositive.svg"
+      ],
+      "#4172BC": [
+        "16_diapositive.svg"
+      ],
+      "#444444": [
+        "07_diapositive.svg"
+      ],
+      "#555555": [
+        "07_diapositive.svg"
+      ],
+      "#57748D": [
+        "18_diapositive.svg"
+      ],
+      "#5782C2": [
+        "15_diapositive.svg"
+      ],
+      "#648BC6": [
+        "15_diapositive.svg"
+      ],
+      "#666666": [
+        "07_diapositive.svg"
+      ],
+      "#777777": [
+        "07_diapositive.svg"
+      ],
+      "#7A91A9": [
+        "01_diapositive.svg",
+        "08_diapositive.svg",
+        "09_diapositive.svg"
+      ],
+      "#7E9ECE": [
+        "15_diapositive.svg"
+      ],
+      "#84A2D0": [
+        "15_diapositive.svg"
+      ],
+      "#888888": [
+        "07_diapositive.svg"
+      ],
+      "#8AA7D2": [
+        "09_diapositive.svg",
+        "11_diapositive.svg"
+      ],
+      "#8FB8F0": [
+        "01_diapositive.svg"
+      ],
+      "#92ACD4": [
+        "16_diapositive.svg"
+      ],
+      "#999999": [
+        "07_diapositive.svg"
+      ],
+      "#9EB5D8": [
+        "15_diapositive.svg"
+      ],
+      "#A4BADA": [
+        "15_diapositive.svg"
+      ],
+      "#A7C6E7": [
+        "18_diapositive.svg"
+      ],
+      "#A8BCDB": [
+        "16_diapositive.svg"
+      ],
+      "#AAAAAA": [
+        "07_diapositive.svg"
+      ],
+      "#B1C3DE": [
+        "15_diapositive.svg"
+      ],
+      "#B6C7DF": [
+        "16_diapositive.svg"
+      ],
+      "#B9CDE0": [
+        "18_diapositive.svg"
+      ],
+      "#BBBBBB": [
+        "07_diapositive.svg"
+      ],
+      "#BCD1E4": [
+        "18_diapositive.svg"
+      ],
+      "#BDD0E1": [
+        "01_diapositive.svg",
+        "18_diapositive.svg"
+      ],
+      "#BECCE2": [
+        "11_diapositive.svg",
+        "15_diapositive.svg",
+        "16_diapositive.svg"
+      ],
+      "#C4D1E3": [
+        "15_diapositive.svg"
+      ],
+      "#C5D7E7": [
+        "01_diapositive.svg"
+      ],
+      "#C6D7E7": [
+        "18_diapositive.svg"
+      ],
+      "#CBD5E5": [
+        "15_diapositive.svg"
+      ],
+      "#CCCCCC": [
+        "07_diapositive.svg"
+      ],
+      "#CCD5DF": [
+        "01_diapositive.svg",
+        "08_diapositive.svg",
+        "09_diapositive.svg"
+      ],
+      "#CCD7E6": [
+        "16_diapositive.svg"
+      ],
+      "#D1DAE7": [
+        "15_diapositive.svg"
+      ],
+      "#D1E0EC": [
+        "01_diapositive.svg"
+      ],
+      "#D4DCE8": [
+        "16_diapositive.svg"
+      ],
+      "#D7DEE9": [
+        "15_diapositive.svg"
+      ],
+      "#D8E5F0": [
+        "18_diapositive.svg"
+      ],
+      "#DDDDDD": [
+        "07_diapositive.svg"
+      ],
+      "#DEE3EB": [
+        "15_diapositive.svg"
+      ],
+      "#E2E6ED": [
+        "16_diapositive.svg"
+      ],
+      "#E4E8ED": [
+        "15_diapositive.svg"
+      ],
+      "#E8EEF5": [
+        "01_diapositive.svg"
+      ],
+      "#EAECEF": [
+        "16_diapositive.svg"
+      ],
+      "#EBECEF": [
+        "15_diapositive.svg"
+      ],
+      "#EEEEEE": [
+        "07_diapositive.svg"
+      ],
+      "#EEF1F4": [
+        "01_diapositive.svg",
+        "08_diapositive.svg",
+        "09_diapositive.svg"
+      ],
+      "#F1F1F1": [
+        "09_diapositive.svg",
+        "11_diapositive.svg",
+        "15_diapositive.svg"
+      ],
+      "#F3F6FA": [
+        "06_diapositive.svg",
+        "07_diapositive.svg",
+        "09_diapositive.svg",
+        "13_diapositive.svg"
+      ],
+      "#F4F7FA": [
+        "03_diapositive.svg"
+      ]
+    },
+    "fonts": {
+      "Cambria Math": [
+        "07_diapositive.svg",
+        "11_diapositive.svg",
+        "12_diapositive.svg"
+      ]
+    },
+    "sizes": {
+      "116": [
+        "13_diapositive.svg"
+      ],
+      "54": [
+        "01_diapositive.svg"
+      ],
+      "57": [
+        "15_diapositive.svg"
+      ],
+      "70": [
+        "15_diapositive.svg"
+      ],
+      "80": [
+        "13_diapositive.svg"
+      ]
+    }
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 18,
+    "totals": {
+      "text_elements": 560,
+      "image_placements": 13,
+      "icons": 0,
+      "svg_geometry_elements": 373,
+      "preset_shapes": 0,
+      "page_frame_elements": 0,
+      "marker_uses": 13,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 6,
+      "icons": 0,
+      "presets": 0,
+      "charts": 1,
+      "tables": 0,
+      "formulas": 3,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 18,
+    "geometry_elements": {
+      "circle": 0,
+      "ellipse": 0,
+      "line": 21,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 352
+    },
+    "preset_names": {},
+    "native_objects": {
+      "chart": 1,
+      "formula_block": 9,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": [
+      0.0109,
+      0.3297
+    ]
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\01_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "49 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <rect> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 30,
+          "images": {
+            "placements": 1,
+            "files": [
+              "ensam.png"
+            ],
+            "max_frame_share": 0.0109
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 19,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 30,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#263E55",
+            "#7A91A9",
+            "#8FB8F0",
+            "#BDD0E1",
+            "#C5D7E7",
+            "#CCD5DF",
+            "#D1E0EC",
+            "#E8EEF5",
+            "#EEF1F4"
+          ]
+        },
+        "sparse_typography_sizes": {
+          "54": 2
+        }
+      },
+      "passed": true,
+      "source_sha256": "ef4556f5b04b0e8135c048fa0c552ccb56cb5fa945c3af51a0fc98c1dd781d35"
+    },
+    {
+      "file": "02_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\02_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "16 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 12,
+          "images": {
+            "placements": 4,
+            "files": [
+              "texture_train_banded.png",
+              "texture_train_chequered.png",
+              "texture_train_cracked.png",
+              "texture_train_knitted.png"
+            ],
+            "max_frame_share": 0.0688
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 12,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "af88679476beb6b9b739a9ad78edbb2fb0670c7021d951fcf87a57d9e3b22ed6"
+    },
+    {
+      "file": "03_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\03_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "38 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 27,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 7,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 5,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 5
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 27,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#F4F7FA"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "c58e12adec7f88f0e35ba635cc9efefcc516452ce3d961265b0d973c46ca8eea"
+    },
+    {
+      "file": "04_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\04_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "15 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 31,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 9,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 1,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 31,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "b56bb8e1ab64261d0f39089f65832d7b5822e55b22c807b8eb024ba84b54ae14"
+    },
+    {
+      "file": "05_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\05_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "16 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 10,
+          "images": {
+            "placements": 3,
+            "files": [
+              "exemple_gris.png",
+              "exemple_quantifie.png",
+              "exemple_rgb.png"
+            ],
+            "max_frame_share": 0.1133
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 2
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 10,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "f2bc45d6ba758a2b9577fa443ab1f09545482e02b297713a666c3924a9937182"
+    },
+    {
+      "file": "06_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\06_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "17 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 2,
+            "files": [
+              "exemple_gris.png",
+              "exemple_rgb.png"
+            ],
+            "max_frame_share": 0.0814
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Consolas"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 3,
+        "contextual_values": {
+          "colors": [
+            "#F3F6FA"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "4f73e804c34b895a5823d0399e26f2cc739800d55519d3e7b8ce6f72a1282a60"
+    },
+    {
+      "file": "07_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\07_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "32 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 2,
+            "files": [
+              "exemple_gris.png",
+              "exemple_quantifie.png"
+            ],
+            "max_frame_share": 0.0868
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 18,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 1,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Cambria Math",
+          "Consolas"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#000000",
+            "#111111",
+            "#222222",
+            "#333333",
+            "#444444",
+            "#555555",
+            "#666666",
+            "#777777",
+            "#888888",
+            "#999999",
+            "#AAAAAA",
+            "#BBBBBB",
+            "#CCCCCC",
+            "#DDDDDD",
+            "#EEEEEE",
+            "#F3F6FA"
+          ],
+          "font_families": [
+            "Cambria Math"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "654ed2d8aeb5fd15c6a7819ecd7461c3e04d0271cb8b795d8c5428b32414d55a"
+    },
+    {
+      "file": "08_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\08_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "47 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 30,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 17,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 1
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 30,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#263E55",
+            "#7A91A9",
+            "#CCD5DF",
+            "#EEF1F4"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "30fd3dfed490b34d81c3e66cf78b085fb4073ed5206566a166b99234a4330ec9"
+    },
+    {
+      "file": "09_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\09_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "91 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 56,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 35,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 1
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Consolas"
+        ],
+        "text_elements": 56,
+        "tspan_elements": 4,
+        "contextual_values": {
+          "colors": [
+            "#263E55",
+            "#7A91A9",
+            "#8AA7D2",
+            "#CCD5DF",
+            "#EEF1F4",
+            "#F1F1F1",
+            "#F3F6FA"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "97d73f790cd64346153048aff9cb19d047d39f96544ecfd7d02653e9d9a92eaa"
+    },
+    {
+      "file": "10_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\10_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "49 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 28,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 4
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "3a215d73357604c36381add1e2baba35b74f840b794be99a87a22058b1fe11e7"
+    },
+    {
+      "file": "11_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\11_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "135 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 88,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 50,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 2,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Cambria Math"
+        ],
+        "text_elements": 88,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#8AA7D2",
+            "#BECCE2",
+            "#F1F1F1"
+          ],
+          "font_families": [
+            "Cambria Math"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "e933a61da6a44da67b323d17a85f3a475bff50e83a6f9ee0d570212dd354f43e"
+    },
+    {
+      "file": "12_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\12_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "25 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 25,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 6,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 6,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Cambria Math"
+        ],
+        "text_elements": 25,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "font_families": [
+            "Cambria Math"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "fa27ff4078b787b61b990931f2b9a603063cc9b22747a701878b3f961e178e61"
+    },
+    {
+      "file": "13_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\13_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "92 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 75,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial",
+          "Consolas"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 1,
+        "contextual_values": {
+          "colors": [
+            "#26788A",
+            "#F3F6FA"
+          ]
+        },
+        "sparse_typography_sizes": {
+          "116": 1,
+          "80": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "37ad29c7e29be2b779875c0b388b311145f37e350fd2074c0da4b633f00cc76a"
+    },
+    {
+      "file": "14_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\14_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "23 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 21,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 21,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "87de0ddfaac5fd602882dd6cd33b42487b07f0ac59335c14a40f70f0aed95f51"
+    },
+    {
+      "file": "15_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\15_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains safely compactable page-space metadata (8 attribute(s)); examples: text[140]:transform 'rotate(-40 240.0 240)' -> 'rotate(-40 240 240)'; text[142]:transform 'rotate(-40 286.0 240)' -> 'rotate(-40 286 240)'; text[144]:transform 'rotate(-40 332.0 240)' -> 'rotate(-40 332 240)' (advisory; normalize with `python3 scripts/compact_svg_coordinates.py <svg_output> --inplace --keep-native-frames`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "157 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 93,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 65,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 93,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#5782C2",
+            "#648BC6",
+            "#7E9ECE",
+            "#84A2D0",
+            "#9EB5D8",
+            "#A4BADA",
+            "#B1C3DE",
+            "#BECCE2",
+            "#C4D1E3",
+            "#CBD5E5",
+            "#D1DAE7",
+            "#D7DEE9",
+            "#DEE3EB",
+            "#E4E8ED",
+            "#EBECEF",
+            "#F1F1F1"
+          ]
+        },
+        "sparse_typography_sizes": {
+          "57": 1,
+          "70": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "dc8c0598a0ee14c30f1e2e2cc6379be7fef05027e5c6527797bf25a636091ccd"
+    },
+    {
+      "file": "16_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\16_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "57 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 40,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 18,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 40,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#4172BC",
+            "#92ACD4",
+            "#A8BCDB",
+            "#B6C7DF",
+            "#BECCE2",
+            "#CCD7E6",
+            "#D4DCE8",
+            "#E2E6ED",
+            "#EAECEF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "15c0d3bc54140541c67cda1e4bab63f30ae7c91fcb0109fae0552f4a50d3186a"
+    },
+    {
+      "file": "17_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\17_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "14 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 13,
+          "images": {
+            "placements": 1,
+            "files": [
+              "streamlit_dashboard.png"
+            ],
+            "max_frame_share": 0.3297
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 0,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 13,
+        "tspan_elements": 0
+      },
+      "passed": true,
+      "source_sha256": "2f646a08b162c6601a5fe41754eca289e23c98a51f09a6216f5a69bb40d82b7f"
+    },
+    {
+      "file": "18_diapositive.svg",
+      "path": "C:\\Users\\hp\\Desktop\\github_repos\\glcm-texture-classification\\docs\\presentation_final\\svg_output\\18_diapositive.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "22 ungrouped top-level Slide-local element(s) in svg_output (<text> #2, <text> #3, <text> #4, ...); group only logical content units in a top-level <g id=\"...\">. Keep genuine static page framing as a root primitive and declare a supported data-pptx-role such as \"background\" or \"decoration\""
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 21,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 1,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 0,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 21,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#57748D",
+            "#A7C6E7",
+            "#B9CDE0",
+            "#BCD1E4",
+            "#BDD0E1",
+            "#C6D7E7",
+            "#D8E5F0"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "26939279c8d1477bf4bcbc764bebcae5ae89a7cc3a611dde6835eab4ea7299ec"
+    }
+  ]
+}
