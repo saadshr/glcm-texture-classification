@@ -4,6 +4,12 @@ Support commun de **Saad Sahraoui et Hassna Aitiaz**, encadrés par **Pr. Hammou
 ENSAM Rabat, filière INDIA, année universitaire **2026–2027**.
 Présentation le **jeudi 3 décembre 2026**. Aucun horaire n'est supposé.
 
+## PDF final fourni
+
+[Présentation finale fournie par les étudiants](presentation_glcm_finale_fournie.pdf)
+— **19 pages**, ajoutée le 3 décembre 2026. Copie binaire conforme au fichier
+`Black and Blue Futuristic Modern Technology Pitch Deck Presentation.pdf`.
+
 ## Livraisons
 
 - [PowerPoint éditable](presentation_glcm_ensam_finale.pptx) : **18 diapositives**, format 16:9.
