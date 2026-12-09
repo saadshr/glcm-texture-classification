@@ -19,6 +19,45 @@ GLCM Texture Classification est un mini-projet universitaire Python consacré à
 
 La [refonte visuelle](docs/research_lab_redesign.md) conserve les algorithmes, les six descripteurs, les 72 caractéristiques et les modèles historiques. Consulter les [huit captures natives 4K](docs/screenshots/10_research_lab/README.md) et les [deux mockups sans agrandissement artificiel](docs/mockups/10_research_lab/README.md). Les captures de phase 09 ci-dessous sont conservées comme illustrations historiques.
 
+### Galerie de l’application Streamlit
+
+Captures réelles de l’interface **Scientific Research Lab**, en 3840 × 2160 pixels natifs. Le tableau de bord est présenté en tête du README ; les vues suivantes illustrent le parcours d’analyse. Les transformations sont montrées sur l’exemple synthétique déterministe, sans nouvelle expérience ni réévaluation Test.
+
+**Prétraitement — de l’image RGB aux 16 niveaux de gris**
+
+![Comparaison de l’image RGB, de sa conversion en niveaux de gris et de sa quantification à 16 niveaux](docs/screenshots/10_research_lab/traitement.png)
+
+**Matrices GLCM — configuration spatiale et heatmap normalisée**
+
+![Laboratoire GLCM avec image quantifiée, distance, orientation et matrice normalisée](docs/screenshots/10_research_lab/glcm.png)
+
+**Caractéristiques — six descripteurs, formules et valeurs calculées**
+
+![ASM, contraste, corrélation, variance, IDM et entropie calculés sur l’exemple synthétique](docs/screenshots/10_research_lab/caracteristiques.png)
+
+**Résultats — consultation des métriques et matrices de confusion historiques**
+
+![Évaluation historique à huit classes, métriques SVM et matrice de confusion archivées](docs/screenshots/10_research_lab/evaluation.png)
+
+<details>
+<summary>Voir aussi : dataset, classification et limites scientifiques</summary>
+
+**Dataset — métadonnées et aperçus contrôlés de Train**
+
+![Exploration du dataset DTD et aperçus limités aux images Train](docs/screenshots/10_research_lab/dataset.png)
+
+**Classification — espace d’inférence avant le lancement d’une prédiction**
+
+![Interface de classification avec sélection du protocole historique et déclenchement explicite de l’inférence](docs/screenshots/10_research_lab/classification.png)
+
+**Méthodologie — constats mesurés, propriétés et hypothèses**
+
+![Présentation des limites scientifiques, des observations mesurées et des pistes non expérimentées](docs/screenshots/10_research_lab/methodologie.png)
+
+</details>
+
+### Installation et lancement
+
 ```powershell
 python -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
