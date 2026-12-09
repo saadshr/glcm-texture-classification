@@ -1,0 +1,122 @@
+[
+  {
+    "file": "caracteristiques.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "ceba791a56ae56ad218ba9b715ac24082a0988b80bc4d21e1327e01808416ca7",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "classification.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "07056ca0042d13b5ceb26ece3cf21297ba3e81c53d27fa006b2030dbf9f13279",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "dashboard.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "23c80f64e5d3197ac1ac4f8c558e4bda9966d85b6cddf3476892fb0cb7dc4f80",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "dataset.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "4d0a1fb8341693e8a48005de9ee68224473cc885f1485009d69cb9c9174d0473",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "evaluation.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "2d63690d931d3eeb0fc36b3185b802847565dff339fb9a57a1d7f3eefbf0b4c1",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "glcm.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "677313166efb3f9b3f714178da95b31eb2e0beeb9c01aba474ae91d80be322e0",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "methodologie.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "1b81e3a6b70f47c9fc1ff428ffaa064bcc7efce67f71051d27dd16245078b9dc",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  },
+  {
+    "file": "traitement.png",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "device_scale_factor": 2,
+    "sha256": "1d2ad9984794439fd110ec9864259d4a2c25a66ac1bd4e7c6275e872f234599b",
+    "source": "Application Streamlit réelle, capture Playwright native",
+    "scope": "Viewport uniquement ; contenu inférieur accessible par défilement"
+  }
+]

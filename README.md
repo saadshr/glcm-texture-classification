@@ -11,11 +11,13 @@
 
 GLCM Texture Classification est un mini-projet universitaire Python consacré à la classification de textures par matrices de cooccurrence des niveaux de gris (Gray-Level Co-occurrence Matrix, GLCM). **Le prétraitement, les GLCM, les six descripteurs et la comparaison SVM / forêt aléatoire sont implémentés et testés.** Les 944 images du manifeste expérimental disposent de 72 caractéristiques chacune. La phase 06 d’apprentissage automatique supervisé (Supervised Machine Learning) est réalisée. La phase 07 compare quatre stratégies de sélection ; sa réduction à 60 caractéristiques améliore la CV Train, mais ne confirme pas de gain sur Validation. **GLCM Texture Analyzer**, l’application Streamlit de phase 09, permet désormais d’explorer et de démontrer la chaîne existante.
 
-![GLCM Texture Analyzer — tableau de bord réel](docs/screenshots/09_streamlit/01_dashboard.png)
+![GLCM Texture Analyzer — laboratoire scientifique](docs/screenshots/10_research_lab/dashboard.png)
 
 ## Application interactive — phase 09
 
-**Analyse et classification intelligente des textures par matrices de cooccurrence.** Huit pages en français : tableau de bord, dataset, prétraitement, matrices GLCM, caractéristiques, classification, résultats historiques, méthodologie et limites. L’interface bleu nuit et blanc sépare le laboratoire d’image des résultats expérimentaux archivés.
+**Analyse et classification intelligente des textures par matrices de cooccurrence.** Huit pages en français : tableau de bord, dataset, prétraitement, matrices GLCM, caractéristiques, classification, résultats historiques, méthodologie et limites. L’identité **Scientific Research Lab** associe ivoire, graphite, violet et ambre, avec une navigation organisée en Collection, Analyse et Interprétation. Le laboratoire d’image reste distinct des résultats expérimentaux archivés.
+
+La [refonte visuelle](docs/research_lab_redesign.md) conserve les algorithmes, les six descripteurs, les 72 caractéristiques et les modèles historiques. Consulter les [huit captures natives 4K](docs/screenshots/10_research_lab/README.md) et les [deux mockups sans agrandissement artificiel](docs/mockups/10_research_lab/README.md). Les captures de phase 09 ci-dessous sont conservées comme illustrations historiques.
 
 ```powershell
 python -m venv .venv

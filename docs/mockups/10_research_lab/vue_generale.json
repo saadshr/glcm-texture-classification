@@ -1,0 +1,16 @@
+{
+  "source": "dashboard.png",
+  "source_sha256": "23c80f64e5d3197ac1ac4f8c558e4bda9966d85b6cddf3476892fb0cb7dc4f80",
+  "output": "vue_generale.png",
+  "output_size": [
+    4480,
+    2520
+  ],
+  "source_size": [
+    3840,
+    2160
+  ],
+  "scale": 1,
+  "style": "light",
+  "interior_pixels_preserved": true
+}

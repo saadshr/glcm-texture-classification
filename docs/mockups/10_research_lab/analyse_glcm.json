@@ -1,0 +1,16 @@
+{
+  "source": "glcm.png",
+  "source_sha256": "677313166efb3f9b3f714178da95b31eb2e0beeb9c01aba474ae91d80be322e0",
+  "output": "analyse_glcm.png",
+  "output_size": [
+    4480,
+    2520
+  ],
+  "source_size": [
+    3840,
+    2160
+  ],
+  "scale": 1,
+  "style": "light",
+  "interior_pixels_preserved": true
+}
