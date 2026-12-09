@@ -27,7 +27,7 @@ def render():
     for row in range(2):
         for col, index in zip(st.columns(3), range(row*3, row*3+3)):
             name = FEATURE_NAMES[index]
-            with col:
+            with col, st.container(border=True):
                 st.metric(FEATURE_LABELS[name]+" · "+name.upper(), f"{values[index]:.5f}")
                 st.latex(FORMULAS[name][0])
                 st.caption(FORMULAS[name][1])

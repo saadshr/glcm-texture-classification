@@ -24,9 +24,11 @@ pages = {path: st.Page(fn, title=title, url_path=path, default=(index == 0))
 selected = st.navigation(list(pages.values()), position="hidden")
 st.session_state["_routes"] = pages
 with st.sidebar:
-    st.html('<div class="app-brand">GLCM<span>Texture Analyzer</span></div>')
-    st.caption("ANALYSE DE TEXTURES")
-    for path, title, icon, fn in definitions:
+    st.html('<div class="lab-symbol">▦</div><div class="app-brand">GLCM<span>Texture Intelligence / Laboratory</span></div>')
+    st.caption("COLLECTION / EXPÉRIMENTATION / PREUVES")
+    for index, (path, title, icon, fn) in enumerate(definitions):
+        if index in (0, 2, 5):
+            st.caption({0: "01 — COLLECTION", 2: "02 — ANALYSE", 5: "03 — INTERPRÉTATION"}[index])
         st.page_link(pages[path], label=title, icon=":material/"+icon+":")
     st.space("small")
     st.markdown("**Image du laboratoire**")

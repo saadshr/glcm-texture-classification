@@ -5,6 +5,10 @@ import numpy as np
 
 from streamlit_app.config import BLUE, NAVY
 
+plt.rcParams.update({"figure.facecolor": "#F8F5EF", "axes.facecolor": "#F8F5EF",
+    "text.color": NAVY, "axes.labelcolor": NAVY, "xtick.color": NAVY, "ytick.color": NAVY,
+    "axes.spines.top": False, "axes.spines.right": False, "font.size": 11, "figure.dpi": 160})
+
 
 def image_plot(values, title, *, quantized=False):
     fig, ax = plt.subplots(figsize=(4.4, 3.3), layout="constrained")
@@ -23,7 +27,7 @@ def image_plot(values, title, *, quantized=False):
 def histogram(values, title, *, quantized=False):
     fig, ax = plt.subplots(figsize=(6.5, 2.5), layout="constrained")
     if values.ndim == 3:
-        for i, color, label in ((0, "#B54747", "Rouge"), (1, "#2F7E65", "Vert"), (2, BLUE, "Bleu")):
+        for i, color, label in ((0, "#B54747", "Rouge"), (1, "#2F7E65", "Vert"), (2, "#175CD3", "Bleu")):
             counts = np.bincount(values[:, :, i].ravel(), minlength=256)
             ax.plot(range(256), counts, color=color, label=label, linewidth=1)
         ax.legend(fontsize=8)
@@ -37,7 +41,7 @@ def histogram(values, title, *, quantized=False):
 
 def heatmap(matrix, title, *, maximum=None, annotate=False):
     fig, ax = plt.subplots(figsize=(5.6, 4.7), layout="constrained")
-    im = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=maximum, interpolation="nearest")
+    im = ax.imshow(matrix, cmap="Purples", vmin=0, vmax=maximum, interpolation="nearest")
     ax.set_xticks(range(len(matrix)))
     ax.set_yticks(range(len(matrix)))
     ax.tick_params(labelsize=8)
@@ -54,7 +58,7 @@ def confusion(record, title):
     matrix = np.asarray(record["confusion_matrix"])
     fig, ax = plt.subplots(figsize=(7.5, 5.4), layout="constrained")
     maximum = max(matrix.sum(axis=1))
-    im = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=maximum, interpolation="nearest")
+    im = ax.imshow(matrix, cmap="Purples", vmin=0, vmax=maximum, interpolation="nearest")
     ax.set_xticks(range(len(matrix)), record["classes"], rotation=35, ha="right")
     ax.set_yticks(range(len(matrix)), record["classes"])
     ax.set(xlabel="Classe prédite", ylabel="Classe réelle", title=title)
@@ -71,7 +75,7 @@ def comparison(records, keys, labels, title):
     width = .75/len(records)
     for i, (name, metrics) in enumerate(records.items()):
         bars = ax.bar(x+(i-(len(records)-1)/2)*width, [metrics[k] for k in keys], width,
-                      label=name, color=[BLUE, "#C78C32", "#1F8072", "#7A5AA6"][i],
+                      label=name, color=[BLUE, "#B96C26", "#A897BD", "#7A5AA6"][i],
                       hatch="//" if i % 2 else "", edgecolor="white")
         ax.bar_label(bars, labels=[f"{metrics[k]*100:.1f} %" for k in keys], padding=3, fontsize=9)
     ax.set_xticks(x, labels)
@@ -83,8 +87,8 @@ def comparison(records, keys, labels, title):
 def distribution(table):
     fig, ax = plt.subplots(figsize=(10, 3.3), layout="constrained")
     x = np.arange(len(table))
-    for offset, split, name, color in ((-.25, "train", "Train", BLUE), (0, "validation", "Validation", "#C78C32"),
-                                      (.25, "test", "Test réservé", "#1F8072")):
+    for offset, split, name, color in ((-.25, "train", "Train", BLUE), (0, "validation", "Validation", "#B96C26"),
+                                      (.25, "test", "Test réservé", "#A897BD")):
         bars = ax.bar(x+offset, table[split], .23, label=name, color=color, edgecolor="white")
         ax.bar_label(bars, padding=2, fontsize=8)
     ax.set_xticks(x, table.index, rotation=15)

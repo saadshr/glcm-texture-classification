@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 8 * 1024 * 1024
 MAX_PIXELS = 4_000_000
-BLUE = "#175CD3"
-NAVY = "#10243A"
+BLUE = "#7355B7"
+NAVY = "#302D35"
 METRICS = {"accuracy": "Exactitude", "precision_macro": "Précision macro",
            "recall_macro": "Rappel macro", "f1_macro": "F1 macro",
            "balanced_accuracy": "Exactitude équilibrée"}

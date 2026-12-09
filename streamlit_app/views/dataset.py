@@ -12,10 +12,6 @@ def render():
         for label, value in (("Images", len(frame)), ("Classes", frame.class_label.nunique()),
                              ("Train", 315), ("Validation", 315), ("Test réservé", 314)):
             st.metric(label, value, width="stretch")
-    st.subheader("Distribution par classe et partition")
-    table = ds.class_distribution(frame).rename(columns={"train": "Train", "validation": "Validation", "test": "Test"})
-    ui.show_plot(charts.distribution(ds.class_distribution(frame)))
-    st.caption("dotted : 35/35/34 ; les sept autres classes : 40/40/40. Aucun rééquilibrage par l'application.")
     st.subheader("Aperçus contrôlés du Train")
     label = st.selectbox("Classe à explorer", sorted(frame.class_label.unique()), key="dataset_class")
     selected = frame.loc[(frame.class_label == label) & (frame.experimental_split == "train")].head(3)
@@ -27,6 +23,10 @@ def render():
             except (OSError, ValueError) as error:
                 st.info(str(error))
     st.caption("Aucune image Test n'est chargée. Trois aperçus maximum ; images sources jamais modifiées.")
+    st.subheader("Distribution par classe et partition")
+    table = ds.class_distribution(frame).rename(columns={"train": "Train", "validation": "Validation", "test": "Test"})
+    ui.show_plot(charts.distribution(ds.class_distribution(frame)))
+    st.caption("dotted : 35/35/34 ; les sept autres classes : 40/40/40. Aucun rééquilibrage par l'application.")
     st.subheader("Métadonnées de développement")
     split = st.segmented_control("Partition affichée", ["Train", "Validation"], default="Train", key="metadata_split")
     filtered = frame.loc[(frame.class_label == label) & (frame.experimental_split == split.lower()),

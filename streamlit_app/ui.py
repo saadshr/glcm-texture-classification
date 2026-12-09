@@ -10,8 +10,19 @@ from streamlit_app.services import data_service as ds, image_service as ims
 
 
 def header(title, subtitle):
+    sections = {
+        "GLCM Texture Analyzer": ("OBSERVATOIRE", "Collection DTD / 944 images / 8 classes"),
+        "Explorer le dataset": ("COLLECTION", "Train 315 · Validation 315 · Test réservé 314"),
+        "Prétraitement de l'image": ("ATELIER IMAGE", "RGB → gris → 16 niveaux"),
+        "Comprendre les matrices GLCM": ("LABORATOIRE MATRICIEL", "3 distances · 4 orientations · matrices 16 × 16"),
+        "Extraire la signature de texture": ("SIGNATURE", "6 descripteurs · 12 configurations · 72 caractéristiques"),
+        "Classification interactive": ("INFÉRENCE", "Artefacts historiques · déclenchement explicite"),
+        "Résultats et évaluation": ("PREUVES", "Rapports archivés · protocoles distincts"),
+        "Méthodologie et limites": ("CAHIER DE RECHERCHE", "Mesures / propriétés / hypothèses")}
+    section, context = sections.get(title, ("RECHERCHE", "GLCM Texture Intelligence"))
+    st.html('<div class="lab-eyebrow">GLCM / '+escape(section)+'</div>')
     st.title(title)
-    st.html('<p class="page-intro">'+escape(subtitle)+'</p>')
+    st.html('<p class="page-intro">'+escape(subtitle)+'</p><div class="research-context">'+escape(context)+'</div>')
 
 
 def note(text):

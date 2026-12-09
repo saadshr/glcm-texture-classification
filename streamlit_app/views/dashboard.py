@@ -7,11 +7,12 @@ from streamlit_app.services import data_service as ds
 
 def render():
     ui.header("GLCM Texture Analyzer", "Analyse et classification intelligente des textures par matrices de cooccurrence.")
+    st.html('<div class="research-hero"><div><span class="lab-eyebrow">TEXTURE INTELLIGENCE / DTD</span><h2>Lire la matière.<br>Mesurer ses structures.</h2><p>Un espace de recherche pour passer du pixel à une signature de texture interprétable.</p></div><div class="matrix-mark" aria-label="Symbole graphique matriciel, illustration">'+''.join('<i></i>' for _ in range(36))+'</div></div>')
     with st.container(horizontal=True):
         for label, value in (("Images uniques", "944"), ("Classes DTD", "8"), ("Caractéristiques", "72"),
                              ("Niveaux quantifiés", "16"), ("Descripteurs", "6")):
             st.metric(label, value, width="stretch")
-    st.subheader("De l'image à la signature de texture")
+    st.subheader("Le protocole, en six étapes")
     st.html('<div class="pipeline">'+''.join('<div><strong>'+a+'</strong><small>'+b+'</small></div>' for a, b in
         [("Image RGB", "lecture OpenCV"), ("Niveaux de gris", "conversion BGR explicite"),
          ("Quantification", "16 niveaux fixes"), ("GLCM", "12 configurations"),
