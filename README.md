@@ -17,7 +17,7 @@ GLCM Texture Classification est un mini-projet universitaire Python consacré à
 
 **Analyse et classification intelligente des textures par matrices de cooccurrence.** Huit pages en français : tableau de bord, dataset, prétraitement, matrices GLCM, caractéristiques, classification, résultats historiques, méthodologie et limites. L’identité **Scientific Research Lab** associe ivoire, graphite, violet et ambre, avec une navigation organisée en Collection, Analyse et Interprétation. Le laboratoire d’image reste distinct des résultats expérimentaux archivés.
 
-La [refonte visuelle](docs/research_lab_redesign.md) conserve les algorithmes, les six descripteurs, les 72 caractéristiques et les modèles historiques. Consulter les [huit captures natives 4K](docs/screenshots/10_research_lab/README.md) et les [deux mockups sans agrandissement artificiel](docs/mockups/10_research_lab/README.md). Les captures de phase 09 ci-dessous sont conservées comme illustrations historiques.
+La [refonte visuelle](docs/research_lab_redesign.md) conserve les algorithmes, les six descripteurs, les 72 caractéristiques et les modèles historiques. Consulter les [huit captures natives 4K](docs/screenshots/10_research_lab/README.md) et les [deux mockups sans agrandissement artificiel](docs/mockups/10_research_lab/README.md).
 
 ### Galerie de l’application Streamlit
 
@@ -68,13 +68,9 @@ L’application démarre sur [127.0.0.1:8501](http://127.0.0.1:8501). L’import
 
 Les vrais SVM à huit et quatre classes sont utilisables **si leurs artefacts locaux de confiance sont présents**, après contrôle d’empreinte et de compatibilité. Un clone sans modèles affiche une inférence indisponible ; aucun modèle n’est entraîné automatiquement. Les rapports restent consultables sans le CSV de caractéristiques. Les images DTD et les modèles restent ignorés par Git. Les aperçus du dataset utilisent seulement Train ; un import identique à une image Test connue est bloqué avant décodage.
 
-![Quantification interactive à 16 niveaux](docs/screenshots/09_streamlit/06_quantification_16_levels.png)
+Une prédiction sur une image importée ou synthétique est qualitative, sans vérité terrain ni nouvelle mesure d’accuracy. Les scores de décision OVR ne sont pas des probabilités calibrées. La forêt dispose de rapports historiques mais pas d’artefact d’inférence sauvegardé. **Aucune expérience, aucun entraînement et aucune réévaluation Test ne sont lancés par l’application.**
 
-![Prédiction réelle du SVM historique sur une texture synthétique sans label](docs/screenshots/09_streamlit/14_svm_prediction.png)
-
-Cette prédiction est qualitative, sans vérité terrain ni nouvelle mesure d’accuracy. Les scores de décision OVR ne sont pas des probabilités calibrées. La forêt dispose de rapports historiques mais pas d’artefact d’inférence sauvegardé. **Aucune expérience, aucun entraînement et aucune réévaluation Test ne sont lancés par l’application.**
-
-Consulter l’[audit](docs/phase09_streamlit_audit.md), le [guide d’architecture et de lancement](docs/phase09_streamlit.md) et les [vingt captures réelles avec leur procédure de régénération](docs/screenshots/09_streamlit/README.md). Les résultats scientifiques initiaux ci-dessous restent les références.
+Consulter l’[audit](docs/phase09_streamlit_audit.md), le [guide d’architecture et de lancement](docs/phase09_streamlit.md) et la [galerie actuelle avec sa procédure de régénération](docs/screenshots/10_research_lab/README.md). Les résultats scientifiques initiaux ci-dessous restent les références.
 
 Le sous-ensemble DTD expérimental préparé contient 944 images uniques selon SHA-256, réparties en 315 images d’entraînement, 315 de validation et 314 de test. L’audit officiel conserve les 960 chemins initiaux et documente les 16 paires dupliquées, dont 8 inter-partitions. Les images et annotations officielles restent intactes. La garantie concerne les doublons exacts, pas les quasi-doublons. Consulter le [rapport de nettoyage](docs/data_cleaning_report.md) et le [répertoire de données](data/README.md). Le modèle sélectionné uniquement sur Validation est un SVM RBF : son évaluation finale unique sur Test donne **53,50 % d’exactitude** et **52,91 % de F1 macro**. Le [rapport de phase 06](docs/phase06_results.md) précise le protocole et ses limites.
 
